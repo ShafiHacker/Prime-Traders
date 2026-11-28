@@ -1623,5 +1623,196 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 })();
 </script>
+    <script id="ptSaAuthModalThemeSync">
+(function syncSaAuthModalTheme() {
+  const BRAND_NAME = "SA Dropshipping";
+  const PORTAL_SUBTITLE = "RESELLER PORTAL";
+
+  const SA_MODAL_LOGO_SVG = `
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" style="height:64px;width:72px;background:linear-gradient(145deg,#ffffff 0%,#f8fafc 100%);border-radius:14px;padding:4px 5px;border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 8px 22px rgba(2,6,23,0.55);display:block;margin:0 auto;">
+      <defs>
+        <linearGradient id="saModalBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="50%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#1e40af"/>
+        </linearGradient>
+        <linearGradient id="saModalDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+        <linearGradient id="saModalGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M52,90 A58,58 0 0,1 168,90 Z" fill="url(#saModalBlueGrad)"/>
+      <path d="M74,50 Q86,42 96,53 Q92,66 78,64 Z" fill="#e0f2fe" opacity="0.9"/>
+      <path d="M116,40 Q138,36 148,52 Q142,66 126,62 Q118,54 116,40 Z" fill="#e0f2fe" opacity="0.9"/>
+      <path d="M134,66 Q152,64 158,80 L138,82 Z" fill="#e0f2fe" opacity="0.9"/>
+
+      <path d="M20,100 C6,74 44,40 104,32 C54,46 28,72 38,92 C43,100 54,102 66,100 C46,110 26,110 20,100 Z" fill="url(#saModalBlueGrad)"/>
+      <path d="M178,54 C198,68 198,94 172,108 C188,92 188,70 174,58 Z" fill="url(#saModalGoldGrad)"/>
+
+      <rect x="44" y="61" width="132" height="56" rx="10" fill="#ffffff"/>
+      <text x="52" y="110" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="58" font-style="italic" fill="#090d16">S</text>
+      <text x="106" y="110" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="58" font-style="italic" fill="url(#saModalBlueGrad)">A</text>
+
+      <text x="110" y="136" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" letter-spacing="-0.3">
+        <tspan fill="#090d16">Drop</tspan><tspan fill="#0284c7">shipping</tspan>
+      </text>
+
+      <line x1="20" y1="153" x2="42" y2="153" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="46" y="143" width="128" height="20" rx="10" fill="url(#saModalDarkGrad)"/>
+      <text x="110" y="156.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" letter-spacing="0.5" fill="#38bdf8">SHOP WORLDWIDE</text>
+      <line x1="178" y1="153" x2="200" y2="153" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+
+      <line x1="68" y1="175" x2="94" y2="175" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="62" y1="181" x2="94" y2="181" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="72" y1="187" x2="94" y2="187" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="96" y="169" width="30" height="19" rx="2.5" fill="url(#saModalBlueGrad)"/>
+      <path d="M126,174 L137,174 L141,181 L141,188 L126,188 Z" fill="#090d16"/>
+      <polygon points="128,176 135,176 138,180 128,180" fill="#ffffff"/>
+      <circle cx="105" cy="190" r="4.2" fill="#090d16"/>
+      <circle cx="105" cy="190" r="1.7" fill="#ffffff"/>
+      <circle cx="134" cy="190" r="4.2" fill="#090d16"/>
+      <circle cx="134" cy="190" r="1.7" fill="#ffffff"/>
+    </svg>
+  `;
+
+  function injectModalThemeCss() {
+    if (document.getElementById("ptSaModalThemeCss")) return;
+    const style = document.createElement("style");
+    style.id = "ptSaModalThemeCss";
+    style.textContent = `
+      .pt-sa-auth-card {
+        background: linear-gradient(165deg, #0b1324 0%, #070d19 100%) !important;
+        border: 1px solid rgba(56, 189, 248, 0.24) !important;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+        border-radius: 18px !important;
+      }
+      .pt-sa-auth-card input {
+        background: #020617 !important;
+        border-color: #1e293b !important;
+        color: #f8fafc !important;
+        border-radius: 10px !important;
+      }
+      .pt-sa-auth-card input:focus {
+        border-color: #38bdf8 !important;
+        outline: none !important;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+      }
+      .pt-sa-auth-submit {
+        background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%) !important;
+        color: #071124 !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.4px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28) !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function findAuthModalCard() {
+    const allDivs = Array.from(document.querySelectorAll("div, section"));
+    return allDivs.find((el) => {
+      if (el.offsetParent === null && !el.closest("[style*='display: flex'], [style*='display: block'], .fixed")) {
+        return false;
+      }
+      const text = (el.innerText || "").toLowerCase();
+      const hasInputs = el.querySelectorAll("input[type='email'], input[type='password'], input").length >= 2;
+      const hasAuthKeywords =
+        text.includes("prime traders") ||
+        text.includes("student portal") ||
+        text.includes("reseller portal") ||
+        (text.includes("email address") && text.includes("password"));
+      const rect = el.getBoundingClientRect();
+      return hasInputs && hasAuthKeywords && rect.width > 260 && rect.width < 680 && rect.height > 260;
+    }) || null;
+  }
+
+  function updateAuthModal() {
+    injectModalThemeCss();
+    const card = findAuthModalCard();
+    if (!card) return;
+
+    card.classList.add("pt-sa-auth-card");
+
+    // 1. Replace "P" badge with SA Dropshipping SVG logo
+    if (!card.querySelector(".pt-sa-modal-logo")) {
+      const candidates = Array.from(card.querySelectorAll("div, span, a"));
+      const pBadge = candidates.find((el) => {
+        if (el.children.length > 0) return false;
+        const txt = (el.textContent || "").trim();
+        const rect = el.getBoundingClientRect();
+        return txt === "P" && rect.width >= 24 && rect.width <= 72 && rect.height >= 24 && rect.height <= 72;
+      });
+
+      if (pBadge) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "pt-sa-modal-logo";
+        wrapper.style.cssText = "margin-bottom:10px;display:flex;justify-content:center;";
+        wrapper.innerHTML = SA_MODAL_LOGO_SVG.trim();
+        pBadge.replaceWith(wrapper);
+      }
+    }
+
+    // 2. Update brand title, portal subtitle, and student labels to Reseller Portal
+    const leafEls = Array.from(card.querySelectorAll("h1, h2, h3, h4, p, span, button, a, label"))
+      .filter((el) => el.children.length === 0);
+
+    leafEls.forEach((el) => {
+      const txt = (el.textContent || "").trim();
+      if (!txt) return;
+
+      if (/^prime traders$/i.test(txt)) {
+        el.textContent = BRAND_NAME;
+        el.style.color = "#ffffff";
+        el.style.fontWeight = "900";
+        el.style.letterSpacing = "0.4px";
+      } else if (/e-?commerce student portal/i.test(txt)) {
+        el.textContent = PORTAL_SUBTITLE;
+        el.style.color = "#38bdf8";
+        el.style.fontWeight = "800";
+        el.style.letterSpacing = "1.6px";
+      } else if (/^student login$/i.test(txt)) {
+        el.textContent = "Reseller Login";
+      } else if (/^register student$/i.test(txt)) {
+        el.textContent = "Register Reseller";
+      } else if (/sign in to student dashboard/i.test(txt)) {
+        el.textContent = "SIGN IN TO RESELLER DASHBOARD";
+        el.classList.add("pt-sa-auth-submit");
+      }
+    });
+
+    // Style primary submit button if it has amber/orange background
+    card.querySelectorAll("button[type='submit'], button").forEach((btn) => {
+      const t = (btn.textContent || "").trim().toLowerCase();
+      if (t.includes("sign in") || t.includes("login") || t.includes("register")) {
+        if (t.includes("sign in") || t.includes("dashboard")) {
+          btn.classList.add("pt-sa-auth-submit");
+        }
+      }
+    });
+  }
+
+  function init() {
+    updateAuthModal();
+    const observer = new MutationObserver(updateAuthModal);
+    observer.observe(document.body || document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
