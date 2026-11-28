@@ -1450,57 +1450,66 @@ document.addEventListener("DOMContentLoaded", function () {
   setInterval(ensureAuthFields, 400);
 })();
 </script>
-    <script id="ptSaDropshippingBranding">
+   <script id="ptSaDropshippingBranding">
 (function fixSaHeaderClean() {
   const BRAND_MAIN = "SA Dropshipping";
   const BRAND_SUB = "DROPSHIPPING HUB";
 
   const SA_LOGO_SVG = `
-    <svg viewBox="0 0 220 205" xmlns="http://www.w3.org/2000/svg" style="height:54px;width:60px;background:#ffffff;border-radius:11px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,0.35);flex-shrink:0;display:block;">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" style="height:66px;width:74px;background:linear-gradient(145deg,#ffffff 0%,#f8fafc 100%);border-radius:14px;padding:4px 5px;border:1.5px solid rgba(56,189,248,0.45);box-shadow:0 6px 18px rgba(0,0,0,0.42);flex-shrink:0;display:block;">
       <defs>
         <linearGradient id="saBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0ea5e9"/>
-          <stop offset="55%" stop-color="#0284c7"/>
-          <stop offset="100%" stop-color="#1d4ed8"/>
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="50%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#1e40af"/>
         </linearGradient>
         <linearGradient id="saDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#0f172a"/>
           <stop offset="100%" stop-color="#1e293b"/>
         </linearGradient>
+        <linearGradient id="saGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
       </defs>
 
-      <path d="M52,92 A58,58 0 0,1 168,92 Z" fill="url(#saBlueGrad)"/>
-      <path d="M74,52 Q86,44 96,55 Q92,68 78,66 Z" fill="#e0f2fe" opacity="0.85"/>
-      <path d="M116,42 Q138,38 148,54 Q142,68 126,64 Q118,56 116,42 Z" fill="#e0f2fe" opacity="0.85"/>
-      <path d="M134,68 Q152,66 158,82 L138,84 Z" fill="#e0f2fe" opacity="0.85"/>
+      <!-- Globe Dome -->
+      <path d="M52,90 A58,58 0 0,1 168,90 Z" fill="url(#saBlueGrad)"/>
+      <path d="M74,50 Q86,42 96,53 Q92,66 78,64 Z" fill="#e0f2fe" opacity="0.9"/>
+      <path d="M116,40 Q138,36 148,52 Q142,66 126,62 Q118,54 116,40 Z" fill="#e0f2fe" opacity="0.9"/>
+      <path d="M134,66 Q152,64 158,80 L138,82 Z" fill="#e0f2fe" opacity="0.9"/>
 
-      <path d="M22,102 C8,76 44,42 104,34 C54,48 28,74 38,94 C43,102 54,104 66,102 C46,112 28,112 22,102 Z" fill="url(#saBlueGrad)"/>
-      <path d="M178,56 C198,70 198,96 172,110 C188,94 188,72 174,60 Z" fill="url(#saDarkGrad)"/>
+      <!-- Dynamic Orbit Swooshes -->
+      <path d="M20,100 C6,74 44,40 104,32 C54,46 28,72 38,92 C43,100 54,102 66,100 C46,110 26,110 20,100 Z" fill="url(#saBlueGrad)"/>
+      <path d="M178,54 C198,68 198,94 172,108 C188,92 188,70 174,58 Z" fill="url(#saGoldGrad)"/>
 
-      <rect x="46" y="64" width="128" height="54" rx="8" fill="#ffffff"/>
+      <!-- Bold SA Monogram Box -->
+      <rect x="44" y="61" width="132" height="56" rx="10" fill="#ffffff"/>
+      <text x="52" y="110" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="58" font-style="italic" fill="#090d16">S</text>
+      <text x="106" y="110" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="58" font-style="italic" fill="url(#saBlueGrad)">A</text>
 
-      <text x="53" y="112" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="56" font-style="italic" fill="#090d16">S</text>
-      <text x="106" y="112" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="56" font-style="italic" fill="url(#saBlueGrad)">A</text>
-
-      <text x="110" y="137" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23" letter-spacing="-0.4">
-        <tspan fill="#090d16">Drop</tspan><tspan fill="#0369a1">shipping</tspan>
+      <!-- Brand Subtitle inside Emblem -->
+      <text x="110" y="136" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" letter-spacing="-0.3">
+        <tspan fill="#090d16">Drop</tspan><tspan fill="#0284c7">shipping</tspan>
       </text>
 
-      <line x1="22" y1="154" x2="44" y2="154" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
-      <rect x="48" y="144" width="124" height="19" rx="9.5" fill="url(#saBlueGrad)"/>
-      <text x="110" y="157" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-style="italic" font-size="11.5" fill="#ffffff">– Shop Worldwide –</text>
-      <line x1="176" y1="154" x2="198" y2="154" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Worldwide Ribbon -->
+      <line x1="20" y1="153" x2="42" y2="153" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="46" y="143" width="128" height="20" rx="10" fill="url(#saDarkGrad)"/>
+      <text x="110" y="156.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" letter-spacing="0.5" fill="#38bdf8">SHOP WORLDWIDE</text>
+      <line x1="178" y1="153" x2="200" y2="153" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
 
-      <line x1="72" y1="176" x2="96" y2="176" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="66" y1="182" x2="96" y2="182" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="76" y1="188" x2="96" y2="188" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
-      <rect x="98" y="170" width="28" height="18" rx="2" fill="url(#saBlueGrad)"/>
-      <path d="M126,175 L136,175 L140,182 L140,188 L126,188 Z" fill="#090d16"/>
-      <polygon points="128,177 134,177 137,181 128,181" fill="#ffffff"/>
-      <circle cx="106" cy="190" r="4" fill="#090d16"/>
-      <circle cx="106" cy="190" r="1.6" fill="#ffffff"/>
-      <circle cx="133" cy="190" r="4" fill="#090d16"/>
-      <circle cx="133" cy="190" r="1.6" fill="#ffffff"/>
+      <!-- Express Delivery Truck -->
+      <line x1="68" y1="175" x2="94" y2="175" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="62" y1="181" x2="94" y2="181" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="72" y1="187" x2="94" y2="187" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="96" y="169" width="30" height="19" rx="2.5" fill="url(#saBlueGrad)"/>
+      <path d="M126,174 L137,174 L141,181 L141,188 L126,188 Z" fill="#090d16"/>
+      <polygon points="128,176 135,176 138,180 128,180" fill="#ffffff"/>
+      <circle cx="105" cy="190" r="4.2" fill="#090d16"/>
+      <circle cx="105" cy="190" r="1.7" fill="#ffffff"/>
+      <circle cx="134" cy="190" r="4.2" fill="#090d16"/>
+      <circle cx="134" cy="190" r="1.7" fill="#ffffff"/>
     </svg>
   `;
 
@@ -1559,28 +1568,29 @@ document.addEventListener("DOMContentLoaded", function () {
     removeTopStrayBrandText(header);
 
     target.innerHTML = "";
-    target.style.display = "flex";
+    target.style.display = "inline-flex";
     target.style.alignItems = "center";
-    target.style.gap = "12px";
+    target.style.gap = "14px";
     target.style.textDecoration = "none";
     target.style.flexShrink = "0";
+    target.style.padding = "2px 0";
 
     const logoHolder = document.createElement("div");
     logoHolder.style.cssText = "display:flex;align-items:center;justify-content:center;flex-shrink:0;";
     logoHolder.innerHTML = SA_LOGO_SVG.trim();
 
     const textWrap = document.createElement("div");
-    textWrap.style.cssText = "display:flex;flex-direction:column;line-height:1.15;";
+    textWrap.style.cssText = "display:flex;flex-direction:column;justify-content:center;line-height:1.15;";
 
     const titleEl = document.createElement("span");
     titleEl.textContent = BRAND_MAIN;
     titleEl.style.cssText =
-      "color:#ffffff;font-size:17px;font-weight:800;letter-spacing:0.2px;white-space:nowrap;";
+      "color:#ffffff;font-size:21px;font-weight:900;letter-spacing:0.3px;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,0.35);";
 
     const subEl = document.createElement("span");
     subEl.textContent = BRAND_SUB;
     subEl.style.cssText =
-      "color:#fbbf24;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;margin-top:2px;";
+      "color:#38bdf8;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;margin-top:4px;";
 
     textWrap.appendChild(titleEl);
     textWrap.appendChild(subEl);
