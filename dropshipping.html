@@ -1668,9 +1668,6 @@ document.addEventListener("DOMContentLoaded", function () {
     </svg>
   `;
 
-  let isUpdating = false;
-  let timerId = null;
-
   function injectModalThemeCss() {
     if (document.getElementById("ptSaModalThemeCss")) return;
     const style = document.createElement("style");
@@ -1706,117 +1703,79 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function findAuthModalCard() {
-    const allDivs = Array.from(document.querySelectorAll("div, section"));
-    return allDivs.find((el) => {
-      if (el.offsetParent === null && !el.closest("[style*='display: flex'], [style*='display: block'], .fixed")) {
-        return false;
+    const pwdInput = document.querySelector("input[type='password']");
+    if (!pwdInput) return null;
+
+    let el = pwdInput.parentElement;
+    for (let i = 0; i < 8 && el && el !== document.body; i++) {
+      const hasEmail = !!el.querySelector("input[type='email'], input[name*='email' i], input[placeholder*='email' i]");
+      const hasBtn = !!el.querySelector("button");
+      if (hasEmail && hasBtn) {
+        return el;
       }
-      const text = (el.innerText || "").toLowerCase();
-      const hasInputs = el.querySelectorAll("input").length >= 2;
-      const hasAuthKeywords =
-        text.includes("prime traders") ||
-        text.includes("student portal") ||
-        text.includes("reseller portal") ||
-        (text.includes("email address") && text.includes("password"));
-      const rect = el.getBoundingClientRect();
-      return hasInputs && hasAuthKeywords && rect.width > 260 && rect.width < 680 && rect.height > 260;
-    }) || null;
+      el = el.parentElement;
+    }
+    return null;
   }
 
   function updateAuthModal() {
-    if (isUpdating) return;
-    isUpdating = true;
+    injectModalThemeCss();
+    const card = findAuthModalCard();
+    if (!card) return;
 
-    try {
-      injectModalThemeCss();
-      const card = findAuthModalCard();
-      if (!card) return;
+    card.classList.add("pt-sa-auth-card");
 
-      if (!card.classList.contains("pt-sa-auth-card")) {
-        card.classList.add("pt-sa-auth-card");
+    if (!card.querySelector(".pt-sa-modal-logo")) {
+      const pBadge = Array.from(card.querySelectorAll("div, span, a")).find(
+        (el) => el.children.length === 0 && (el.textContent || "").trim() === "P"
+      );
+      if (pBadge) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "pt-sa-modal-logo";
+        wrapper.style.cssText = "margin-bottom:10px;display:flex;justify-content:center;";
+        wrapper.innerHTML = SA_MODAL_LOGO_SVG.trim();
+        pBadge.replaceWith(wrapper);
       }
-
-      if (!card.querySelector(".pt-sa-modal-logo")) {
-        const candidates = Array.from(card.querySelectorAll("div, span, a"));
-        const pBadge = candidates.find((el) => {
-          if (el.children.length > 0 || el.dataset.saDone === "1") return false;
-          const txt = (el.textContent || "").trim();
-          const rect = el.getBoundingClientRect();
-          return txt === "P" && rect.width >= 24 && rect.width <= 72 && rect.height >= 24 && rect.height <= 72;
-        });
-
-        if (pBadge) {
-          const wrapper = document.createElement("div");
-          wrapper.className = "pt-sa-modal-logo";
-          wrapper.dataset.saDone = "1";
-          wrapper.style.cssText = "margin-bottom:10px;display:flex;justify-content:center;";
-          wrapper.innerHTML = SA_MODAL_LOGO_SVG.trim();
-          pBadge.replaceWith(wrapper);
-        }
-      }
-
-      const leafEls = Array.from(card.querySelectorAll("h1, h2, h3, h4, p, span, button, a, label"))
-        .filter((el) => el.children.length === 0 && el.dataset.saDone !== "1");
-
-      leafEls.forEach((el) => {
-        const txt = (el.textContent || "").trim();
-        if (!txt) return;
-
-        if (/^prime traders$/i.test(txt)) {
-          el.dataset.saDone = "1";
-          el.textContent = BRAND_NAME;
-          el.style.color = "#ffffff";
-          el.style.fontWeight = "900";
-          el.style.letterSpacing = "0.4px";
-        } else if (/e-?commerce student portal/i.test(txt)) {
-          el.dataset.saDone = "1";
-          el.textContent = PORTAL_SUBTITLE;
-          el.style.color = "#38bdf8";
-          el.style.fontWeight = "800";
-          el.style.letterSpacing = "1.6px";
-        } else if (/^student login$/i.test(txt)) {
-          el.dataset.saDone = "1";
-          el.textContent = "Reseller Login";
-        } else if (/^register student$/i.test(txt)) {
-          el.dataset.saDone = "1";
-          el.textContent = "Register Reseller";
-        } else if (/sign in to student dashboard/i.test(txt)) {
-          el.dataset.saDone = "1";
-          el.textContent = "SIGN IN TO RESELLER DASHBOARD";
-          el.classList.add("pt-sa-auth-submit");
-        } else if (/sign in|dashboard/i.test(txt) && el.tagName === "BUTTON") {
-          el.dataset.saDone = "1";
-          el.classList.add("pt-sa-auth-submit");
-        }
-      });
-    } finally {
-      setTimeout(() => {
-        isUpdating = false;
-      }, 80);
     }
-  }
 
-  function scheduleUpdate() {
-    if (isUpdating || timerId) return;
-    timerId = setTimeout(() => {
-      timerId = null;
-      updateAuthModal();
-    }, 120);
-  }
+    const leafEls = Array.from(card.querySelectorAll("h1, h2, h3, h4, p, span, button, a, label"))
+      .filter((el) => el.children.length === 0 && !el.closest(".pt-sa-modal-logo"));
 
-  function init() {
-    updateAuthModal();
-    const observer = new MutationObserver(scheduleUpdate);
-    observer.observe(document.body || document.documentElement, {
-      childList: true,
-      subtree: true
+    leafEls.forEach((el) => {
+      const txt = (el.textContent || "").trim();
+      if (!txt) return;
+
+      if (/^prime traders$/i.test(txt)) {
+        el.textContent = BRAND_NAME;
+        el.style.color = "#ffffff";
+        el.style.fontWeight = "900";
+        el.style.letterSpacing = "0.4px";
+      } else if (/e-?commerce student portal/i.test(txt)) {
+        el.textContent = PORTAL_SUBTITLE;
+        el.style.color = "#38bdf8";
+        el.style.fontWeight = "800";
+        el.style.letterSpacing = "1.6px";
+      } else if (/^student login$/i.test(txt)) {
+        el.textContent = "Reseller Login";
+      } else if (/^register student$/i.test(txt)) {
+        el.textContent = "Register Reseller";
+      } else if (/sign in to student dashboard/i.test(txt)) {
+        el.textContent = "SIGN IN TO RESELLER DASHBOARD";
+        el.classList.add("pt-sa-auth-submit");
+      } else if (/sign in|dashboard/i.test(txt) && el.tagName === "BUTTON") {
+        el.classList.add("pt-sa-auth-submit");
+      }
     });
   }
 
+  document.addEventListener("click", () => {
+    setTimeout(updateAuthModal, 180);
+  });
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
+    document.addEventListener("DOMContentLoaded", () => setTimeout(updateAuthModal, 200), { once: true });
   } else {
-    init();
+    setTimeout(updateAuthModal, 200);
   }
 })();
 </script>
