@@ -147,10 +147,10 @@
     }
   }
 </style>
-
 <script>
 (function mountExactLumiereLamp() {
   let isLightOn = true;
+  let isSyncing = false;
 
   function playCordSound(turnedOn) {
     try {
@@ -241,7 +241,7 @@
     holder.className = "lumiere-lamp-holder lamp-lit";
     holder.innerHTML = `
       <div class="lumiere-beam-to-login"></div>
-      <svg class="lumiere-lamp-art" viewBox="0 0 240 310" width="245" height="315">
+      <svg class="lumiere-lamp-art" viewBox="0 0 240 310" width="330" height="420">
         <defs>
           <radialGradient id="lumiereShadeInner" cx="55%" cy="35%" r="65%">
             <stop offset="0%" stop-color="#fef08a"/>
@@ -260,38 +260,29 @@
           </linearGradient>
         </defs>
 
-        <!-- Bulb Outer Glow -->
         <circle class="lumiere-aura" cx="158" cy="112" r="46" fill="url(#lumiereBulbAura)"/>
 
-        <!-- Base -->
         <ellipse cx="78" cy="282" rx="52" ry="10" fill="#18181b" stroke="#ca8a04" stroke-width="2"/>
         <ellipse cx="78" cy="278" rx="42" ry="6" fill="#27272a"/>
         <path d="M64 277 L69 262 L87 262 L92 277 Z" fill="url(#lumiereMetalArm)"/>
         <circle cx="78" cy="262" r="6" fill="#eab308"/>
 
-        <!-- Lower & Upper Articulated Arms -->
         <line x1="78" y1="260" x2="112" y2="178" stroke="url(#lumiereMetalArm)" stroke-width="9" stroke-linecap="round"/>
         <line x1="78" y1="260" x2="112" y2="178" stroke="#d4d4d8" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
 
-        <!-- Elbow Joint -->
         <circle cx="112" cy="178" r="10.5" fill="#27272a" stroke="#eab308" stroke-width="2.5"/>
         <circle cx="112" cy="178" r="4" fill="#facc15"/>
 
-        <!-- Upper Arm -->
         <line x1="112" y1="178" x2="152" y2="92" stroke="url(#lumiereMetalArm)" stroke-width="8" stroke-linecap="round"/>
         <line x1="112" y1="178" x2="152" y2="92" stroke="#e4e4e7" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
 
-        <!-- Top Joint -->
         <circle cx="152" cy="92" r="8" fill="#27272a" stroke="#eab308" stroke-width="2"/>
 
-        <!-- Dome Shade (Outer + Warm Inner Rim) -->
         <path d="M108 100 C116 54, 196 54, 204 100 Z" fill="#27272a" stroke="#52525b" stroke-width="2"/>
         <path d="M111 100 C142 108, 171 108, 201 100 C174 92, 138 92, 111 100 Z" class="lumiere-inner-shade" fill="url(#lumiereShadeInner)"/>
 
-        <!-- Bulb -->
         <circle class="lumiere-bulb" cx="158" cy="108" r="10.5" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5"/>
 
-        <!-- Pull Cord with Teardrop Handle -->
         <g class="lumiere-pull-cord" title="Pull cord to toggle light">
           <line x1="168" y1="104" x2="168" y2="178" stroke="#eab308" stroke-width="2.2"/>
           <path d="M168 178 C162 186, 162 195, 168 198 C174 195, 174 186, 168 178 Z" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/>
@@ -360,15 +351,13 @@
     box.classList.toggle("lumiere-form-glow", isLightOn);
   }
 
- let isSyncing = false;
-  const origRefresh = refreshStage;
   function safeRefreshStage() {
     if (isSyncing) return;
     isSyncing = true;
     try {
-      origRefresh();
+      refreshStage();
     } finally {
-      setTimeout(() => { isSyncing = false; }, 120);
+      setTimeout(() => { isSyncing = false; }, 140);
     }
   }
 
@@ -378,15 +367,10 @@
     setTimeout(safeRefreshStage, 150);
   }
 
-  document.addEventListener("click", () => setTimeout(safeRefreshStage, 120));
-  if (typeof observer !== "undefined" && observer) {
-    observer.observe(document.body || document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class", "style"]
-    });
-  }
+  document.addEventListener("click", () => {
+    setTimeout(safeRefreshStage, 120);
+    setTimeout(safeRefreshStage, 350);
+  });
 })();
 </script>
     <meta charset="UTF-8">
