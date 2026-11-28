@@ -393,11 +393,14 @@
   }
 
   document.addEventListener("click", () => setTimeout(safeRefreshStage, 120));
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["class", "style"]
-  });
+  if (typeof observer !== "undefined" && observer) {
+    observer.observe(document.body || document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style"]
+    });
+  }
 })();
 </script>
     <meta charset="UTF-8">
