@@ -3,7 +3,7 @@
 <head>
         <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230284c7'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23ffffff'%3ESA%3C/text%3E%3C/svg%3E" />
         <link rel="icon" href="data:," />
-        <style>
+       <style>
   .lumiere-stars-backdrop {
     position: fixed !important;
     inset: 0 !important;
@@ -45,29 +45,28 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 40px;
+    gap: 48px;
     width: 100%;
-    max-width: 1020px;
+    max-width: 1120px;
     margin: 0 auto;
   }
 
   .lumiere-lamp-holder {
     position: relative;
-    width: 260px;
-    height: 330px;
+    width: 340px;
+    height: 430px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
-  /* Warm light cast toward the login card on the right */
   .lumiere-beam-to-login {
     position: absolute;
-    top: 95px;
-    left: 145px;
-    width: 360px;
-    height: 220px;
+    top: 120px;
+    left: 185px;
+    width: 440px;
+    height: 260px;
     background: radial-gradient(
       ellipse at 12% 48%,
       rgba(250, 204, 21, 0.34) 0%,
@@ -88,6 +87,8 @@
   .lumiere-lamp-art {
     position: relative;
     z-index: 2;
+    width: 330px;
+    height: 420px;
     overflow: visible;
   }
 
@@ -99,11 +100,11 @@
   }
 
   .lumiere-pull-cord.is-pulled {
-    transform: translateY(9px);
+    transform: translateY(10px);
   }
 
   .lumiere-form-glow {
-    box-shadow: -24px 0 52px rgba(250, 204, 21, 0.25), 0 22px 50px rgba(0, 0, 0, 0.68) !important;
+    box-shadow: -26px 0 56px rgba(250, 204, 21, 0.25), 0 22px 50px rgba(0, 0, 0, 0.68) !important;
     border-color: rgba(250, 204, 21, 0.45) !important;
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
@@ -117,21 +118,21 @@
     }
 
     .lumiere-lamp-holder {
-      width: 220px !important;
-      height: 225px !important;
+      width: 250px !important;
+      height: 265px !important;
       margin-bottom: -10px;
     }
 
     .lumiere-lamp-art {
-      width: 210px !important;
-      height: 220px !important;
+      width: 245px !important;
+      height: 260px !important;
     }
 
     .lumiere-beam-to-login {
-      top: 78px !important;
+      top: 86px !important;
       left: 50% !important;
-      width: 290px !important;
-      height: 185px !important;
+      width: 320px !important;
+      height: 200px !important;
       transform: translateX(-50%) rotate(6deg) !important;
       background: radial-gradient(
         ellipse at 50% 15%,
