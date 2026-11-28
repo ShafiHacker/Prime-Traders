@@ -1742,36 +1742,25 @@ document.addEventListener("DOMContentLoaded", function () {
     const style = document.createElement("style");
     style.id = "ptSaModalThemeCss";
     style.textContent = `
-      .pt-sa-backdrop-layer {
-        position: fixed !important;
-        inset: 0 !important;
-        z-index: 20 !important;
-        pointer-events: none !important;
-        background:
-          radial-gradient(circle at 26% 42%, rgba(245, 158, 11, 0.14) 0%, rgba(15, 23, 42, 0.55) 42%, rgba(2, 6, 23, 0.92) 100%) !important;
-        overflow: hidden !important;
-      }
       .pt-sa-star-dot {
-        position: absolute !important;
+        position: fixed !important;
         border-radius: 9999px !important;
         pointer-events: none !important;
+        z-index: 9991 !important;
       }
       .pt-sa-lamp-wrap {
         position: fixed !important;
-        left: clamp(24px, 14vw, 210px) !important;
-        bottom: clamp(18px, 6vh, 56px) !important;
-        width: clamp(220px, 25vw, 350px) !important;
-        height: clamp(270px, 36vh, 440px) !important;
-        z-index: 25 !important;
+        left: clamp(24px, 14vw, 200px) !important;
+        bottom: clamp(18px, 6vh, 52px) !important;
+        width: clamp(220px, 25vw, 340px) !important;
+        height: clamp(270px, 36vh, 430px) !important;
+        z-index: 9992 !important;
         pointer-events: none !important;
         filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.7)) !important;
       }
-      .pt-sa-auth-overlay-top {
-        z-index: 9990 !important;
-      }
       .pt-sa-auth-card {
         position: relative !important;
-        z-index: 9999 !important;
+        z-index: 9998 !important;
         background: linear-gradient(165deg, #0b1324 0%, #070d19 100%) !important;
         border: 1px solid rgba(56, 189, 248, 0.28) !important;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8) !important;
@@ -1805,9 +1794,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.head.appendChild(style);
   }
 
-  function findVisibleAuthModalCard() {
+  function findStrictlyVisibleAuthModalCard() {
     const pwdInputs = Array.from(document.querySelectorAll("input[type='password']"));
     for (const pwd of pwdInputs) {
+      if (pwd.offsetParent === null) continue;
       let el = pwd.parentElement;
       for (let i = 0; i < 8 && el && el !== document.body; i++) {
         const st = window.getComputedStyle(el);
@@ -1815,9 +1805,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const isVisible =
           st.display !== "none" &&
           st.visibility !== "hidden" &&
-          parseFloat(st.opacity || "1") > 0.05 &&
-          rect.width > 240 &&
-          rect.height > 240;
+          parseFloat(st.opacity || "1") > 0.1 &&
+          rect.width > 250 &&
+          rect.width < window.innerWidth * 0.92 &&
+          rect.height > 250;
 
         if (isVisible) {
           const hasEmail = !!el.querySelector("input[type='email'], input[name*='email' i], input[placeholder*='email' i]");
@@ -1832,59 +1823,44 @@ document.addEventListener("DOMContentLoaded", function () {
     return null;
   }
 
-  function createBackdropElements() {
-    if (!document.getElementById("ptSaBackdropLayer")) {
-      const layer = document.createElement("div");
-      layer.id = "ptSaBackdropLayer";
-      layer.className = "pt-sa-backdrop-layer";
-      layer.style.display = "none";
-
-      const dots = [
-        [8, 12, 2.2, "#fbbf24", 0.72], [15, 28, 1.6, "#e2e8f0", 0.55], [22, 9, 3.0, "#f59e0b", 0.82],
-        [34, 19, 1.8, "#cbd5e1", 0.52], [46, 11, 2.5, "#fde047", 0.75], [58, 22, 1.5, "#94a3b8", 0.5],
-        [68, 14, 2.8, "#fbbf24", 0.72], [81, 10, 2.0, "#e2e8f0", 0.6], [91, 24, 2.6, "#f59e0b", 0.76],
-        [11, 48, 2.0, "#fde047", 0.65], [27, 44, 1.5, "#e2e8f0", 0.48], [39, 56, 2.4, "#fbbf24", 0.72],
-        [53, 42, 1.7, "#cbd5e1", 0.52], [64, 52, 2.9, "#f59e0b", 0.8], [76, 38, 1.8, "#e2e8f0", 0.6],
-        [88, 49, 2.5, "#fbbf24", 0.72], [94, 66, 2.0, "#fde047", 0.65], [6, 74, 2.6, "#f59e0b", 0.76],
-        [19, 82, 1.7, "#e2e8f0", 0.55], [32, 76, 2.4, "#fbbf24", 0.72], [47, 85, 1.6, "#94a3b8", 0.5],
-        [61, 79, 2.8, "#fde047", 0.75], [73, 88, 2.0, "#e2e8f0", 0.6], [85, 81, 2.6, "#f59e0b", 0.76]
-      ];
-
-      dots.forEach(([x, y, size, color, op]) => {
-        const dot = document.createElement("span");
-        dot.className = "pt-sa-star-dot";
-        dot.style.left = x + "%";
-        dot.style.top = y + "%";
-        dot.style.width = size + "px";
-        dot.style.height = size + "px";
-        dot.style.background = color;
-        dot.style.opacity = String(op);
-        dot.style.boxShadow = `0 0 ${Math.max(4, size * 2.5)}px ${color}`;
-        layer.appendChild(dot);
-      });
-
-      document.body.appendChild(layer);
-    }
-
-    if (!document.getElementById("ptSaLampWrap")) {
-      const lampWrap = document.createElement("div");
-      lampWrap.id = "ptSaLampWrap";
-      lampWrap.className = "pt-sa-lamp-wrap";
-      lampWrap.style.display = "none";
-      lampWrap.innerHTML = DESK_LAMP_SVG.trim();
-      document.body.appendChild(lampWrap);
-    }
+  function removeLampAndStars() {
+    document.querySelectorAll(".pt-sa-lamp-wrap, .pt-sa-star-dot").forEach((n) => n.remove());
   }
 
-  function setBackdropVisibility(show, card) {
-    createBackdropElements();
-    const layer = document.getElementById("ptSaBackdropLayer");
-    const lamp = document.getElementById("ptSaLampWrap");
-    if (layer) layer.style.display = show ? "block" : "none";
-    if (lamp) lamp.style.display = show ? "block" : "none";
+  function renderLampAndStars(card) {
+    if (document.getElementById("ptSaLampWrap")) return;
 
-    if (show && card && card.parentElement && card.parentElement !== document.body) {
-      card.parentElement.classList.add("pt-sa-auth-overlay-top");
+    const scatteredDots = [
+      [7, 14, 2.2, "#fbbf24", 0.72], [18, 26, 1.7, "#e2e8f0", 0.55], [29, 11, 2.8, "#f59e0b", 0.8],
+      [43, 18, 1.8, "#cbd5e1", 0.5], [57, 10, 2.4, "#fde047", 0.72], [72, 16, 2.6, "#fbbf24", 0.7],
+      [87, 12, 2.0, "#e2e8f0", 0.58], [93, 29, 2.5, "#f59e0b", 0.74], [12, 52, 2.0, "#fde047", 0.65],
+      [25, 64, 1.6, "#e2e8f0", 0.48], [38, 41, 2.3, "#fbbf24", 0.7], [52, 58, 1.8, "#cbd5e1", 0.52],
+      [68, 45, 2.7, "#f59e0b", 0.78], [82, 53, 1.9, "#e2e8f0", 0.58], [91, 72, 2.4, "#fbbf24", 0.72],
+      [9, 83, 2.5, "#f59e0b", 0.74], [24, 88, 1.7, "#e2e8f0", 0.55], [49, 84, 2.6, "#fde047", 0.75],
+      [66, 86, 1.9, "#cbd5e1", 0.55], [84, 89, 2.5, "#fbbf24", 0.72]
+    ];
+
+    scatteredDots.forEach(([x, y, size, color, op]) => {
+      const dot = document.createElement("span");
+      dot.className = "pt-sa-star-dot";
+      dot.style.left = x + "%";
+      dot.style.top = y + "%";
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.background = color;
+      dot.style.opacity = String(op);
+      dot.style.boxShadow = `0 0 ${Math.max(4, size * 2.5)}px ${color}`;
+      document.body.appendChild(dot);
+    });
+
+    const lampWrap = document.createElement("div");
+    lampWrap.id = "ptSaLampWrap";
+    lampWrap.className = "pt-sa-lamp-wrap";
+    lampWrap.innerHTML = DESK_LAMP_SVG.trim();
+    document.body.appendChild(lampWrap);
+
+    if (card && card.parentElement && card.parentElement !== document.body) {
+      card.parentElement.style.zIndex = "9995";
     }
   }
 
@@ -1945,24 +1921,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function syncState() {
     injectModalThemeCss();
-    const visibleCard = findVisibleAuthModalCard();
+    const visibleCard = findStrictlyVisibleAuthModalCard();
     if (visibleCard) {
-      setBackdropVisibility(true, visibleCard);
+      renderLampAndStars(visibleCard);
       applyBrandingToCard(visibleCard);
     } else {
-      setBackdropVisibility(false, null);
+      removeLampAndStars();
     }
   }
 
   document.addEventListener("click", () => {
-    setTimeout(syncState, 60);
-    setTimeout(syncState, 240);
+    removeLampAndStars();
+    setTimeout(syncState, 120);
+    setTimeout(syncState, 320);
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(syncState, 150), { once: true });
+    document.addEventListener("DOMContentLoaded", () => setTimeout(syncState, 200), { once: true });
   } else {
-    setTimeout(syncState, 150);
+    setTimeout(syncState, 200);
   }
 })();
 </script>
