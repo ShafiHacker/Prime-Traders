@@ -1617,7 +1617,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const PORTAL_SUBTITLE = "RESELLER PORTAL";
 
   const SA_MODAL_LOGO_SVG = `
-    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" style="height:64px;width:72px;background:linear-gradient(145deg,#ffffff 0%,#f8fafc 100%);border-radius:14px;padding:4px 5px;border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 8px 22px rgba(2,6,23,0.55);display:block;margin:0 auto;">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" style="height:66px;width:74px;background:linear-gradient(145deg,#ffffff 0%,#f8fafc 100%);border-radius:14px;padding:4px 5px;border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 8px 22px rgba(2,6,23,0.55);display:block;margin:0 auto;">
       <defs>
         <linearGradient id="saModalBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#38bdf8"/>
@@ -1699,51 +1699,40 @@ document.addEventListener("DOMContentLoaded", function () {
         </linearGradient>
       </defs>
 
-      <!-- Warm Light Cone -->
       <polygon points="175,148 360,210 360,410 135,365" fill="url(#lampBeamGrad)"/>
       <circle cx="182" cy="156" r="95" fill="url(#lampBulbGlow)"/>
 
-      <!-- Floor Shadow -->
       <ellipse cx="122" cy="396" rx="88" ry="13" fill="#000000" opacity="0.65"/>
 
-      <!-- Lamp Base -->
       <ellipse cx="122" cy="388" rx="74" ry="11" fill="url(#lampMetalGrad)"/>
       <ellipse cx="122" cy="385" rx="68" ry="8.5" fill="none" stroke="url(#lampGoldGrad)" stroke-width="2.2"/>
       <ellipse cx="122" cy="380" rx="22" ry="5" fill="#0f172a"/>
 
-      <!-- Lower Arm -->
       <line x1="122" y1="378" x2="166" y2="254" stroke="#020617" stroke-width="15" stroke-linecap="round"/>
       <line x1="122" y1="378" x2="166" y2="254" stroke="url(#lampMetalGrad)" stroke-width="11" stroke-linecap="round"/>
       <line x1="120" y1="376" x2="164" y2="252" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
 
-      <!-- Center Joint -->
       <circle cx="166" cy="254" r="21" fill="url(#lampGoldGrad)"/>
       <circle cx="166" cy="254" r="14" fill="#0f172a"/>
       <circle cx="166" cy="254" r="6" fill="url(#lampGoldGrad)"/>
 
-      <!-- Upper Arm -->
       <line x1="166" y1="254" x2="122" y2="146" stroke="#020617" stroke-width="14" stroke-linecap="round"/>
       <line x1="166" y1="254" x2="122" y2="146" stroke="url(#lampMetalGrad)" stroke-width="10" stroke-linecap="round"/>
       <line x1="120" y1="146" x2="142" y2="122" stroke="url(#lampMetalGrad)" stroke-width="11" stroke-linecap="round"/>
 
-      <!-- Top Pivot -->
       <circle cx="122" cy="146" r="11" fill="url(#lampGoldGrad)"/>
       <circle cx="122" cy="146" r="4.5" fill="#0f172a"/>
 
-      <!-- Pull Cord & Teardrop Switch -->
       <line x1="186" y1="162" x2="186" y2="274" stroke="#fbbf24" stroke-width="2.2"/>
       <path d="M186,272 C192,282 192,292 186,295 C180,292 180,282 186,272 Z" fill="url(#lampGoldGrad)"/>
 
-      <!-- Glowing Bulb -->
       <circle cx="182" cy="156" r="17" fill="#fef08a"/>
       <circle cx="182" cy="156" r="11" fill="#ffffff"/>
       <rect x="174" y="135" width="16" height="8" rx="2" fill="#cbd5e1"/>
 
-      <!-- Lampshade Dome -->
       <path d="M128,116 C138,76 218,86 226,154 L132,126 Z" fill="url(#lampShadeGrad)"/>
       <path d="M132,126 L226,154" stroke="url(#lampGoldGrad)" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M136,125 L222,151" stroke="#f59e0b" stroke-width="6" opacity="0.45"/>
-      <!-- Glossy Highlight on Shade -->
       <path d="M148,96 C168,86 196,94 210,116" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
     </svg>
   `;
@@ -1759,7 +1748,7 @@ document.addEventListener("DOMContentLoaded", function () {
         z-index: 40 !important;
         pointer-events: none !important;
         background:
-          radial-gradient(circle at 26% 42%, rgba(245, 158, 11, 0.14) 0%, rgba(15, 23, 42, 0.35) 38%, rgba(2, 6, 23, 0.94) 100%) !important;
+          radial-gradient(circle at 26% 42%, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.42) 40%, rgba(2, 6, 23, 0.95) 100%) !important;
         overflow: hidden !important;
       }
       .pt-sa-star-dot {
@@ -1771,18 +1760,18 @@ document.addEventListener("DOMContentLoaded", function () {
         position: fixed !important;
         left: clamp(24px, 14vw, 210px) !important;
         bottom: clamp(18px, 6vh, 56px) !important;
-        width: clamp(210px, 24vw, 340px) !important;
-        height: clamp(260px, 34vh, 430px) !important;
+        width: clamp(220px, 25vw, 350px) !important;
+        height: clamp(270px, 36vh, 440px) !important;
         z-index: 41 !important;
         pointer-events: none !important;
-        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.65)) !important;
+        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.7)) !important;
       }
       .pt-sa-auth-card {
         position: relative !important;
         z-index: 50 !important;
         background: linear-gradient(165deg, #0b1324 0%, #070d19 100%) !important;
-        border: 1px solid rgba(56, 189, 248, 0.26) !important;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78) !important;
+        border: 1px solid rgba(56, 189, 248, 0.28) !important;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8) !important;
         border-radius: 18px !important;
       }
       .pt-sa-auth-card input {
@@ -1813,63 +1802,85 @@ document.addEventListener("DOMContentLoaded", function () {
     document.head.appendChild(style);
   }
 
-  function findAuthModalCard() {
-    const pwdInput = document.querySelector("input[type='password']");
-    if (!pwdInput) return null;
+  function findVisibleAuthModalCard() {
+    const pwdInputs = Array.from(document.querySelectorAll("input[type='password']"));
+    for (const pwd of pwdInputs) {
+      let el = pwd.parentElement;
+      for (let i = 0; i < 8 && el && el !== document.body; i++) {
+        const st = window.getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        const isVisible =
+          st.display !== "none" &&
+          st.visibility !== "hidden" &&
+          parseFloat(st.opacity || "1") > 0.05 &&
+          rect.width > 240 &&
+          rect.height > 240;
 
-    let el = pwdInput.parentElement;
-    for (let i = 0; i < 8 && el && el !== document.body; i++) {
-      const hasEmail = !!el.querySelector("input[type='email'], input[name*='email' i], input[placeholder*='email' i]");
-      const hasBtn = !!el.querySelector("button");
-      if (hasEmail && hasBtn) {
-        return el;
+        if (isVisible) {
+          const hasEmail = !!el.querySelector("input[type='email'], input[name*='email' i], input[placeholder*='email' i]");
+          const hasBtn = !!el.querySelector("button");
+          if (hasEmail && hasBtn) {
+            return el;
+          }
+        }
+        el = el.parentElement;
       }
-      el = el.parentElement;
     }
     return null;
   }
 
-  function ensureStarryLampBackdrop(card) {
-    if (document.getElementById("ptSaBackdropLayer")) return;
+  function createBackdropElements() {
+    if (!document.getElementById("ptSaBackdropLayer")) {
+      const layer = document.createElement("div");
+      layer.id = "ptSaBackdropLayer";
+      layer.className = "pt-sa-backdrop-layer";
+      layer.style.display = "none";
 
-    const layer = document.createElement("div");
-    layer.id = "ptSaBackdropLayer";
-    layer.className = "pt-sa-backdrop-layer";
+      const dots = [
+        [8, 12, 2.2, "#fbbf24", 0.72], [15, 28, 1.6, "#e2e8f0", 0.55], [22, 9, 3.0, "#f59e0b", 0.82],
+        [34, 19, 1.8, "#cbd5e1", 0.52], [46, 11, 2.5, "#fde047", 0.75], [58, 22, 1.5, "#94a3b8", 0.5],
+        [68, 14, 2.8, "#fbbf24", 0.72], [81, 10, 2.0, "#e2e8f0", 0.6], [91, 24, 2.6, "#f59e0b", 0.76],
+        [11, 48, 2.0, "#fde047", 0.65], [27, 44, 1.5, "#e2e8f0", 0.48], [39, 56, 2.4, "#fbbf24", 0.72],
+        [53, 42, 1.7, "#cbd5e1", 0.52], [64, 52, 2.9, "#f59e0b", 0.8], [76, 38, 1.8, "#e2e8f0", 0.6],
+        [88, 49, 2.5, "#fbbf24", 0.72], [94, 66, 2.0, "#fde047", 0.65], [6, 74, 2.6, "#f59e0b", 0.76],
+        [19, 82, 1.7, "#e2e8f0", 0.55], [32, 76, 2.4, "#fbbf24", 0.72], [47, 85, 1.6, "#94a3b8", 0.5],
+        [61, 79, 2.8, "#fde047", 0.75], [73, 88, 2.0, "#e2e8f0", 0.6], [85, 81, 2.6, "#f59e0b", 0.76]
+      ];
 
-    const dots = [
-      [8, 12, 2.2, "#fbbf24", 0.7], [15, 28, 1.6, "#e2e8f0", 0.55], [22, 9, 3.0, "#f59e0b", 0.8],
-      [34, 19, 1.8, "#cbd5e1", 0.5], [46, 11, 2.5, "#fde047", 0.75], [58, 22, 1.5, "#94a3b8", 0.5],
-      [68, 14, 2.8, "#fbbf24", 0.7], [81, 10, 2.0, "#e2e8f0", 0.6], [91, 24, 2.6, "#f59e0b", 0.75],
-      [11, 48, 2.0, "#fde047", 0.65], [27, 44, 1.5, "#e2e8f0", 0.45], [39, 56, 2.4, "#fbbf24", 0.7],
-      [53, 42, 1.7, "#cbd5e1", 0.5], [64, 52, 2.9, "#f59e0b", 0.8], [76, 38, 1.8, "#e2e8f0", 0.6],
-      [88, 49, 2.5, "#fbbf24", 0.7], [94, 66, 2.0, "#fde047", 0.65], [6, 74, 2.6, "#f59e0b", 0.75],
-      [19, 82, 1.7, "#e2e8f0", 0.55], [32, 76, 2.4, "#fbbf24", 0.7], [47, 85, 1.6, "#94a3b8", 0.5],
-      [61, 79, 2.8, "#fde047", 0.75], [73, 88, 2.0, "#e2e8f0", 0.6], [85, 81, 2.6, "#f59e0b", 0.75]
-    ];
+      dots.forEach(([x, y, size, color, op]) => {
+        const dot = document.createElement("span");
+        dot.className = "pt-sa-star-dot";
+        dot.style.left = x + "%";
+        dot.style.top = y + "%";
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.background = color;
+        dot.style.opacity = String(op);
+        dot.style.boxShadow = `0 0 ${Math.max(4, size * 2.5)}px ${color}`;
+        layer.appendChild(dot);
+      });
 
-    dots.forEach(([x, y, size, color, op]) => {
-      const dot = document.createElement("span");
-      dot.className = "pt-sa-star-dot";
-      dot.style.left = x + "%";
-      dot.style.top = y + "%";
-      dot.style.width = size + "px";
-      dot.style.height = size + "px";
-      dot.style.background = color;
-      dot.style.opacity = String(op);
-      dot.style.boxShadow = `0 0 ${Math.max(4, size * 2.5)}px ${color}`;
-      layer.appendChild(dot);
-    });
+      document.body.appendChild(layer);
+    }
 
-    const lampWrap = document.createElement("div");
-    lampWrap.id = "ptSaLampWrap";
-    lampWrap.className = "pt-sa-lamp-wrap";
-    lampWrap.innerHTML = DESK_LAMP_SVG.trim();
+    if (!document.getElementById("ptSaLampWrap")) {
+      const lampWrap = document.createElement("div");
+      lampWrap.id = "ptSaLampWrap";
+      lampWrap.className = "pt-sa-lamp-wrap";
+      lampWrap.style.display = "none";
+      lampWrap.innerHTML = DESK_LAMP_SVG.trim();
+      document.body.appendChild(lampWrap);
+    }
+  }
 
-    document.body.appendChild(layer);
-    document.body.appendChild(lampWrap);
+  function setBackdropVisibility(show, card) {
+    createBackdropElements();
+    const layer = document.getElementById("ptSaBackdropLayer");
+    const lamp = document.getElementById("ptSaLampWrap");
+    if (layer) layer.style.display = show ? "block" : "none";
+    if (lamp) lamp.style.display = show ? "block" : "none";
 
-    // Ensure modal sits clearly above backdrop & lamp
-    if (card && card.parentElement && card.parentElement !== document.body) {
+    if (show && card && card.parentElement && card.parentElement !== document.body) {
       const overlay = card.parentElement;
       const st = window.getComputedStyle(overlay);
       if (st.position === "fixed" || st.position === "absolute") {
@@ -1878,24 +1889,29 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function updateAuthModal() {
-    injectModalThemeCss();
-    const card = findAuthModalCard();
-    if (!card) return;
-
+  function applyBrandingToCard(card) {
     card.classList.add("pt-sa-auth-card");
-    ensureStarryLampBackdrop(card);
 
-    if (!card.querySelector(".pt-sa-modal-logo")) {
-      const pBadge = Array.from(card.querySelectorAll("div, span, a")).find(
-        (el) => el.children.length === 0 && (el.textContent || "").trim() === "P"
+    // Replace "P" badge if present
+    const pBadge = Array.from(card.querySelectorAll("div, span, a")).find(
+      (el) => el.children.length === 0 && (el.textContent || "").trim() === "P"
+    );
+    if (pBadge) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "pt-sa-modal-logo";
+      wrapper.style.cssText = "margin-bottom:10px;display:flex;justify-content:center;";
+      wrapper.innerHTML = SA_MODAL_LOGO_SVG.trim();
+      pBadge.replaceWith(wrapper);
+    } else if (!card.querySelector(".pt-sa-modal-logo")) {
+      const brandTitleEl = Array.from(card.querySelectorAll("h1, h2, h3, h4, p, div, span")).find(
+        (el) => el.children.length === 0 && /^(prime traders|sa dropshipping)$/i.test((el.textContent || "").trim())
       );
-      if (pBadge) {
+      if (brandTitleEl && brandTitleEl.parentElement) {
         const wrapper = document.createElement("div");
         wrapper.className = "pt-sa-modal-logo";
         wrapper.style.cssText = "margin-bottom:10px;display:flex;justify-content:center;";
         wrapper.innerHTML = SA_MODAL_LOGO_SVG.trim();
-        pBadge.replaceWith(wrapper);
+        brandTitleEl.parentElement.insertBefore(wrapper, brandTitleEl);
       }
     }
 
@@ -1929,14 +1945,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function syncState() {
+    injectModalThemeCss();
+    const visibleCard = findVisibleAuthModalCard();
+    if (visibleCard) {
+      setBackdropVisibility(true, visibleCard);
+      applyBrandingToCard(visibleCard);
+    } else {
+      setBackdropVisibility(false, null);
+    }
+  }
+
   document.addEventListener("click", () => {
-    setTimeout(updateAuthModal, 180);
+    setTimeout(syncState, 60);
+    setTimeout(syncState, 240);
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(updateAuthModal, 200), { once: true });
+    document.addEventListener("DOMContentLoaded", () => setTimeout(syncState, 150), { once: true });
   } else {
-    setTimeout(updateAuthModal, 200);
+    setTimeout(syncState, 150);
   }
 })();
 </script>
