@@ -3986,7 +3986,7 @@
   }
 })();
 </script>
-               <script type="module" id="primeTradersSectionsBackupModule">
+                <script type="module" id="primeTradersSectionsBackupModule">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import {
     getFirestore,
@@ -4205,13 +4205,27 @@
     return r.width > 0 && r.height > 0 && st.display !== "none" && st.visibility !== "hidden";
   }
 
-  // Sidebar ko exclude kar ke sirf main content area mein active section dhoondein
+  function getDashboardTopContainer() {
+    const main = document.querySelector("main");
+    if (main) return main;
+    const aside = document.querySelector("aside");
+    if (aside && aside.parentElement) {
+      const rightPane = Array.from(aside.parentElement.children).find((el) => el !== aside);
+      if (rightPane) return rightPane;
+    }
+    return document.body;
+  }
+
+  // Sidebar ko exclude kar ke viewport ke top ke qareeb active section dhoondein
   function findActiveSection() {
-    const candidates = Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, h1, h2, h3, h4")).filter(
-      (el) => !el.closest("aside, nav, [class*='sidebar']") && isVisible(el)
-    );
+    const candidates = Array.from(
+      document.querySelectorAll("main h1, main h2, main h3, main h4, h1, h2, h3, h4")
+    ).filter((el) => !el.closest("aside, nav, [class*='sidebar']") && isVisible(el));
+
+    const sorted = candidates.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+
     for (const cfg of SECTION_CONFIGS) {
-      const heading = candidates.find((el) => cfg.match.test((el.textContent || "").trim()));
+      const heading = sorted.find((el) => cfg.match.test((el.textContent || "").trim()));
       if (heading) return { cfg, heading };
     }
     return null;
@@ -4388,17 +4402,17 @@
     URL.revokeObjectURL(url);
   }
 
-  // Buttons ko dashboard ke TOP mein clean bar ke andar rakhein (sidebar buttons se door)
+  // Buttons ko dashboard ke TOP mein clean bar ke andar rakhein
   function ensureTopControls() {
     const active = findActiveSection();
-    const mainArea = document.querySelector("main") || document.body;
+    const container = getDashboardTopContainer();
 
     let topBar = document.getElementById("primeTopActionBar");
     if (!topBar) {
       topBar = document.createElement("div");
       topBar.id = "primeTopActionBar";
       topBar.style.cssText =
-        "display:flex;align-items:center;justify-content:flex-end;gap:8px;overflow-x:auto;white-space:nowrap;padding:10px 16px 4px;width:100%;";
+        "order:-9999;position:relative;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:8px;overflow-x:auto;white-space:nowrap;padding:12px 18px 6px;width:100%;box-sizing:border-box;";
 
       const badge = document.createElement("span");
       badge.id = "primeActiveSectionTag";
@@ -4476,8 +4490,8 @@
       topBar.appendChild(fileInput);
     }
 
-    if (topBar.parentElement !== mainArea) {
-      mainArea.prepend(topBar);
+    if (container && container.firstElementChild !== topBar) {
+      container.prepend(topBar);
     }
 
     const tag = document.getElementById("primeActiveSectionTag");
@@ -4494,6 +4508,7 @@
     injectCleanUiStyles();
     bindSingleActiveSelection();
     ensureTopControls();
+    setInterval(ensureTopControls, 400);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
