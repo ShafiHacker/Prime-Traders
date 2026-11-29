@@ -3986,7 +3986,7 @@
   }
 })();
 </script>
-                <script type="module" id="primeTradersSectionsBackupModule">
+<script type="module" id="primeTradersSectionsBackupModule">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import {
     getFirestore,
@@ -4018,13 +4018,13 @@
     return window.db;
   }
 
-  // Scrollbar line chhupane aur clean active selection ke liye CSS
-  function injectCleanUiStyles() {
-    if (document.getElementById("primeCleanUiStyle")) return;
+  // Sirf scrollbar line chhupane ke liye style (sidebar ke buttons/colors ko chhere baghair)
+  function injectCleanScrollStyles() {
+    if (document.getElementById("primeCleanScrollStyle")) return;
     const style = document.createElement("style");
-    style.id = "primeCleanUiStyle";
+    style.id = "primeCleanScrollStyle";
     style.textContent = `
-      aside, nav, [class*="sidebar"], [class*="menu"] {
+      aside, nav, [class*="sidebar"], [class*="menu"], #primeTopActionBar {
         scrollbar-width: none !important;
         -ms-overflow-style: none !important;
       }
@@ -4037,48 +4037,8 @@
         width: 0 !important;
         height: 0 !important;
       }
-      #primeTopActionBar {
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-      }
-      .prime-single-active {
-        background: linear-gradient(90deg, #7c3aed, #6d28d9) !important;
-        color: #ffffff !important;
-        border-radius: 10px !important;
-      }
     `;
     document.head.appendChild(style);
-  }
-
-  // Jis button/item par click ho sirf wahi selected show kare, baqi nahi
-  function bindSingleActiveSelection() {
-    const getNavItems = () =>
-      Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
-
-    const applySingleActive = (clickedEl) => {
-      const items = getNavItems();
-      if (!items.length) return;
-      items.forEach((el) => {
-        el.classList.remove("prime-single-active", "active", "selected");
-        el.removeAttribute("aria-current");
-      });
-      if (clickedEl) {
-        clickedEl.classList.add("prime-single-active");
-        clickedEl.setAttribute("aria-current", "page");
-      }
-    };
-
-    document.addEventListener("click", (e) => {
-      const target = e.target.closest("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button");
-      if (target) {
-        setTimeout(() => applySingleActive(target), 20);
-      }
-    });
-
-    // Pehli load par sirf ek item active rakhein
-    const items = getNavItems();
-    const current = items.find((el) => el.classList.contains("prime-single-active") || el.classList.contains("active")) || items[0];
-    if (current) applySingleActive(current);
   }
 
   const SECTION_CONFIGS = [
@@ -4216,7 +4176,6 @@
     return document.body;
   }
 
-  // Sidebar ko exclude kar ke viewport ke top ke qareeb active section dhoondein
   function findActiveSection() {
     const candidates = Array.from(
       document.querySelectorAll("main h1, main h2, main h3, main h4, h1, h2, h3, h4")
@@ -4402,7 +4361,6 @@
     URL.revokeObjectURL(url);
   }
 
-  // Buttons ko dashboard ke TOP mein clean bar ke andar rakhein
   function ensureTopControls() {
     const active = findActiveSection();
     const container = getDashboardTopContainer();
@@ -4505,8 +4463,7 @@
   }
 
   function initAll() {
-    injectCleanUiStyles();
-    bindSingleActiveSelection();
+    injectCleanScrollStyles();
     ensureTopControls();
     setInterval(ensureTopControls, 400);
   }
