@@ -142,50 +142,6 @@
                             <i class="fa-solid fa-arrow-trend-up"></i> Live Tracking System Active
                         </p>
                     </div>
-
-                    <!-- In Transit Card -->
-                    <div onclick="switchAdminTab('shipmentsView'); showAdminSection('tracking')" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl cursor-pointer hover:border-amber-500/50 transition relative overflow-hidden group">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs text-amber-400 font-bold uppercase tracking-wider">In Transit</p>
-                                <h3 id="cardInTransit" class="text-3xl font-black text-amber-400 mt-1">0</h3>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                                <i class="fa-solid fa-bolt text-base"></i>
-                            </div>
-                        </div>
-                        <p class="text-[10px] text-slate-400 font-semibold mt-3">Active Courier Dispatches</p>
-                    </div>
-
-                    <!-- Delivered Today Card -->
-                    <div onclick="switchAdminTab('shipmentsView'); showAdminSection('tracking')" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl cursor-pointer hover:border-emerald-500/50 transition relative overflow-hidden group">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Delivered Today</p>
-                                <h3 id="cardDeliveredToday" class="text-3xl font-black text-emerald-400 mt-1">0</h3>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                                <i class="fa-solid fa-circle-check text-base"></i>
-                            </div>
-                        </div>
-                        <p class="text-[10px] text-emerald-400 font-bold mt-3">Completed Deliveries</p>
-                    </div>
-
-                    <!-- Failed Deliveries Card -->
-                    <div onclick="switchAdminTab('shipmentsView'); showAdminSection('tracking')" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl cursor-pointer hover:border-rose-500/50 transition relative overflow-hidden group">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs text-rose-400 font-bold uppercase tracking-wider">Failed Deliveries</p>
-                                <h3 id="cardFailedDeliveries" class="text-3xl font-black text-rose-400 mt-1">0</h3>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400">
-                                <i class="fa-solid fa-circle-xmark text-base"></i>
-                            </div>
-                        </div>
-                        <p class="text-[10px] text-rose-400 font-bold mt-3">Requires Attention</p>
-                    </div>
-                </div>
-
                 <!-- Secondary Row Stats -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div onclick="switchAdminTab('activeUsersView'); showAdminSection('active')" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl cursor-pointer hover:border-amber-500/50 transition">
@@ -243,18 +199,7 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Pending Deliveries Card -->
-                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <h3 class="text-sm font-black text-white uppercase tracking-wider">Pending Deliveries</h3>
-                                    <p class="text-[11px] text-slate-400">Requires action & urgent dispatches</p>
-                                </div>
-                                <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-black px-2.5 py-1 rounded-full uppercase">24 Urgent</span>
-                            </div>
-
-                            <div class="space-y-2.5 text-xs">
+                     <div class="space-y-2.5 text-xs">
                                 <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex justify-between items-center">
                                     <div class="flex items-center gap-2.5">
                                         <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold"><i class="fa-solid fa-triangle-exclamation"></i></div>
