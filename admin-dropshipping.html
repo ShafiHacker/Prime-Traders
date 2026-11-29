@@ -518,5 +518,294 @@
   });
 })();
 </script>
+    <script type="module" id="primeTradersSectionsBackupModule">
+  const SECTION_CONFIGS = [
+    {
+      key: "expense_sheet",
+      label: "Expense Sheet",
+      match: /^expensive sheet/i,
+      cleanNum: (v) => Number(String(v || 0).replace(/[^0-9.-]/g, "")) || 0,
+      mapRow: (cells) => ({
+        date: cells[0] || "",
+        category: cells[1] || "",
+        notes: cells[2] === "-" ? "" : (cells[2] || ""),
+        amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0
+      }),
+      normalizeImport: (r) => ({
+        date: String(r.date || r.Date || "").trim(),
+        category: String(r.category || r.Category || r.item || r.Item || "").trim(),
+        notes: String(r.notes || r.Notes || r.detail || "").trim(),
+        amount: Number(String(r.amount ?? r.Amount ?? 0).replace(/[^0-9.-]/g, "")) || 0
+      })
+    },
+    {
+      key: "saving_cost",
+      label: "Saving Cost",
+      match: /^prime traders project saving cost/i,
+      mapRow: (cells) => ({
+        sr: cells[0] || "",
+        date: cells[1] || "",
+        item: cells[2] || "",
+        amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
+        categoryType: cells[4] || ""
+      }),
+      normalizeImport: (r) => ({
+        date: String(r.date || r.Date || "").trim(),
+        item: String(r.item || r.Item || r.description || r["Item of Description"] || "").trim(),
+        amount: Number(String(r.amount ?? r.Amount ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        categoryType: String(r.categoryType || r.CategoryType || r["Category Type"] || r.category || "").trim()
+      })
+    },
+    {
+      key: "investment",
+      label: "Investment",
+      match: /^prime traders investment/i,
+      mapRow: (cells) => ({
+        sr: cells[0] || "",
+        item: cells[1] || "",
+        amount: Number(String(cells[2] || 0).replace(/[^0-9.-]/g, "")) || 0,
+        remark: cells[3] || ""
+      }),
+      normalizeImport: (r) => ({
+        item: String(r.item || r.Item || r["Item Description"] || r.title || "").trim(),
+        amount: Number(String(r.amount ?? r.Amount ?? r["Approx Amount"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        remark: String(r.remark || r.Remark || r.notes || "").trim()
+      })
+    },
+    {
+      key: "return_amount",
+      label: "Return Amount",
+      match: /^return amount$/i,
+      mapRow: (cells) => ({
+        sr: cells[0] || "",
+        date: cells[1] || "",
+        particularName: cells[2] || "",
+        amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
+        reason: cells[4] || "",
+        returnDate: cells[5] || ""
+      }),
+      normalizeImport: (r) => ({
+        date: String(r.date || r.Date || "").trim(),
+        particularName: String(r.particularName || r["Particular Name"] || r.name || "").trim(),
+        amount: Number(String(r.amount ?? r.Amount ?? r["Cost Amount"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        reason: String(r.reason || r.Reason || "").trim(),
+        returnDate: String(r.returnDate || r["Return Date"] || "").trim()
+      })
+    },
+    {
+      key: "dropshipping_rates",
+      label: "Dropshipping Hub",
+      match: /central products & dropship pricing/i,
+      mapRow: (cells) => {
+        const titleLines = String(cells[1] || "").split("\n").map((s) => s.trim()).filter(Boolean);
+        return {
+          title: titleLines[0] || "",
+          category: titleLines[1] || "",
+          mainRate: Number(String(cells[2] || 0).replace(/[^0-9.-]/g, "")) || 0,
+          hhcRate: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
+          oshiRate: Number(String(cells[4] || 0).replace(/[^0-9.-]/g, "")) || 0,
+          markazRate: Number(String(cells[5] || 0).replace(/[^0-9.-]/g, "")) || 0,
+          ourRate: Number(String(cells[6] || 0).replace(/[^0-9.-]/g, "")) || 0
+        };
+      },
+      normalizeImport: (r) => ({
+        title: String(r.title || r.Title || r.name || "").trim(),
+        category: String(r.category || r.Category || "").trim(),
+        mainRate: Number(String(r.mainRate ?? r.price ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        hhcRate: Number(String(r.hhcRate ?? r["HHC RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        oshiRate: Number(String(r.oshiRate ?? r["OSHI RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        markazRate: Number(String(r.markazRate ?? r["MARKAZ RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+        ourRate: Number(String(r.ourRate ?? r["OUR RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0
+      })
+    }
+  ];
+
+  async function loadSheetJs() {
+    if (window.XLSX) return window.XLSX;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("XLSX library load nahi ho saki."));
+      document.head.appendChild(s);
+    });
+    return window.XLSX;
+  }
+
+  function isVisible(el) {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const st = window.getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && st.display !== "none" && st.visibility !== "hidden";
+  }
+
+  function findActiveSection() {
+    const candidates = Array.from(document.querySelectorAll("h1, h2, h3, h4, div, span")).filter(
+      (el) => el.children.length === 0 && isVisible(el)
+    );
+    for (const cfg of SECTION_CONFIGS) {
+      const heading = candidates.find((el) => cfg.match.test((el.textContent || "").trim()));
+      if (heading) return { cfg, heading };
+    }
+    return null;
+  }
+
+  function extractTableRows(heading, cfg) {
+    let container = heading.parentElement;
+    for (let i = 0; i < 5 && container; i++) {
+      const table = container.querySelector("table");
+      if (table && isVisible(table)) {
+        return Array.from(table.querySelectorAll("tbody tr"))
+          .map((tr) => {
+            const cells = Array.from(tr.querySelectorAll("td")).map((td) => {
+              const inp = td.querySelector("input");
+              return inp ? inp.value.trim() : (td.innerText || td.textContent || "").trim();
+            });
+            // Aakhri Action cell (Edit/Delete/Save Rates) ko ignore karein
+            if (cells.length > 1 && /^(edit|delete|save rates)/i.test(cells[cells.length - 1])) {
+              cells.pop();
+            }
+            return cfg.mapRow(cells);
+          })
+          .filter((row) => Object.values(row).some((v) => String(v).trim() !== ""));
+      }
+      container = container.parentElement;
+    }
+    return [];
+  }
+
+  async function parseImportedRows(file, cfg) {
+    const name = (file.name || "").toLowerCase();
+    let raw = [];
+    if (name.endsWith(".xlsx") || name.endsWith(".xls") || name.endsWith(".csv")) {
+      const XLSX = await loadSheetJs();
+      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      raw = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+    } else {
+      const parsed = JSON.parse(await file.text());
+      raw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : (parsed.data || []));
+    }
+    return raw.map(cfg.normalizeImport).filter((item) => Object.values(item).some((v) => String(v).trim() !== ""));
+  }
+
+  function downloadJson(filename, payload) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function ensureControls() {
+    let bar = document.getElementById("primeSectionsBackupBar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "primeSectionsBackupBar";
+      bar.style.cssText = "display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;";
+
+      const exportBtn = document.createElement("button");
+      exportBtn.type = "button";
+      exportBtn.id = "primeExportSectionBtn";
+      exportBtn.textContent = "Export JSON";
+      exportBtn.style.cssText =
+        "background:#0284c7;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;";
+
+      const importBtn = document.createElement("button");
+      importBtn.type = "button";
+      importBtn.id = "primeImportSectionBtn";
+      importBtn.textContent = "Import Data";
+      importBtn.style.cssText =
+        "background:#f59e0b;color:#0f172a;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;";
+
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.id = "primeImportSectionInput";
+      fileInput.accept = ".json,.xlsx,.xls,.csv,application/json";
+      fileInput.style.display = "none";
+
+      exportBtn.addEventListener("click", () => {
+        const active = findActiveSection();
+        if (!active) return alert("Koi active section nahi mila.");
+        const rows = extractTableRows(active.heading, active.cfg);
+        if (!rows.length) return alert(`${active.cfg.label} mein export karne ke liye rows nahi mile.`);
+        const dateStr = new Date().toISOString().slice(0, 10);
+        downloadJson(`${active.cfg.key}-${dateStr}.json`, {
+          section: active.cfg.key,
+          label: active.cfg.label,
+          exportedAt: new Date().toISOString(),
+          totalRecords: rows.length,
+          records: rows
+        });
+      });
+
+      importBtn.addEventListener("click", () => fileInput.click());
+
+      fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const active = findActiveSection();
+        if (!active) return alert("Pehle target section kholein.");
+        try {
+          const items = await parseImportedRows(file, active.cfg);
+          if (!items.length) return alert("File mein valid records nahi mile.");
+          // Parsed normalized data ka JSON backup / preview download ya custom hook ke liye dispatch
+          window.dispatchEvent(
+            new CustomEvent("prime:section-data-imported", {
+              detail: { sectionKey: active.cfg.key, label: active.cfg.label, items }
+            })
+          );
+          downloadJson(`${active.cfg.key}-normalized-import.json`, {
+            section: active.cfg.key,
+            importedFrom: file.name,
+            totalRecords: items.length,
+            records: items
+          });
+          alert(`${items.length} records (${active.cfg.label}) ke mutabiq clean/normalized ho gaye hain.`);
+        } catch (err) {
+          alert("Import error: " + err.message);
+        } finally {
+          fileInput.value = "";
+        }
+      });
+
+      bar.appendChild(exportBtn);
+      bar.appendChild(importBtn);
+      bar.appendChild(fileInput);
+    }
+
+    const active = findActiveSection();
+    if (!active) {
+      bar.style.display = "none";
+      return;
+    }
+
+    const headerRow = active.heading.parentElement;
+    if (!headerRow) return;
+    headerRow.style.display = "flex";
+    headerRow.style.alignItems = "center";
+    headerRow.style.justifyContent = "space-between";
+    headerRow.style.flexWrap = "wrap";
+    headerRow.style.gap = "10px";
+
+    if (bar.parentElement !== headerRow) {
+      headerRow.appendChild(bar);
+    }
+    bar.style.display = "inline-flex";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    ensureControls();
+    document.addEventListener("click", () => setTimeout(ensureControls, 80));
+  });
+  if (document.readyState !== "loading") {
+    ensureControls();
+    document.addEventListener("click", () => setTimeout(ensureControls, 80));
+  }
+</script>
 </body>
 </html>
