@@ -405,14 +405,14 @@
     </div>
 </div>
 <script>
-    function escapeAdminTicketHtml(str) {
-        return String(str ?? "")
-            .replace(/&/g, "&")
-            .replace(/</g, "<")
-            .replace(/>/g, ">")
-            .replace(/"/g, """)
-            .replace(/'/g, "'");
-    }
+   function escapeAdminTicketHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
+  }
 
     function getAdminTicketsDb() {
         if (typeof db !== "undefined" && db) return db;
@@ -996,13 +996,13 @@
     const STUDENT_STORAGE_KEYS = ['studentRegistrations', 'students', 'studentData', 'registeredStudents', 'users'];
 
     function escapeStudentHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getStudentFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -1294,14 +1294,14 @@
 
 <script id="ptAdminResellerMenu">
 (function addAdminResellerSection() {
-  function escapeResellerHtml(val) {
-    return String(val ?? "")
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """)
-      .replace(/'/g, "'");
-  }
+ function escapeResellerHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
 
   async function getFallbackResellerOrders() {
     if (typeof window.ptGetResellerOrders === "function") {
@@ -1554,13 +1554,13 @@
 </script>
        <script>
     function escapeStudentRowHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getStudentsFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -1721,13 +1721,13 @@
 </script>
 <script>
     function escapeAdminStudentHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getAdminStudentsDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -1914,13 +1914,13 @@
 </script>
 <script>
     function escapeStudentDocHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getAdminStudentsFirestore() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -2106,13 +2106,13 @@
 </script>
 <script>
     function escapePortalStudentHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getStudentPortalFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -2298,14 +2298,13 @@
 </script>
 <script>
     function escapeVerifyHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
-
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
     function getAdminVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -2499,14 +2498,14 @@
     };
 </script>
 <script>
-    function escapePortalVerifyHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+   function escapePortalVerifyHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getPortalVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -2701,14 +2700,14 @@
     };
 </script>
 <script>
-    function escapeFinalVerifyHtml(val) {
-        return String(val ?? '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, ''');
-    }
+   function escapeFinalVerifyHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
+  }
 
     function getFinalVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -3852,7 +3851,6 @@ function hideAllMainViewsExcept(keepId) {
   } else {
     initAddon();
   }
-})();
 </script>
                 <!-- Firebase SDKs & Script -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
