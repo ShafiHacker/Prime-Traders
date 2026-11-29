@@ -8,87 +8,95 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
-        // Tab Switching Logic for Sidebar Navigation
-        function switchAdminTab(tabId) {
-            document.querySelectorAll('.admin-view-section').forEach(el => {
-                el.classList.add('hidden');
-            });
-            const target = document.getElementById(tabId);
-            if (target) {
-                target.classList.remove('hidden');
-            }
-            document.querySelectorAll('.sidebar-link').forEach(el => {
-                el.classList.remove('bg-purple-600/20', 'text-purple-400', 'border', 'border-purple-500/30');
-                el.classList.add('hover:bg-slate-800', 'text-slate-300');
-            });
-            if (event && event.currentTarget) {
-                event.currentTarget.classList.remove('hover:bg-slate-800', 'text-slate-300');
-                event.currentTarget.classList.add('bg-purple-600/20', 'text-purple-400', 'border', 'border-purple-500/30');
-            }
-        }
-    </script>
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex">
+    // Tab Switching Logic for Sidebar Navigation
+    function switchAdminTab(tabId, triggerEl = null) {
+        document.querySelectorAll('.admin-view-section').forEach(el => {
+            el.classList.add('hidden');
+        });
 
-    <!-- Sidebar Navigation -->
+        const target = document.getElementById(tabId);
+        if (target) {
+            target.classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.sidebar-link').forEach(el => {
+            el.classList.remove('bg-purple-600/20', 'text-purple-400', 'border', 'border-purple-500/30');
+            el.classList.add('hover:bg-slate-800', 'text-slate-300');
+        });
+
+        const activeLink =
+            triggerEl ||
+            (typeof event !== 'undefined' && event && event.currentTarget ? event.currentTarget : null) ||
+            Array.from(document.querySelectorAll('.sidebar-link')).find(el => {
+                const attr = el.getAttribute('onclick') || '';
+                return attr.includes(`'${tabId}'`) || attr.includes(`"${tabId}"`);
+            });
+
+        if (activeLink) {
+            activeLink.classList.remove('hover:bg-slate-800', 'text-slate-300');
+            activeLink.classList.add('bg-purple-600/20', 'text-purple-400', 'border', 'border-purple-500/30');
+        }
+    }
+</script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex overflow-x-hidden">
+<!-- Sidebar Navigation -->
     <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between hidden md:flex sticky top-0 h-screen z-30">
         <div>
             <!-- Sidebar Brand Header -->
             <div class="p-4 border-b border-slate-800 flex items-center gap-3">
                 <div class="bg-purple-600 text-white font-black text-xl w-9 h-9 flex items-center justify-center rounded-xl shadow-md">P</div>
                 <div>
-                    <h1 class="text-sm font-black tracking-wider uppercase text-white leading-none">PRIME TRADERS</h1>
+                    <span class="block text-sm font-black tracking-wider uppercase text-white leading-none">PRIME TRADERS</span>
                     <p class="text-[9px] text-purple-400 font-bold uppercase tracking-widest mt-0.5">Admin Panel</p>
                 </div>
             </div>
 
-            <!-- Navigation Links -->
+           <!-- Navigation Links -->
             <div class="p-4 space-y-6 text-xs font-semibold">
                 <!-- MAIN MENU -->
                 <div class="space-y-1">
                     <p class="text-[10px] uppercase font-bold text-slate-500 px-3 mb-2 tracking-wider">Main Menu</p>
-                    <button onclick="switchAdminTab('dashboardOverviewView'); showAdminSection('active')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/30 font-bold transition">
+                    <button type="button" onclick="switchAdminTab('dashboardOverviewView', this); showAdminSection('overview')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/30 font-bold transition">
                         <i class="fa-solid fa-chart-pie w-4"></i> Dashboard Overview
                     </button>
-                    <button onclick="switchAdminTab('shipmentsView'); showAdminSection('tracking')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                    <button type="button" onclick="switchAdminTab('shipmentsView', this); showAdminSection('tracking')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-truck-fast w-4 text-blue-400"></i> Shipments & Tracking
                     </button>
-                    <button onclick="switchAdminTab('activeUsersView'); showAdminSection('active')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                    <button type="button" onclick="switchAdminTab('activeUsersView', this); showAdminSection('active')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-users w-4 text-amber-400"></i> Active Users
                     </button>
-                    <button onclick="switchAdminTab('deletedArchiveView'); showAdminSection('deleted')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                    <button type="button" onclick="switchAdminTab('deletedArchiveView', this); showAdminSection('deleted')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-box-archive w-4 text-rose-400"></i> Deleted Archive
                     </button>
-                    <button onclick="switchAdminTab('wholesellerOrdersView'); showAdminSection('wholeseller')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                    <button type="button" onclick="switchAdminTab('wholesellerOrdersView', this); showAdminSection('wholeseller')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-store w-4 text-amber-500"></i> Wholeseller Orders
                     </button>
-                    <button onclick="switchAdminTab('ecommerceStudentsView')" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
-    <i class="fa-solid fa-graduation-cap w-4 text-amber-400"></i> E-Commerce Student Portal
-</button>
-                    <a href="admin-dropshipping.html" id="navDropshipping" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center gap-3 block">
-    <i class="fa-solid fa-store text-sm text-amber-400"></i> Dropshipping Hub
-</a>
-                    <button type="button" id="btnShowAdminTickets" onclick="toggleAdminTicketsPanel()" style="width: 100%; background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; text-align: left;">
-    <span style="display: inline-flex; align-items: center; gap: 10px;">
-        <i class="fas fa-ticket-alt" style="color: #f59e0b;"></i>
-        <span>Tickets & Complaints</span>
-    </span>
-    <span id="adminTicketsBadge" style="background: #f59e0b; color: #0b132b; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900;">0</span>
-</button>
-                    <!-- Add this button inside admin.html sidebar menu -->
-<button type="button" id="openYousafPaymentBtn" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;margin-top:6px;border-radius:10px;background:#f59e0b;color:#090d16;font-weight:800;font-size:13px;border:none;cursor:pointer;">
-  <span>💳</span>
-  <span>Yousaf Ansari Payment</span>
-</button>
+                    <button type="button" onclick="switchAdminTab('ecommerceStudentsView', this)" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-graduation-cap w-4 text-amber-400"></i> E-Commerce Student Portal
+                    </button>
+                    <a href="admin-dropshipping.html" id="navDropshipping" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                        <i class="fa-solid fa-store text-sm text-amber-400"></i> Dropshipping Hub
+                    </a>
+                    <button type="button" id="btnShowAdminTickets" onclick="toggleAdminTicketsPanel(); setSidebarSelected(this);" class="sidebar-link w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                        <span class="inline-flex items-center gap-2.5">
+                            <i class="fas fa-ticket-alt w-4 text-amber-400"></i>
+                            <span>Tickets & Complaints</span>
+                        </span>
+                        <span id="adminTicketsBadge" class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full text-[11px] font-black">0</span>
+                    </button>
+                    <button type="button" id="openYousafPaymentBtn" onclick="setSidebarSelected(this);" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                        <span>💳</span>
+                        <span>Yousaf Ansari Payment</span>
+                    </button>
                 </div>
-
-                <!-- OPERATIONS & LOGISTICS SETTINGS -->
+<!-- OPERATIONS & LOGISTICS SETTINGS -->
                 <div class="space-y-1">
                     <p class="text-[10px] uppercase font-bold text-slate-500 px-3 mb-2 tracking-wider">Operations & Logistics</p>
-                    <button onclick="openCustomTrackModal()" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
+                    <button type="button" onclick="openCustomTrackModal(); if (typeof setSidebarSelected === 'function') setSidebarSelected(this);" class="sidebar-link w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition">
                         <i class="fa-solid fa-barcode w-4 text-purple-400"></i> Upload Tracking Pool
                     </button>
-                    </div>
+                </div>
 
         <!-- Sidebar User Profile Footer -->
         <div class="p-4 border-t border-slate-800 bg-slate-900/50 flex items-center justify-between text-xs">
@@ -105,17 +113,17 @@
         </div>
     </aside>
 
-    <!-- Main Wrapper Area -->
+   <!-- Main Wrapper Area -->
     <div class="flex-1 flex flex-col min-w-0">
 
         <!-- Top Header Navigation -->
-        <header class="bg-slate-900 border-b border-slate-800 p-4 sticky top-0 z-20 backdrop-blur-md bg-opacity-95 flex justify-between items-center">
-            <div class="flex items-center gap-3 md:hidden">
-                <div class="bg-purple-600 text-white font-black text-lg w-8 h-8 flex items-center justify-center rounded-lg">P</div>
-                <h1 class="text-sm font-bold text-white uppercase">PRIME TRADERS</h1>
+        <header class="bg-slate-900/95 border-b border-slate-800 p-4 sticky top-0 z-20 backdrop-blur-md flex justify-between items-center">
+            <div class="flex items-center gap-3 md:hidden min-w-0">
+                <div class="bg-purple-600 text-white font-black text-lg w-8 h-8 flex items-center justify-center rounded-lg shrink-0">P</div>
+                <span class="text-sm font-bold text-white uppercase truncate">PRIME TRADERS</span>
             </div>
-            <div class="hidden md:block">
-                <h2 class="text-sm font-black text-white uppercase tracking-wider">Operations Dashboard</h2>
+            <div class="hidden md:block min-w-0">
+                <h1 class="text-sm font-black text-white uppercase tracking-wider">Operations Dashboard</h1>
                 <p class="text-[10px] text-slate-400">Manage shipments, logistics rates, and active system users.</p>
             </div>
         </header>
@@ -152,43 +160,37 @@
                         <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Deleted Archive</p>
                         <h3 id="cardDeletedUsers" class="text-2xl font-black text-rose-400 mt-1">0</h3>
                     </div>
-                    <div onclick="switchAdminTab('shipmentsView'); showAdminSection('tracking')" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl cursor-pointer hover:border-blue-500/50 transition">
-                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Pending Approval</p>
-                        <h3 id="cardPendingParcels" class="text-2xl font-black text-blue-400 mt-1">0</h3>
+                    <div onclick="document.getElementById('openYousafPaymentBtn')?.click()" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl cursor-pointer hover:border-amber-500/50 transition">
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Yousaf Ansari Payment</p>
+                        <h3 id="cardYousafPayment" class="text-2xl font-black text-amber-400 mt-1">Rs. 0</h3>
                     </div>
                 </div>
 
-                <!-- Advanced Dashboard Grid (Matching Reference Screenshot layout) -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    
-                    <!-- Left Column: Parcel Activity & Pending Deliveries -->
-                    <div class="lg:col-span-2 space-y-6">
-                      <!-- VIEW 2: SHIPMENTS & TRACKING VIEW -->
-            <div id="shipmentsView" class="admin-view-section hidden space-y-6">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                    <div class="p-4 border-b border-slate-800 font-bold text-xs uppercase tracking-wider text-blue-400 flex justify-between items-center">
-                        <span>Shipment & Parcel Tracking Details</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                                <tr>
-                                    <th class="p-3.5">Tracking ID</th>
-                                    <th class="p-3.5">Customer Details</th>
-                                    <th class="p-3.5">Destination City & Address</th>
-                                    <th class="p-3.5">COD Amount</th>
-                                    <th class="p-3.5">Status</th>
-                                    <th class="p-3.5 text-center">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminParcelTable">
-                                <tr><td colspan="6" class="p-6 text-center text-slate-400">Loading tracking data...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
+               <!-- VIEW 2: SHIPMENTS & TRACKING VIEW -->
+<div id="shipmentsView" class="admin-view-section hidden space-y-6">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="p-4 border-b border-slate-800 font-bold text-xs uppercase tracking-wider text-blue-400 flex justify-between items-center">
+            <span>Shipment & Parcel Tracking Details</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                    <tr>
+                        <th class="p-3.5">Tracking ID</th>
+                        <th class="p-3.5">Customer Details</th>
+                        <th class="p-3.5">Destination City & Address</th>
+                        <th class="p-3.5">COD Amount</th>
+                        <th class="p-3.5">Status</th>
+                        <th class="p-3.5 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminParcelTable">
+                    <tr><td colspan="6" class="p-6 text-center text-slate-400">Loading tracking data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
             <!-- VIEW 3: ACTIVE USERS VIEW -->
             <div id="activeUsersView" class="admin-view-section hidden space-y-6">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
@@ -257,47 +259,47 @@
     </div>
 
     <!-- Modals -->
-    <div id="customTrackModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-lg w-full space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-sm font-bold text-purple-400 uppercase"><i class="fa-solid fa-barcode mr-2"></i> Custom Tracking IDs Pool Storage</h3>
-                <button onclick="closeCustomTrackModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="space-y-3 text-xs">
-                <textarea id="trackingIdListInput" rows="6" placeholder="PT-90001..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-amber-400 font-mono outline-none"></textarea>
-                <button onclick="uploadCustomTrackingIDs()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-3 rounded-xl shadow w-full uppercase tracking-wider text-xs">Save to Available Pool</button>
-            </div>
+<div id="customTrackModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-lg w-full space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+            <h3 class="text-sm font-bold text-purple-400 uppercase"><i class="fa-solid fa-barcode mr-2"></i> Custom Tracking IDs Pool Storage</h3>
+            <button type="button" onclick="closeCustomTrackModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="space-y-3 text-xs">
+            <textarea id="trackingIdListInput" rows="6" placeholder="PT-90001..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-amber-400 font-mono outline-none"></textarea>
+            <button type="button" onclick="uploadCustomTrackingIDs()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-3 rounded-xl shadow w-full uppercase tracking-wider text-xs">Save to Available Pool</button>
         </div>
     </div>
+</div>
 
-    <div id="addCodModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-lg w-full space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-sm font-bold text-emerald-400 uppercase"><i class="fa-solid fa-box mr-2"></i> Create COD Parcel Booking</h3>
-                <button onclick="closeAddCodModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <form onsubmit="handleAdminCreateParcel(event)" class="space-y-3 text-xs">
-                <div class="p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-300 text-[11px] font-semibold flex justify-between items-center">
-                    <span><i class="fa-solid fa-gas-pump mr-1"></i> Today's Petrol Rate:</span>
-                    <span id="displayLivePetrolRate" class="font-bold text-white">Loading...</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <input type="text" id="adminCustName" placeholder="Customer Name" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
-                    <input type="text" id="adminCustPhone" placeholder="Customer Phone" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <input type="text" id="adminCustCity" placeholder="City" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
-                    <input type="number" id="adminTotalCod" placeholder="COD Amount" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
-                </div>
-                <input type="text" id="adminCustAddress" placeholder="Address" required class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
-                <input type="text" id="adminItemDetail" placeholder="Item Detail" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
-                <div class="flex gap-2 justify-end pt-3 border-t border-slate-800">
-                    <button type="button" onclick="closeAddCodModal()" class="px-4 py-2.5 bg-slate-800 text-white rounded-xl font-bold">Cancel</button>
-                    <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow uppercase tracking-wider">Book Parcel</button>
-                </div>
-            </form>
+<div id="addCodModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-lg w-full space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+            <h3 class="text-sm font-bold text-emerald-400 uppercase"><i class="fa-solid fa-box mr-2"></i> Create COD Parcel Booking</h3>
+            <button type="button" onclick="closeAddCodModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
+        <form onsubmit="handleAdminCreateParcel(event)" class="space-y-3 text-xs">
+            <div class="p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-300 text-[11px] font-semibold flex justify-between items-center">
+                <span><i class="fa-solid fa-gas-pump mr-1"></i> Today's Petrol Rate:</span>
+                <span id="displayLivePetrolRate" class="font-bold text-white">Loading...</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <input type="text" id="adminCustName" placeholder="Customer Name" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
+                <input type="text" id="adminCustPhone" placeholder="Customer Phone" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <input type="text" id="adminCustCity" placeholder="City" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
+                <input type="number" id="adminTotalCod" placeholder="COD Amount" required class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
+            </div>
+            <input type="text" id="adminCustAddress" placeholder="Address" required class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
+            <input type="text" id="adminItemDetail" placeholder="Item Detail" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white outline-none">
+            <div class="flex gap-2 justify-end pt-3 border-t border-slate-800">
+                <button type="button" onclick="closeAddCodModal()" class="px-4 py-2.5 bg-slate-800 text-white rounded-xl font-bold">Cancel</button>
+                <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow uppercase tracking-wider">Book Parcel</button>
+            </div>
+        </form>
     </div>
+</div>
 
        <!-- Custom Popup Alert Modal -->
     <div id="customAlertModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
@@ -384,13 +386,7 @@
             </div>
         </div>
     </div>
-
-    <!-- Firebase SDKs & Script -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="dashboard.js?v=25.0"></script>
-    <!-- Tickets & Complaints View Section -->
+                <!-- Tickets & Complaints View Section -->
 <div id="adminTicketsPanel" style="display: none; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; margin-bottom: 20px; color: #f1f5f9;">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid #1e293b; padding-bottom: 12px;">
         <div>
@@ -408,8 +404,16 @@
         <div style="font-size: 12px; color: #94a3b8;">Loading tickets & complaints...</div>
     </div>
 </div>
-
 <script>
+    function escapeAdminTicketHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&")
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/"/g, """)
+            .replace(/'/g, "'");
+    }
+
     function getAdminTicketsDb() {
         if (typeof db !== "undefined" && db) return db;
         if (typeof firebase !== "undefined" && firebase.apps && firebase.apps.length > 0) {
@@ -451,7 +455,13 @@
         container.innerHTML = '<div style="font-size:12px; color:#94a3b8;">Loading tickets & complaints...</div>';
 
         try {
-            const snap = await firestore.collection("support_tickets").orderBy("createdAt", "desc").get();
+            let snap;
+            try {
+                snap = await firestore.collection("support_tickets").orderBy("createdAt", "desc").get();
+            } catch (orderErr) {
+                snap = await firestore.collection("support_tickets").get();
+            }
+
             if (badge) badge.textContent = snap.size;
 
             if (snap.empty) {
@@ -461,21 +471,22 @@
 
             let html = "";
             snap.forEach((doc) => {
-                const t = doc.data();
-                const docId = doc.id;
-                const status = t.status || "Open";
+                const t = doc.data() || {};
+                const docId = escapeAdminTicketHtml(doc.id);
+                const status = t.status === "Resolved" ? "Resolved" : "Open";
                 const isResolved = status === "Resolved";
+                const nextStatus = isResolved ? "Open" : "Resolved";
 
                 html += `
                     <div style="border: 1px solid #1e293b; border-left: 4px solid ${isResolved ? "#10b981" : "#f59e0b"}; border-radius: 10px; padding: 14px; background: #020617;">
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
                             <div>
-                                <strong style="color:#ffffff; font-size:13px;">${t.ticketId || docId}</strong>
-                                <span style="margin-left:8px; background:#1e293b; color:#fbbf24; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700;">${t.category || t.entryType || "Ticket"}</span>
-                                <span style="margin-left:6px; background:${isResolved ? "rgba(16,185,129,0.2)" : "rgba(245,158,11,0.2)"}; color:${isResolved ? "#34d399" : "#fbbf24"}; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700;">${status}</span>
+                                <strong style="color:#ffffff; font-size:13px;">${escapeAdminTicketHtml(t.ticketId || doc.id)}</strong>
+                                <span style="margin-left:8px; background:#1e293b; color:#fbbf24; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700;">${escapeAdminTicketHtml(t.category || t.entryType || "Ticket")}</span>
+                                <span style="margin-left:6px; background:${isResolved ? "rgba(16,185,129,0.2)" : "rgba(245,158,11,0.2)"}; color:${isResolved ? "#34d399" : "#fbbf24"}; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700;">${escapeAdminTicketHtml(status)}</span>
                             </div>
                             <div style="display:flex; gap:6px;">
-                                <button type="button" onclick="setAdminTicketStatus('${docId}', '${isResolved ? "Open" : "Resolved"}')" style="background:${isResolved ? "#f59e0b" : "#10b981"}; color:${isResolved ? "#0b132b" : "#ffffff"}; border:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">
+                                <button type="button" onclick="setAdminTicketStatus('${docId}', '${nextStatus}')" style="background:${isResolved ? "#f59e0b" : "#10b981"}; color:${isResolved ? "#0b132b" : "#ffffff"}; border:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">
                                     ${isResolved ? "Reopen" : "Mark Resolved"}
                                 </button>
                                 <button type="button" onclick="removeAdminTicket('${docId}')" style="background:#ef4444; color:#ffffff; border:none; padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">
@@ -484,12 +495,12 @@
                             </div>
                         </div>
                         <div style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">
-                            <strong>Name:</strong> ${t.name || "-"} |
-                            <strong>Phone:</strong> ${t.phone || "-"} |
-                            <strong>Email:</strong> ${t.email || "-"}
-                            ${t.orderId ? ` | <strong>Order/Tracking:</strong> ${t.orderId}` : ""}
+                            <strong>Name:</strong> ${escapeAdminTicketHtml(t.name || "-")} |
+                            <strong>Phone:</strong> ${escapeAdminTicketHtml(t.phone || "-")} |
+                            <strong>Email:</strong> ${escapeAdminTicketHtml(t.email || "-")}
+                            ${t.orderId ? ` | <strong>Order/Tracking:</strong> ${escapeAdminTicketHtml(t.orderId)}` : ""}
                         </div>
-                        <div style="font-size:12px; color:#f8fafc; background:#0f172a; border:1px solid #1e293b; padding:10px; border-radius:8px; white-space:pre-line;">${t.message || ""}</div>
+                        <div style="font-size:12px; color:#f8fafc; background:#0f172a; border:1px solid #1e293b; padding:10px; border-radius:8px; white-space:pre-line;">${escapeAdminTicketHtml(t.message || "")}</div>
                     </div>
                 `;
             });
@@ -497,20 +508,20 @@
             container.innerHTML = html;
         } catch (err) {
             console.error("Error loading admin tickets:", err);
-            container.innerHTML = `<div style="color:#f87171; font-size:12px;">Error loading records: ${err.message}</div>`;
+            container.innerHTML = `<div style="color:#f87171; font-size:12px;">Error loading records: ${escapeAdminTicketHtml(err.message)}</div>`;
         }
     }
 
     async function setAdminTicketStatus(docId, status) {
         const firestore = getAdminTicketsDb();
-        if (!firestore) return;
+        if (!firestore || !docId) return;
         await firestore.collection("support_tickets").doc(docId).update({ status: status });
         loadAdminTicketsList();
     }
 
     async function removeAdminTicket(docId) {
         const firestore = getAdminTicketsDb();
-        if (!firestore) return;
+        if (!firestore || !docId) return;
         await firestore.collection("support_tickets").doc(docId).delete();
         loadAdminTicketsList();
     }
@@ -519,8 +530,17 @@
 (function initAdminYousafPaymentSystem() {
   const COLLECTION_NAME = "yousafPayments";
   const DOC_ID = "yousafansari_ledger";
+  const MAX_PROOF_BYTES = 250 * 1024; // ~250 KB limit to help avoid Firestore 1MB doc limit
 
   let rowsData = [];
+
+  function escAttr(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&")
+      .replace(/"/g, """)
+      .replace(/</g, "<")
+      .replace(/>/g, ">");
+  }
 
   function getFirestoreDb() {
     if (typeof window.db !== "undefined" && window.db) return window.db;
@@ -607,7 +627,7 @@
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;border-bottom:1px solid #1e293b;padding-bottom:12px;">
         <div>
           <h2 style="margin:0;font-size:18px;font-weight:800;color:#fbbf24;">Yousaf Ansari Payment Ledger</h2>
-          <p style="margin:3px 0 0;font-size:12px;color:#94a3b8;">Referral: <strong>143256</strong> • Rate slabs: ≤100→10, ≤200→20, ≤300→30, ≤400→40, ≤500→50, &gt;500→80</p>
+          <p style="margin:3px 0 0;font-size:12px;color:#94a3b8;">Referral: <strong>143256</strong> • Rate slabs: ≤100→10, ≤200→20, ≤300→30, ≤400→40, ≤500→50, >500→80</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" id="addYousafRowBtn" style="background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">+ Add Line</button>
@@ -687,22 +707,22 @@
       tr.style.background = idx % 2 === 0 ? "#0f172a" : "#111b2e";
 
       tr.innerHTML = `
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="referralCode" data-idx="${idx}" value="${row.referralCode || "143256"}" style="${inpStyle("85px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="studentName" data-idx="${idx}" value="${row.studentName || ""}" style="${inpStyle("110px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="contact" data-idx="${idx}" value="${row.contact || ""}" style="${inpStyle("115px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="batch" data-idx="${idx}" value="${row.batch || ""}" style="${inpStyle("70px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="orderNo" data-idx="${idx}" value="${row.orderNo || ""}" style="${inpStyle("75px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="productDescription" data-idx="${idx}" value="${row.productDescription || ""}" style="${inpStyle("135px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="number" step="any" data-field="qty" data-idx="${idx}" value="${row.qty}" style="${inpStyle("65px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="number" step="any" data-field="rate" data-idx="${idx}" value="${row.rate}" style="${inpStyle("75px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="referralCode" data-idx="${idx}" value="${escAttr(row.referralCode || "143256")}" style="${inpStyle("85px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="studentName" data-idx="${idx}" value="${escAttr(row.studentName || "")}" style="${inpStyle("110px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="contact" data-idx="${idx}" value="${escAttr(row.contact || "")}" style="${inpStyle("115px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="batch" data-idx="${idx}" value="${escAttr(row.batch || "")}" style="${inpStyle("70px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="orderNo" data-idx="${idx}" value="${escAttr(row.orderNo || "")}" style="${inpStyle("75px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="productDescription" data-idx="${idx}" value="${escAttr(row.productDescription || "")}" style="${inpStyle("135px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="number" step="any" data-field="qty" data-idx="${idx}" value="${escAttr(row.qty)}" style="${inpStyle("65px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="number" step="any" data-field="rate" data-idx="${idx}" value="${escAttr(row.rate)}" style="${inpStyle("75px")}"></td>
         <td style="${calcCellStyle("#172554", "#93c5fd")}">${fmtNum(c.totalReceived)}</td>
         <td style="${calcCellStyle("#1e293b", "#fde047")}">${fmtNum(c.commRate)}</td>
         <td style="${calcCellStyle()}">${fmtNum(c.twoPctAdd)}</td>
         <td style="${calcCellStyle("#14291e", "#86efac")}">${fmtNum(c.commTotal)}</td>
         <td style="${calcCellStyle()}">${fmtNum(c.bank2Pct)}</td>
         <td style="${calcCellStyle("#052e16", "#4ade80")}">${fmtNum(c.pay)}</td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="date" data-idx="${idx}" value="${row.date || ""}" style="${inpStyle("95px")}"></td>
-        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="returnOrCharged" data-idx="${idx}" value="${row.returnOrCharged || ""}" style="${inpStyle("105px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="date" data-idx="${idx}" value="${escAttr(row.date || "")}" style="${inpStyle("95px")}"></td>
+        <td style="padding:6px;border:1px solid #1e293b;"><input type="text" data-field="returnOrCharged" data-idx="${idx}" value="${escAttr(row.returnOrCharged || "")}" style="${inpStyle("105px")}"></td>
         <td style="padding:6px;border:1px solid #1e293b;white-space:nowrap;">
           <label style="display:inline-block;background:#334155;color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:11px;">
             Attach
@@ -731,6 +751,11 @@
       fileInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        if (file.size > MAX_PROOF_BYTES) {
+          setStatus("File too large for Firestore document (keep under 250 KB).", true);
+          e.target.value = "";
+          return;
+        }
         const idx = Number(e.target.dataset.attachIdx);
         const reader = new FileReader();
         reader.onload = () => {
@@ -791,13 +816,15 @@
       return;
     }
     const isPdf = row.proofDataUrl.startsWith("data:application/pdf");
+    const safeTitle = escAttr(row.studentName || "Proof");
+    const safeUrl = escAttr(row.proofDataUrl);
     win.document.write(`
       <!DOCTYPE html>
-      <html><head><title>Bank Slip - ${row.studentName || "Proof"}</title></head>
+      <html><head><title>Bank Slip - ${safeTitle}</title></head>
       <body style="margin:0;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
         ${isPdf
-          ? `<iframe src="${row.proofDataUrl}" style="width:95vw;height:95vh;border:none;"></iframe>`
-          : `<img src="${row.proofDataUrl}" style="max-width:95vw;max-height:95vh;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.6);" />`
+          ? `<iframe src="${safeUrl}" style="width:95vw;height:95vh;border:none;"></iframe>`
+          : `<img src="${safeUrl}" style="max-width:95vw;max-height:95vh;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.6);" />`
         }
       </body></html>
     `);
@@ -839,7 +866,12 @@
   }
 
   async function saveToFirestore() {
-    localStorage.setItem("pt_yousaf_payment_rows", JSON.stringify(rowsData));
+    try {
+      localStorage.setItem("pt_yousaf_payment_rows", JSON.stringify(rowsData));
+    } catch (_) {
+      // Ignore localStorage quota issues if any
+    }
+
     try {
       const firestore = getFirestoreDb();
       if (firestore) {
@@ -936,6 +968,7 @@
     <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl w-full">
         <div class="p-4 border-b border-slate-800 font-bold text-sm text-white flex justify-between items-center">
             <span class="flex items-center gap-2"><i class="fa-solid fa-user-check text-amber-400"></i> E-Commerce Student Account Verifications</span>
+            <button type="button" onclick="loadAdminStudentRequests()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1">
             <button onclick="loadAdminStudentRequests()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1">
                 <i class="fa-solid fa-rotate"></i> Refresh List
             </button>
@@ -961,6 +994,15 @@
 </div>
 <script>
     const STUDENT_STORAGE_KEYS = ['studentRegistrations', 'students', 'studentData', 'registeredStudents', 'users'];
+
+    function escapeStudentHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
 
     function getStudentFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -1043,14 +1085,14 @@
 
         const cardsHtml = imgs.map((img) => `
             <div style="margin-bottom:20px;text-align:center;">
-                <div style="color:#fbbf24;font-family:sans-serif;font-size:13px;font-weight:700;margin-bottom:8px;">${img.label}</div>
-                <img src="${img.url}" style="max-width:92vw;max-height:80vh;border-radius:10px;border:1px solid #334155;box-shadow:0 12px 30px rgba(0,0,0,0.6);" />
+                <div style="color:#fbbf24;font-family:sans-serif;font-size:13px;font-weight:700;margin-bottom:8px;">${escapeStudentHtml(img.label)}</div>
+                <img src="${escapeStudentHtml(img.url)}" style="max-width:92vw;max-height:80vh;border-radius:10px;border:1px solid #334155;box-shadow:0 12px 30px rgba(0,0,0,0.6);" />
             </div>
         `).join("");
 
         win.document.write(`
             <!DOCTYPE html>
-            <html><head><title>${title}</title></head>
+            <html><head><title>${escapeStudentHtml(title)}</title></head>
             <body style="margin:0;padding:24px;background:#090d16;display:flex;flex-direction:column;align-items:center;">
                 ${cardsHtml}
             </body></html>
@@ -1110,27 +1152,27 @@
 
             const cnicImgs = extractStudentCnicImages(student);
             const cnicBtnHtml = cnicImgs.length
-                ? `<button type="button" onclick="viewStudentCnicImage(${index})" class="mt-1 bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-md text-[10px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-id-card"></i> View CNIC (${cnicImgs.length})</button>`
-                : `<button type="button" onclick="viewStudentCnicImage(${index})" class="mt-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md text-[10px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-id-card"></i> CNIC Image</button>`;
+                ? `<button type="button" onclick="viewStudentCnicImage(${index})" class="pt-cnic-btn mt-1 bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-md text-[10px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-id-card"></i> View CNIC (${cnicImgs.length})</button>`
+                : `<button type="button" onclick="viewStudentCnicImage(${index})" class="pt-cnic-btn mt-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md text-[10px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-id-card"></i> CNIC Image</button>`;
 
             const row = document.createElement('tr');
             row.className = "border-b border-slate-800 hover:bg-slate-900/50 transition";
             row.innerHTML = `
                 <td class="p-3">
-                    <p class="font-bold text-white">${student.name || student.studentName || 'Asif'}</p>
-                    <p class="text-[11px] text-purple-400">${student.businessName || student.company || 'cartify'}</p>
+                    <p class="font-bold text-white">${escapeStudentHtml(student.name || student.studentName || 'Asif')}</p>
+                    <p class="text-[11px] text-purple-400">${escapeStudentHtml(student.businessName || student.company || 'cartify')}</p>
                 </td>
                 <td class="p-3">
-                    <p class="text-white">${student.email || 'student@almadina.com'}</p>
-                    <p class="text-[11px] text-slate-400">${student.phone || '03032091411'}</p>
+                    <p class="text-white">${escapeStudentHtml(student.email || 'student@almadina.com')}</p>
+                    <p class="text-[11px] text-slate-400">${escapeStudentHtml(student.phone || '03032091411')}</p>
                 </td>
                 <td class="p-3">
-                    <p class="text-white">${student.cnic || '422451454623'}</p>
-                    <p class="text-[11px] text-slate-400">Batch: ${student.batch || '001'}</p>
+                    <p class="text-white">${escapeStudentHtml(student.cnic || '422451454623')}</p>
+                    <p class="text-[11px] text-slate-400">Batch: ${escapeStudentHtml(student.batch || '001')}</p>
                     ${cnicBtnHtml}
                 </td>
                 <td class="p-3 text-slate-300">
-                    ${student.bankDetails || student.bank || 'N/A'}
+                    ${escapeStudentHtml(student.bankDetails || student.bank || 'N/A')}
                 </td>
                 <td class="p-3">
                     ${statusBadge}
@@ -1151,7 +1193,7 @@
         });
     }
 
-    window.updateStudentStatus = function(index, newStatus) {
+    window.updateStudentStatus = async function(index, newStatus) {
         const key = findStudentsStorageKey();
         let students = [];
         try {
@@ -1160,14 +1202,23 @@
         } catch (_) {
             students = [];
         }
-        if (students[index]) {
-            students[index].status = newStatus;
-            localStorage.setItem(key, JSON.stringify(students));
-            loadAdminStudentRequests();
-        }
+        const target = students[index];
+        if (!target) return;
+
+        target.status = newStatus;
+        localStorage.setItem(key, JSON.stringify(students));
+
+        try {
+            const firestore = getStudentFirestoreDb();
+            if (firestore && target.id) {
+                await firestore.collection('students').doc(String(target.id)).set({ status: newStatus }, { merge: true });
+            }
+        } catch (_) {}
+
+        loadAdminStudentRequests();
     };
 
-    window.deleteStudentRequest = function(index) {
+    window.deleteStudentRequest = async function(index) {
         if (!confirm("Kya aap is student record ko delete karna chahte hain?")) return;
         const key = findStudentsStorageKey();
         let students = [];
@@ -1177,11 +1228,20 @@
         } catch (_) {
             students = [];
         }
-        if (students[index]) {
-            students.splice(index, 1);
-            localStorage.setItem(key, JSON.stringify(students));
-            loadAdminStudentRequests();
-        }
+        const target = students[index];
+        if (!target) return;
+
+        students.splice(index, 1);
+        localStorage.setItem(key, JSON.stringify(students));
+
+        try {
+            const firestore = getStudentFirestoreDb();
+            if (firestore && target.id) {
+                await firestore.collection('students').doc(String(target.id)).delete();
+            }
+        } catch (_) {}
+
+        loadAdminStudentRequests();
     };
 
     window.loadAdminStudentsList = loadAdminStudentRequests;
@@ -1204,6 +1264,9 @@
             const cells = tr.querySelectorAll('td');
             if (cells.length < 6) return;
 
+            const existingBtn = cells[2].querySelector('.pt-cnic-btn');
+            if (!existingBtn) return;
+
             const rowText = (tr.innerText || '').toLowerCase();
             const matched = firestoreDocs.find((item) => {
                 const d = item.data;
@@ -1213,16 +1276,10 @@
             }) || firestoreDocs[idx] || null;
 
             const imgs = matched ? extractStudentCnicImages(matched.data) : [];
-
-            if (!cells[2].querySelector('.pt-cnic-btn')) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'pt-cnic-btn mt-1 bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-md text-[10px] font-bold transition inline-flex items-center gap-1';
-                btn.innerHTML = `<i class="fa-solid fa-id-card"></i> ${imgs.length ? `View CNIC (${imgs.length})` : 'CNIC Image'}`;
-                btn.addEventListener('click', () => {
-                    openCnicPopupWindow('CNIC Details', imgs);
-                });
-                cells[2].appendChild(btn);
+            if (imgs.length) {
+                existingBtn.innerHTML = `<i class="fa-solid fa-id-card"></i> View CNIC (${imgs.length})`;
+                existingBtn.className = 'pt-cnic-btn mt-1 bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-md text-[10px] font-bold transition inline-flex items-center gap-1';
+                existingBtn.onclick = () => openCnicPopupWindow('CNIC Details', imgs);
             }
         });
     };
@@ -1237,6 +1294,15 @@
 
 <script id="ptAdminResellerMenu">
 (function addAdminResellerSection() {
+  function escapeResellerHtml(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
+  }
+
   async function getFallbackResellerOrders() {
     if (typeof window.ptGetResellerOrders === "function") {
       try {
@@ -1246,6 +1312,7 @@
     }
 
     const found = [];
+    const seenIds = new Set();
     const candidateKeys = [
       "tracedResellerOrders",
       "resellerOrders",
@@ -1262,8 +1329,12 @@
         const list = Array.isArray(parsed) ? parsed : (parsed && typeof parsed === "object" ? Object.values(parsed) : []);
         list.forEach((item) => {
           if (item && (item.resellerEmail || item.resellerName || item.resellerId || item.isResellerOrder)) {
+            const orderId = String(item.id || item.orderId || item.trackingId || "-");
+            if (orderId !== "-" && seenIds.has(orderId)) return;
+            if (orderId !== "-") seenIds.add(orderId);
+
             found.push({
-              id: item.id || item.orderId || item.trackingId || "-",
+              id: orderId,
               resellerName: item.resellerName || item.reseller || item.studentName || "-",
               resellerEmail: item.resellerEmail || item.email || "-",
               parcelRecipient: item.parcelRecipient || item.customerName || item.receiverName || "-",
@@ -1347,11 +1418,11 @@
                       .map(
                         (o) => `
                   <tr style="border-bottom:1px solid #1e293b;">
-                    <td style="padding:8px;">${o.id || "-"}</td>
-                    <td style="padding:8px;">${o.resellerName || "-"}</td>
-                    <td style="padding:8px;color:#38bdf8;">${o.resellerEmail || "-"}</td>
-                    <td style="padding:8px;">${o.parcelRecipient || "-"}</td>
-                    <td style="padding:8px;">${o.parcelCity || "-"} (${o.parcelPhone || "-"})</td>
+                    <td style="padding:8px;">${escapeResellerHtml(o.id || "-")}</td>
+                    <td style="padding:8px;">${escapeResellerHtml(o.resellerName || "-")}</td>
+                    <td style="padding:8px;color:#38bdf8;">${escapeResellerHtml(o.resellerEmail || "-")}</td>
+                    <td style="padding:8px;">${escapeResellerHtml(o.parcelRecipient || "-")}</td>
+                    <td style="padding:8px;">${escapeResellerHtml(o.parcelCity || "-")} (${escapeResellerHtml(o.parcelPhone || "-")})</td>
                   </tr>`
                       )
                       .join("")
@@ -1376,9 +1447,12 @@
   });
 
   function startResellerMenuWatcher() {
-    injectResellerMenu();
+    if (injectResellerMenu()) return;
+
     const observer = new MutationObserver(() => {
-      injectResellerMenu();
+      if (injectResellerMenu()) {
+        observer.disconnect();
+      }
     });
     observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
 
@@ -1387,6 +1461,7 @@
       attempts += 1;
       if (injectResellerMenu() || attempts >= 20) {
         clearInterval(timer);
+        observer.disconnect();
       }
     }, 300);
   }
@@ -1416,11 +1491,10 @@
     const rows = tbody.querySelectorAll("tr");
     rows.forEach((tr) => {
       const cells = tr.querySelectorAll("td");
-      if (cells.length < 2) return;
+      if (cells.length < 6 || cells[0].hasAttribute("colspan")) return;
       const lastCell = cells[cells.length - 1];
       if (!lastCell) return;
 
-      // Agar pehle se delete button maujood hai toh duplicate mat banayein
       const hasExistingDelete =
         lastCell.querySelector(".pt-del-student-btn") ||
         lastCell.querySelector("[onclick*='deleteStudentRequest']");
@@ -1439,6 +1513,19 @@
           if (firestore && docId) {
             await firestore.collection("students").doc(docId).delete();
           }
+
+          const rowIndex = Array.from(tbody.querySelectorAll("tr")).indexOf(tr);
+          if (rowIndex >= 0 && typeof window.deleteStudentRequest === "function") {
+            const origConfirm = window.confirm;
+            window.confirm = () => true;
+            try {
+              await window.deleteStudentRequest(rowIndex);
+            } finally {
+              window.confirm = origConfirm;
+            }
+            return;
+          }
+
           tr.remove();
         } catch (e) {
           alert("Delete error: " + e.message);
@@ -1466,6 +1553,15 @@
 })();
 </script>
        <script>
+    function escapeStudentRowHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getStudentsFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -1474,6 +1570,28 @@
         }
         return null;
     }
+
+    window.openStudentProofMedia = function(url, title) {
+        if (!url) return;
+        const cleanUrl = String(url).trim();
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view image.');
+            return;
+        }
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapeStudentRowHtml(title || 'Proof')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapeStudentRowHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const descEls = document.querySelectorAll('p');
@@ -1513,7 +1631,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapeStudentRowHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -1528,29 +1646,29 @@
                 const cnicImgLink = data.cnicImage || data.cnicFrontUrl || data.cnicPic || '';
                 const bankImgLink = data.bankImage || data.bankReceiptUrl || data.bankSlip || '';
 
-                let cnicDisplay = `<p class="text-white">${data.cnic || 'N/A'}</p>`;
+                let cnicDisplay = `<p class="text-white">${escapeStudentRowHtml(data.cnic || 'N/A')}</p>`;
                 if (cnicImgLink) {
-                    cnicDisplay += `<a href="${cnicImgLink}" target="_blank" class="text-amber-400 hover:underline text-[10px] font-bold"><i class="fa-solid fa-image"></i> View CNIC Pic</a>`;
+                    cnicDisplay += `<button type="button" onclick="openStudentProofMedia('${escapeStudentRowHtml(cnicImgLink)}', 'CNIC Proof')" class="text-amber-400 hover:underline text-[10px] font-bold bg-transparent border-0 p-0 cursor-pointer"><i class="fa-solid fa-image"></i> View CNIC Pic</button>`;
                 }
 
-                let bankDisplay = `<p class="text-slate-300">${data.bankDetails || data.bank || 'N/A'}</p>`;
+                let bankDisplay = `<p class="text-slate-300">${escapeStudentRowHtml(data.bankDetails || data.bank || 'N/A')}</p>`;
                 if (bankImgLink) {
-                    bankDisplay += `<a href="${bankImgLink}" target="_blank" class="text-amber-400 hover:underline text-[10px] font-bold"><i class="fa-solid fa-receipt"></i> View Account Pic</a>`;
+                    bankDisplay += `<button type="button" onclick="openStudentProofMedia('${escapeStudentRowHtml(bankImgLink)}', 'Bank Proof')" class="text-amber-400 hover:underline text-[10px] font-bold bg-transparent border-0 p-0 cursor-pointer"><i class="fa-solid fa-receipt"></i> View Account Pic</button>`;
                 }
 
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-3">
-                            <p class="font-bold text-white">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-[11px] text-purple-400">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white">${escapeStudentRowHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-[11px] text-purple-400">${escapeStudentRowHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-3">
-                            <p class="text-white">${data.email || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">${data.phone || 'N/A'}</p>
+                            <p class="text-white">${escapeStudentRowHtml(data.email || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">${escapeStudentRowHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-3">
                             ${cnicDisplay}
-                            <p class="text-[11px] text-slate-400 mt-0.5">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Batch: ${escapeStudentRowHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-3">
                             ${bankDisplay}
@@ -1577,7 +1695,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${escapeStudentRowHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -1602,6 +1720,15 @@
     };
 </script>
 <script>
+    function escapeAdminStudentHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getAdminStudentsDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -1619,6 +1746,31 @@
         }
         return '';
     }
+
+    window.openAdminStudentMedia = function(url, title) {
+        const cleanUrl = String(url || '').trim();
+        if (!cleanUrl) return;
+
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view image.');
+            return;
+        }
+
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapeAdminStudentHtml(title || 'Media Preview')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapeAdminStudentHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const headerSub = document.querySelector('header .hidden.md\\:block');
@@ -1664,7 +1816,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapeAdminStudentHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -1683,16 +1835,16 @@
                     data.bankImage || data.bankReceiptUrl || data.bankSlip || data.bankURL || data.bankDocument
                 );
 
-                let cnicDisplay = `<p class="text-white">${data.cnic || 'N/A'}</p>`;
+                let cnicDisplay = `<p class="text-white">${escapeAdminStudentHtml(data.cnic || 'N/A')}</p>`;
                 if (cnicImgLink) {
-                    cnicDisplay += `<a href="${cnicImgLink}" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline text-[11px] font-bold block mt-1"><i class="fa-solid fa-image"></i> View CNIC Pic</a>`;
+                    cnicDisplay += `<button type="button" onclick="openAdminStudentMedia('${escapeAdminStudentHtml(cnicImgLink)}', 'CNIC Pic')" class="text-amber-400 hover:underline text-[11px] font-bold block mt-1 bg-transparent border-0 p-0 cursor-pointer"><i class="fa-solid fa-image"></i> View CNIC Pic</button>`;
                 } else {
                     cnicDisplay += `<span class="text-[10px] text-slate-500 block">No CNIC Pic</span>`;
                 }
 
-                let bankDisplay = `<p class="text-slate-300">${data.bankDetails || data.bank || 'N/A'}</p>`;
+                let bankDisplay = `<p class="text-slate-300">${escapeAdminStudentHtml(data.bankDetails || data.bank || 'N/A')}</p>`;
                 if (bankImgLink) {
-                    bankDisplay += `<a href="${bankImgLink}" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline text-[11px] font-bold block mt-1"><i class="fa-solid fa-receipt"></i> View Account Pic</a>`;
+                    bankDisplay += `<button type="button" onclick="openAdminStudentMedia('${escapeAdminStudentHtml(bankImgLink)}', 'Account Pic')" class="text-amber-400 hover:underline text-[11px] font-bold block mt-1 bg-transparent border-0 p-0 cursor-pointer"><i class="fa-solid fa-receipt"></i> View Account Pic</button>`;
                 } else {
                     bankDisplay += `<span class="text-[10px] text-slate-500 block">No Account Pic</span>`;
                 }
@@ -1700,16 +1852,16 @@
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-3">
-                            <p class="font-bold text-white">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-[11px] text-purple-400">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white">${escapeAdminStudentHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-[11px] text-purple-400">${escapeAdminStudentHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-3">
-                            <p class="text-white">${data.email || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">${data.phone || 'N/A'}</p>
+                            <p class="text-white">${escapeAdminStudentHtml(data.email || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">${escapeAdminStudentHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-3">
                             ${cnicDisplay}
-                            <p class="text-[11px] text-slate-400 mt-0.5">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Batch: ${escapeAdminStudentHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-3">
                             ${bankDisplay}
@@ -1736,7 +1888,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${escapeAdminStudentHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -1761,6 +1913,15 @@
     };
 </script>
 <script>
+    function escapeStudentDocHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getAdminStudentsFirestore() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -1778,6 +1939,31 @@
         }
         return '';
     }
+
+    window.openStudentDocument = function(url, label) {
+        const cleanUrl = String(url || '').trim();
+        if (!cleanUrl) return;
+
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view document.');
+            return;
+        }
+
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapeStudentDocHtml(label || 'Document')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapeStudentDocHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const headerSub = document.querySelector('header .hidden.md\\:block');
@@ -1823,7 +2009,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapeStudentDocHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -1844,10 +2030,10 @@
 
                 let docsButtons = `<div class="flex flex-col gap-1">`;
                 if (cnicImg) {
-                    docsButtons += `<a href="${cnicImg}" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 text-[11px] font-bold flex items-center gap-1"><i class="fa-solid fa-id-card"></i> View CNIC</a>`;
+                    docsButtons += `<button type="button" onclick="openStudentDocument('${escapeStudentDocHtml(cnicImg)}', 'CNIC')" class="text-amber-400 hover:text-amber-300 text-[11px] font-bold flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer text-left"><i class="fa-solid fa-id-card"></i> View CNIC</button>`;
                 }
                 if (bankImg) {
-                    docsButtons += `<a href="${bankImg}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 text-[11px] font-bold flex items-center gap-1"><i class="fa-solid fa-receipt"></i> View Bank Slip</a>`;
+                    docsButtons += `<button type="button" onclick="openStudentDocument('${escapeStudentDocHtml(bankImg)}', 'Bank Slip')" class="text-blue-400 hover:text-blue-300 text-[11px] font-bold flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer text-left"><i class="fa-solid fa-receipt"></i> View Bank Slip</button>`;
                 }
                 if (!cnicImg && !bankImg) {
                     docsButtons += `<span class="text-slate-500 text-[11px]">No Docs Uploaded</span>`;
@@ -1857,19 +2043,19 @@
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-3.5 align-middle">
-                            <p class="font-bold text-white text-sm">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-xs text-purple-400 font-semibold">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white text-sm">${escapeStudentDocHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-xs text-purple-400 font-semibold">${escapeStudentDocHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-3.5 align-middle">
-                            <p class="text-white text-xs">${data.email || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">${data.phone || 'N/A'}</p>
+                            <p class="text-white text-xs">${escapeStudentDocHtml(data.email || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">${escapeStudentDocHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-3.5 align-middle">
-                            <p class="text-white text-xs font-bold">${data.cnic || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-white text-xs font-bold">${escapeStudentDocHtml(data.cnic || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">Batch: ${escapeStudentDocHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-3.5 align-middle">
-                            <p class="text-slate-300 text-xs">${data.bankDetails || data.bank || 'N/A'}</p>
+                            <p class="text-slate-300 text-xs">${escapeStudentDocHtml(data.bankDetails || data.bank || 'N/A')}</p>
                             <div class="mt-1">${docsButtons}</div>
                         </td>
                         <td class="p-3.5 align-middle">
@@ -1894,7 +2080,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${escapeStudentDocHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -1919,6 +2105,15 @@
     };
 </script>
 <script>
+    function escapePortalStudentHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getStudentPortalFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -1936,6 +2131,31 @@
         }
         return '';
     }
+
+    window.openStudentAttachment = function(url, label) {
+        const cleanUrl = String(url || '').trim();
+        if (!cleanUrl) return;
+
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view attachment.');
+            return;
+        }
+
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapePortalStudentHtml(label || 'Attachment')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapePortalStudentHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const headerSub = document.querySelector('header .hidden.md\\:block');
@@ -1981,7 +2201,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapePortalStudentHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -2002,10 +2222,10 @@
 
                 let docsButtons = `<div class="flex items-center gap-2 mt-1.5 flex-wrap">`;
                 if (cnicImg) {
-                    docsButtons += `<a href="${cnicImg}" target="_blank" rel="noopener noreferrer" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-id-card"></i> CNIC Doc</a>`;
+                    docsButtons += `<button type="button" onclick="openStudentAttachment('${escapePortalStudentHtml(cnicImg)}', 'CNIC Doc')" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-id-card"></i> CNIC Doc</button>`;
                 }
                 if (bankImg) {
-                    docsButtons += `<a href="${bankImg}" target="_blank" rel="noopener noreferrer" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-receipt"></i> Bank Slip</a>`;
+                    docsButtons += `<button type="button" onclick="openStudentAttachment('${escapePortalStudentHtml(bankImg)}', 'Bank Slip')" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-receipt"></i> Bank Slip</button>`;
                 }
                 if (!cnicImg && !bankImg) {
                     docsButtons += `<span class="text-slate-500 text-[10px]">No Documents</span>`;
@@ -2015,19 +2235,19 @@
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-4 align-middle">
-                            <p class="font-bold text-white text-sm">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-xs text-purple-400 font-semibold">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white text-sm">${escapePortalStudentHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-xs text-purple-400 font-semibold">${escapePortalStudentHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-4 align-middle">
-                            <p class="text-white text-xs">${data.email || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">${data.phone || 'N/A'}</p>
+                            <p class="text-white text-xs">${escapePortalStudentHtml(data.email || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">${escapePortalStudentHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-4 align-middle">
-                            <p class="text-white text-xs font-bold">${data.cnic || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-white text-xs font-bold">${escapePortalStudentHtml(data.cnic || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">Batch: ${escapePortalStudentHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-4 align-middle">
-                            <p class="text-slate-300 text-xs">${data.bankDetails || data.bank || 'N/A'}</p>
+                            <p class="text-slate-300 text-xs">${escapePortalStudentHtml(data.bankDetails || data.bank || 'N/A')}</p>
                             ${docsButtons}
                         </td>
                         <td class="p-4 align-middle">
@@ -2052,7 +2272,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${escapePortalStudentHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -2077,6 +2297,15 @@
     };
 </script>
 <script>
+    function escapeVerifyHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getAdminVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -2094,6 +2323,31 @@
         }
         return '';
     }
+
+    window.openVerifyAttachment = function(url, label) {
+        const cleanUrl = String(url || '').trim();
+        if (!cleanUrl) return;
+
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view attachment.');
+            return;
+        }
+
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapeVerifyHtml(label || 'Attachment')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapeVerifyHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const headerSub = document.querySelector('header .hidden.md\\:block');
@@ -2139,7 +2393,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapeVerifyHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -2160,10 +2414,10 @@
 
                 let docsButtons = `<div class="flex items-center gap-2 mt-1.5 flex-wrap">`;
                 if (cnicImg) {
-                    docsButtons += `<a href="${cnicImg}" target="_blank" rel="noopener noreferrer" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-id-card"></i> CNIC Doc</a>`;
+                    docsButtons += `<button type="button" onclick="openVerifyAttachment('${escapeVerifyHtml(cnicImg)}', 'CNIC Doc')" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-id-card"></i> CNIC Doc</button>`;
                 }
                 if (bankImg) {
-                    docsButtons += `<a href="${bankImg}" target="_blank" rel="noopener noreferrer" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-receipt"></i> Bank Slip</a>`;
+                    docsButtons += `<button type="button" onclick="openVerifyAttachment('${escapeVerifyHtml(bankImg)}', 'Bank Slip')" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-receipt"></i> Bank Slip</button>`;
                 }
                 if (!cnicImg && !bankImg) {
                     docsButtons += `<span class="text-slate-500 text-[10px]">No Documents</span>`;
@@ -2173,19 +2427,19 @@
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-4 align-middle">
-                            <p class="font-bold text-white text-sm">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-xs text-purple-400 font-semibold">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white text-sm">${escapeVerifyHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-xs text-purple-400 font-semibold">${escapeVerifyHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-4 align-middle">
-                            <p class="text-white text-xs">${data.email || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">${data.phone || 'N/A'}</p>
+                            <p class="text-white text-xs">${escapeVerifyHtml(data.email || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">${escapeVerifyHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-4 align-middle">
-                            <p class="text-white text-xs font-bold">${data.cnic || 'N/A'}</p>
-                            <p class="text-[11px] text-slate-400">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-white text-xs font-bold">${escapeVerifyHtml(data.cnic || 'N/A')}</p>
+                            <p class="text-[11px] text-slate-400">Batch: ${escapeVerifyHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-4 align-middle">
-                            <p class="text-slate-300 text-xs">${data.bankDetails || data.bank || 'N/A'}</p>
+                            <p class="text-slate-300 text-xs">${escapeVerifyHtml(data.bankDetails || data.bank || 'N/A')}</p>
                             ${docsButtons}
                         </td>
                         <td class="p-4 align-middle">
@@ -2210,7 +2464,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${escapeVerifyHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -2245,6 +2499,15 @@
     };
 </script>
 <script>
+    function escapePortalVerifyHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getPortalVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -2262,6 +2525,31 @@
         }
         return '';
     }
+
+    window.openPortalVerifyDoc = function(url, label) {
+        const cleanUrl = String(url || '').trim();
+        if (!cleanUrl) return;
+
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view document.');
+            return;
+        }
+
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapePortalVerifyHtml(label || 'Document')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapePortalVerifyHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const headerSub = document.querySelector('header .hidden.md\\:block');
@@ -2307,7 +2595,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapePortalVerifyHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -2328,10 +2616,10 @@
 
                 let docsButtons = `<div class="flex items-center gap-2 mt-1.5 flex-wrap">`;
                 if (cnicImg) {
-                    docsButtons += `<a href="${cnicImg}" target="_blank" rel="noopener noreferrer" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-id-card"></i> CNIC Doc</a>`;
+                    docsButtons += `<button type="button" onclick="openPortalVerifyDoc('${escapePortalVerifyHtml(cnicImg)}', 'CNIC Doc')" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-id-card"></i> CNIC Doc</button>`;
                 }
                 if (bankImg) {
-                    docsButtons += `<a href="${bankImg}" target="_blank" rel="noopener noreferrer" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-receipt"></i> Bank Slip</a>`;
+                    docsButtons += `<button type="button" onclick="openPortalVerifyDoc('${escapePortalVerifyHtml(bankImg)}', 'Bank Slip')" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2 py-1 rounded-md text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-receipt"></i> Bank Slip</button>`;
                 }
                 if (!cnicImg && !bankImg) {
                     docsButtons += `<span class="text-slate-500 text-[10px]">No Documents</span>`;
@@ -2341,19 +2629,19 @@
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-3">
-                            <p class="font-bold text-white">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-amber-400 font-semibold text-xs">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white">${escapePortalVerifyHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-amber-400 font-semibold text-xs">${escapePortalVerifyHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-3">
-                            <p class="text-slate-300">${data.email || 'N/A'}</p>
-                            <p class="text-slate-400 text-[11px]">${data.phone || 'N/A'}</p>
+                            <p class="text-slate-300">${escapePortalVerifyHtml(data.email || 'N/A')}</p>
+                            <p class="text-slate-400 text-[11px]">${escapePortalVerifyHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-3">
-                            <p class="text-slate-300">${data.cnic || 'N/A'}</p>
-                            <p class="text-purple-300 font-semibold text-[11px]">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-slate-300">${escapePortalVerifyHtml(data.cnic || 'N/A')}</p>
+                            <p class="text-purple-300 font-semibold text-[11px]">Batch: ${escapePortalVerifyHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-3">
-                            <p class="text-slate-300">${data.bankDetails || data.bank || 'N/A'}</p>
+                            <p class="text-slate-300">${escapePortalVerifyHtml(data.bankDetails || data.bank || 'N/A')}</p>
                             ${docsButtons}
                         </td>
                         <td class="p-3">
@@ -2378,7 +2666,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-rose-400 font-semibold">Error loading data: ${escapePortalVerifyHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -2413,6 +2701,15 @@
     };
 </script>
 <script>
+    function escapeFinalVerifyHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"')
+            .replace(/'/g, ''');
+    }
+
     function getFinalVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -2430,6 +2727,31 @@
         }
         return '';
     }
+
+    window.openFinalAttachment = function(url, label) {
+        const cleanUrl = String(url || '').trim();
+        if (!cleanUrl) return;
+
+        if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+            window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            alert('Pop-up block hai, please allow pop-ups to view document.');
+            return;
+        }
+
+        win.document.write(`
+            <!DOCTYPE html>
+            <html><head><title>${escapeFinalVerifyHtml(label || 'Document')}</title></head>
+            <body style="margin:0;padding:20px;background:#090d16;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+                <img src="${escapeFinalVerifyHtml(cleanUrl)}" style="max-width:95vw;max-height:90vh;border-radius:10px;border:1px solid #334155;" />
+            </body></html>
+        `);
+        win.document.close();
+    };
 
     document.addEventListener("DOMContentLoaded", function() {
         const descEls = document.querySelectorAll('p');
@@ -2470,7 +2792,7 @@
             let html = '';
             snapshot.forEach(doc => {
                 const data = doc.data() || {};
-                const docId = doc.id;
+                const docId = escapeFinalVerifyHtml(doc.id);
                 const statusVal = String(data.status || 'pending').toLowerCase();
 
                 let statusBadge = '';
@@ -2491,10 +2813,10 @@
 
                 let docsButtons = `<div class="flex items-center gap-2 mt-2 flex-wrap">`;
                 if (cnicImg) {
-                    docsButtons += `<a href="${cnicImg}" target="_blank" rel="noopener noreferrer" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-id-card"></i> CNIC Doc</a>`;
+                    docsButtons += `<button type="button" onclick="openFinalAttachment('${escapeFinalVerifyHtml(cnicImg)}', 'CNIC Doc')" class="bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-id-card"></i> CNIC Doc</button>`;
                 }
                 if (bankImg) {
-                    docsButtons += `<a href="${bankImg}" target="_blank" rel="noopener noreferrer" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1"><i class="fa-solid fa-receipt"></i> Bank Slip</a>`;
+                    docsButtons += `<button type="button" onclick="openFinalAttachment('${escapeFinalVerifyHtml(bankImg)}', 'Bank Slip')" class="bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-receipt"></i> Bank Slip</button>`;
                 }
                 if (!cnicImg && !bankImg) {
                     docsButtons += `<span class="text-slate-500 text-[11px]">No Documents Uploaded</span>`;
@@ -2504,19 +2826,19 @@
                 html += `
                     <tr data-id="${docId}" class="border-b border-slate-800 hover:bg-slate-900/50 transition">
                         <td class="p-4">
-                            <p class="font-bold text-white text-sm">${data.fullName || data.name || data.studentName || 'N/A'}</p>
-                            <p class="text-amber-400 font-semibold text-xs mt-0.5">${data.businessName || data.company || 'N/A'}</p>
+                            <p class="font-bold text-white text-sm">${escapeFinalVerifyHtml(data.fullName || data.name || data.studentName || 'N/A')}</p>
+                            <p class="text-amber-400 font-semibold text-xs mt-0.5">${escapeFinalVerifyHtml(data.businessName || data.company || 'N/A')}</p>
                         </td>
                         <td class="p-4">
-                            <p class="text-slate-300 text-xs">${data.email || 'N/A'}</p>
-                            <p class="text-slate-400 text-[11px] mt-0.5">${data.phone || 'N/A'}</p>
+                            <p class="text-slate-300 text-xs">${escapeFinalVerifyHtml(data.email || 'N/A')}</p>
+                            <p class="text-slate-400 text-[11px] mt-0.5">${escapeFinalVerifyHtml(data.phone || 'N/A')}</p>
                         </td>
                         <td class="p-4">
-                            <p class="text-slate-300 text-xs font-bold">${data.cnic || 'N/A'}</p>
-                            <p class="text-purple-300 font-semibold text-[11px] mt-0.5">Batch: ${data.batchNo || data.batch || 'N/A'}</p>
+                            <p class="text-slate-300 text-xs font-bold">${escapeFinalVerifyHtml(data.cnic || 'N/A')}</p>
+                            <p class="text-purple-300 font-semibold text-[11px] mt-0.5">Batch: ${escapeFinalVerifyHtml(data.batchNo || data.batch || 'N/A')}</p>
                         </td>
                         <td class="p-4">
-                            <p class="text-slate-300 text-xs">${data.bankDetails || data.bank || 'N/A'}</p>
+                            <p class="text-slate-300 text-xs">${escapeFinalVerifyHtml(data.bankDetails || data.bank || 'N/A')}</p>
                             ${docsButtons}
                         </td>
                         <td class="p-4">
@@ -2541,7 +2863,7 @@
             }
         } catch (err) {
             console.error("Error loading students:", err);
-            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${err.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-400 font-semibold">Error loading data: ${escapeFinalVerifyHtml(err.message)}</td></tr>`;
         }
     }
 
@@ -2576,52 +2898,12 @@
     };
 </script>
 <script id="ptAdminViewAndExpenseAddon">
-(function enhanceAdminViewsAndExpenses() {
-  const EXPENSE_STORAGE_KEY = "ptDailyExpenseSheet_v1";
-  const SAVING_STORAGE_KEY = "ptProjectSavingCost_v1";
-  let savingGraphMode = "date";
-  let editingSavingId = null;
-  const INVESTMENT_STORAGE_KEY = "ptInvestmentSheet_v1";
-  let editingInvestmentId = null;
-  const RETURN_AMOUNT_STORAGE_KEY = "ptReturnAmountSheet_v1";
-  let editingReturnId = null;
-
-  function getExpenseDb() {
-    if (typeof window.db !== "undefined" && window.db) return window.db;
-    if (typeof db !== "undefined" && db) return db;
-    if (typeof firebase !== "undefined" && firebase.apps && firebase.apps.length > 0) {
-      return firebase.firestore();
-    }
-    return null;
-  }
-
-  function injectCleanStyles() {
-    if (document.getElementById("ptAdminCleanStyles")) return;
-    const style = document.createElement("style");
-    style.id = "ptAdminCleanStyles";
-    style.textContent = `
-      #ticketsView,#ticketsSection,#supportTicketsPanel,[id*="ticket" i][class*="fixed"],[id*="ticket" i][class*="absolute"] {
-        position:static !important;right:auto !important;left:auto !important;top:auto !important;bottom:auto !important;max-width:100% !important;width:100% !important;z-index:auto !important;box-shadow:none !important;
-      }
-      #yousafLedgerView table,#yousafPaymentView table,[id*="yousaf" i] table {
-        min-width:980px;width:100%;border-collapse:collapse;
-      }
-      #yousafLedgerView th,#yousafLedgerView td,[id*="yousaf" i] th,[id*="yousaf" i] td {
-        padding:8px 10px !important;white-space:nowrap;font-size:12px;
-      }
-      #yousafLedgerView input,[id*="yousaf" i] input {
-        min-width:78px;padding:5px 8px !important;
-      }
-      .pt-addon-view { padding:16px; }
-    `;
-    document.head.appendChild(style);
-  }
-
-  function hideAllMainViewsExcept(keepId) {
+function hideAllMainViewsExcept(keepId) {
     const main = document.querySelector("main") || document.body;
+    const keepEl = keepId ? document.getElementById(keepId) : null;
     const candidates = main.querySelectorAll("section, [id$='View'], [id$='Section'], [id$='Panel']");
     candidates.forEach((el) => {
-      if (el.id === keepId || el.contains(document.getElementById(keepId))) {
+      if (keepEl && (el === keepEl || el.contains(keepEl))) {
         el.style.display = "block";
         el.classList.remove("hidden");
         return;
@@ -2799,7 +3081,6 @@
       saveFlagBtn.style.background = on ? "#f59e0b" : "#1e293b";
       saveFlagBtn.style.color = on ? "#090d16" : "#fbbf24";
     });
-
     function paintRows() {
       const tbody = document.getElementById("ptExpenseTableRows");
       if (!tbody) return;
@@ -2954,7 +3235,6 @@
         </table>
       </div>
     `;
-
     function paintReturnRows() {
       const tbody = document.getElementById("ptReturnTableRows");
       if (!tbody) return;
@@ -3080,7 +3360,6 @@
 
     return panel;
   }
-
   function renderSavingGraphHtml(items, mode) {
     const grouped = {};
     items.forEach((r) => {
@@ -3215,7 +3494,6 @@
     });
     return panel;
   }
-
   function loadInvestmentsLocal() {
     try {
       const p = JSON.parse(localStorage.getItem(INVESTMENT_STORAGE_KEY) || "[]");
@@ -3442,7 +3720,6 @@
     const items = Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
     return items.find((el) => (el.textContent || "").toLowerCase().indexOf("wholeseller") !== -1) || null;
   }
-
   function injectSidebarButtons() {
     if (isInjectingSidebar) return false;
     isInjectingSidebar = true;
@@ -3582,5 +3859,10 @@
   }
 })();
 </script>
+                <!-- Firebase SDKs & Script -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="dashboard.js?v=25.0"></script>
 </body>
 </html>
