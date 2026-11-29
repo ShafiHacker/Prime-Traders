@@ -240,103 +240,7 @@
                 </div>
             </div>
 
-            <!-- VIEW 5: WHOLESELLER ORDERS VIEW -->
-            <div id="wholesellerOrdersView" class="admin-view-section hidden space-y-6">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                    <div class="p-4 border-b border-slate-800 font-bold text-xs uppercase tracking-wider text-amber-400 flex justify-between items-center">
-                        <span>Wholeseller Received Orders Management</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                                <tr>
-                                    <th class="p-3.5">Customer Details</th>
-                                    <th class="p-3.5">Items & Quantities</th>
-                                    <th class="p-3.5">Total Amount</th>
-                                    <th class="p-3.5">Status</th>
-                                    <th class="p-3.5 text-center">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="wholesellerOrdersTable">
-                                <tr><td colspan="5" class="p-6 text-center text-slate-400">Loading wholeseller orders...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VIEW 6: LOGISTICS & DC SETTINGS VIEW -->
-            <div id="logisticsSettingsView" class="admin-view-section hidden space-y-6">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                        <div>
-                            <h3 class="text-sm font-black text-amber-400 flex items-center gap-2 uppercase tracking-wider">
-                                <i class="fa-solid fa-truck-ramp-box"></i> Logistics & Delivery Charges (DC) Settings
-                            </h3>
-                            <p class="text-[11px] text-slate-400">Configure per-KM, per-KG weight rates and outer city fixed DC.</p>
-                        </div>
-                        <button onclick="saveLogisticsSettings()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition shadow flex items-center gap-1.5">
-                            <i class="fa-solid fa-floppy-disk"></i> Save Rates
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                        <div>
-                            <label class="block text-slate-400 font-bold mb-1">Karachi Per-KM Rate (PKR):</label>
-                            <input type="number" id="settingPerKm" placeholder="e.g. 20" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-slate-400 font-bold mb-1">Per-KG Weight Rate (PKR):</label>
-                            <input type="number" id="settingPerKg" placeholder="e.g. 50" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-slate-400 font-bold mb-1">Outer City Fixed DC (PKR):</label>
-                            <input type="number" id="settingOuterCityDC" placeholder="e.g. 450" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold outline-none focus:border-amber-500">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VIEW 7: DAILY PETROL RATE VIEW -->
-            <div id="petrolRateView" class="admin-view-section hidden space-y-6">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                        <div>
-                            <h3 class="text-sm font-black text-emerald-400 flex items-center gap-2 uppercase tracking-wider">
-                                <i class="fa-solid fa-gas-pump"></i> Daily Petrol Rate Management
-                            </h3>
-                            <p class="text-[11px] text-slate-400">Update today's petrol rate and download historical rate reports by date range.</p>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="downloadOldRatesReport()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition shadow flex items-center gap-1">
-                                <i class="fa-solid fa-download"></i> Download Old Rates
-                            </button>
-                            <button onclick="savePetrolRate()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs transition shadow flex items-center gap-1.5">
-                                <i class="fa-solid fa-floppy-disk"></i> Save Petrol Rate
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                        <div>
-                            <label class="block text-slate-400 font-bold mb-1">Today's Petrol Rate (PKR / Liter):</label>
-                            <input type="number" id="settingPetrolRate" placeholder="e.g. 285" class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold outline-none focus:border-emerald-500">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="block text-slate-400 font-bold mb-1">Start Date:</label>
-                                <input type="date" id="rateStartDate" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-slate-400 font-bold mb-1">End Date:</label>
-                                <input type="date" id="rateEndDate" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </main>
+       </main>
 
         <!-- Footer -->
         <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-slate-500 text-[11px]">
@@ -395,46 +299,7 @@
         </div>
     </div>
 
-    <!-- Karachi Area KM-Based DC Settings Modal -->
-    <div id="kmSettingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl text-slate-100">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-sm font-black text-amber-400 flex items-center gap-2 uppercase tracking-wider">
-                    <i class="fa-solid fa-map-location-dot"></i> Karachi Area KM-Based DC Rates Management
-                </h3>
-                <button onclick="closeKmSettingsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-
-            <div class="flex justify-between items-center bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs">
-                <div>
-                    <span class="text-slate-400 font-bold">Amount per KM Rate (PKR):</span>
-                    <input type="number" id="globalPerKmRate" value="11" oninput="recalculateAllKmCharges()" class="ml-2 w-20 p-2 bg-slate-900 border border-slate-800 rounded-lg text-amber-400 font-bold text-center outline-none">
-                </div>
-                <button onclick="saveKmSettingsToFirebase()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-black uppercase tracking-wider shadow">
-                    Save KM Rates to Database 💾
-                </button>
-            </div>
-
-            <div class="overflow-x-auto border border-slate-800 rounded-xl">
-                <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                        <tr>
-                            <th class="p-3.5">S.No.</th>
-                            <th class="p-3.5">Destination Area</th>
-                            <th class="p-3.5">Approx. One-Way Distance (KM)</th>
-                            <th class="p-3.5">Amount per KM Rate</th>
-                            <th class="p-3.5 text-right">DC Charged (PKR)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="kmSettingsTableBody">
-                        <!-- Dynamic Rows -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Popup Alert Modal -->
+       <!-- Custom Popup Alert Modal -->
     <div id="customAlertModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white text-slate-900 rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center space-y-4 border border-slate-100">
             <div id="customAlertIcon" class="flex justify-center text-emerald-500 text-5xl mb-2">
