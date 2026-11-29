@@ -3720,6 +3720,27 @@ function hideAllMainViewsExcept(keepId) {
     const items = Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
     return items.find((el) => (el.textContent || "").toLowerCase().indexOf("wholeseller") !== -1) || null;
   }
+ const ADDON_BUTTON_IDS = [
+    "ptResellerMenuBtn",
+    "ptExpenseSheetBtn",
+    "ptSavingCostBtn",
+    "ptInvestmentBtn",
+    "ptReturnAmountBtn"
+  ];
+
+  function setActiveAddonNavButton(activeId) {
+    ADDON_BUTTON_IDS.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const isActive = Boolean(activeId && id === activeId);
+      btn.classList.toggle("bg-amber-500/15", isActive);
+      btn.classList.toggle("text-amber-400", isActive);
+      btn.classList.toggle("border", isActive);
+      btn.classList.toggle("border-amber-500/40", isActive);
+      btn.setAttribute("aria-current", isActive ? "page" : "false");
+    });
+  }
+
   function injectSidebarButtons() {
     if (isInjectingSidebar) return false;
     isInjectingSidebar = true;
@@ -3727,112 +3748,86 @@ function hideAllMainViewsExcept(keepId) {
       const wBtn = findWholesellerMenuItem();
       if (!wBtn || !wBtn.parentElement) return false;
 
-      const existing = [
-        "ptResellerMenuBtn",
-        "ptExpenseSheetBtn",
-        "ptSavingCostBtn",
-        "ptInvestmentBtn",
-        "ptReturnAmountBtn"
-      ].map((id) => document.getElementById(id));
-
       const n1 = wBtn.nextElementSibling;
-      const n2 = n1?.nextElementSibling;
-      const n3 = n2?.nextElementSibling;
-      const n4 = n3?.nextElementSibling;
-      const n5 = n4?.nextElementSibling;
-      if (
-        n1?.id === "ptResellerMenuBtn" &&
-        n2?.id === "ptExpenseSheetBtn" &&
-        n3?.id === "ptSavingCostBtn" &&
-        n4?.id === "ptInvestmentBtn" &&
-        n5?.id === "ptReturnAmountBtn"
-      ) {
-        return true;
-      }
+      const hasAllInOrder = ADDON_BUTTON_IDS.every((id, idx) => {
+        let cur = n1;
+        for (let i = 0; i < idx; i++) cur = cur?.nextElementSibling;
+        return cur?.id === id;
+      });
+      if (hasAllInOrder) return true;
 
-      existing.forEach((el) => el?.remove());
+      ADDON_BUTTON_IDS.forEach((id) => document.getElementById(id)?.remove());
 
       const tag = wBtn.tagName.toLowerCase() === "button" ? "button" : "a";
       const baseClass = wBtn.className || "";
       const css = "display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-top:4px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;text-decoration:none;";
 
-      const rBtn = document.createElement(tag);
-      rBtn.id = "ptResellerMenuBtn";
-      if (tag === "button") rBtn.type = "button";
-      if (baseClass) rBtn.className = baseClass;
-      rBtn.innerHTML = `<i class="fas fa-user-tie" style="width:16px;text-align:center;"></i> <span>Reseller</span>`;
-      rBtn.style.cssText = css;
-      rBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const p = ensureResellerPanel();
-        hideAllMainViewsExcept("ptResellerOrdersPanel");
-        p.style.display = "block";
-      });
+      const navItems = [
+        {
+          id: "ptResellerMenuBtn",
+          icon: "fa-user-tie",
+          label: "Reseller",
+          panelId: "ptResellerOrdersPanel",
+          openPanel: async () => ensureResellerPanel()
+        },
+        {
+          id: "ptExpenseSheetBtn",
+          icon: "fa-file-invoice-dollar",
+          label: "Expensive Sheet",
+          panelId: "ptExpenseSheetPanel",
+          openPanel: renderExpenseSheetPanel
+        },
+        {
+          id: "ptSavingCostBtn",
+          icon: "fa-piggy-bank",
+          label: "Saving",
+          panelId: "ptSavingCostSheetPanel",
+          openPanel: renderSavingCostPanel
+        },
+        {
+          id: "ptInvestmentBtn",
+          icon: "fa-hand-holding-usd",
+          label: "Investment",
+          panelId: "ptInvestmentPanel",
+          openPanel: renderInvestmentPanel
+        },
+        {
+          id: "ptReturnAmountBtn",
+          icon: "fa-undo-alt",
+          label: "Return Amount",
+          panelId: "ptReturnAmountPanel",
+          openPanel: renderReturnAmountPanel
+        }
+      ];
 
-      const eBtn = document.createElement(tag);
-      eBtn.id = "ptExpenseSheetBtn";
-      if (tag === "button") eBtn.type = "button";
-      if (baseClass) eBtn.className = baseClass;
-      eBtn.innerHTML = `<i class="fas fa-file-invoice-dollar" style="width:16px;text-align:center;"></i> <span>Expensive Sheet</span>`;
-      eBtn.style.cssText = css;
-      eBtn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        const p = await renderExpenseSheetPanel();
-        hideAllMainViewsExcept("ptExpenseSheetPanel");
-        p.style.display = "block";
-      });
+      let anchor = wBtn;
+      navItems.forEach((cfg) => {
+        const btn = document.createElement(tag);
+        btn.id = cfg.id;
+        if (tag === "button") btn.type = "button";
+        if (baseClass) btn.className = baseClass;
+        btn.innerHTML = `<i class="fas ${cfg.icon}" style="width:16px;text-align:center;"></i> <span>${safeText(cfg.label)}</span>`;
+        btn.style.cssText = css;
 
-      const sBtn = document.createElement(tag);
-      sBtn.id = "ptSavingCostBtn";
-      if (tag === "button") sBtn.type = "button";
-      if (baseClass) sBtn.className = baseClass;
-      sBtn.innerHTML = `<i class="fas fa-piggy-bank" style="width:16px;text-align:center;"></i> <span>Saving</span>`;
-      sBtn.style.cssText = css;
-      sBtn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        const p = await renderSavingCostPanel();
-        hideAllMainViewsExcept("ptSavingCostSheetPanel");
-        p.style.display = "block";
-      });
+        btn.addEventListener("click", async (e) => {
+          e.preventDefault();
+          setActiveAddonNavButton(cfg.id);
+          const panel = await cfg.openPanel();
+          hideAllMainViewsExcept(cfg.panelId);
+          if (panel) panel.style.display = "block";
+        });
 
-      const invBtn = document.createElement(tag);
-      invBtn.id = "ptInvestmentBtn";
-      if (tag === "button") invBtn.type = "button";
-      if (baseClass) invBtn.className = baseClass;
-      invBtn.innerHTML = `<i class="fas fa-hand-holding-usd" style="width:16px;text-align:center;"></i> <span>Investment</span>`;
-      invBtn.style.cssText = css;
-      invBtn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        const p = await renderInvestmentPanel();
-        hideAllMainViewsExcept("ptInvestmentPanel");
-        p.style.display = "block";
+        anchor.insertAdjacentElement("afterend", btn);
+        anchor = btn;
       });
-
-      const retBtn = document.createElement(tag);
-      retBtn.id = "ptReturnAmountBtn";
-      if (tag === "button") retBtn.type = "button";
-      if (baseClass) retBtn.className = baseClass;
-      retBtn.innerHTML = `<i class="fas fa-undo-alt" style="width:16px;text-align:center;"></i> <span>Return Amount</span>`;
-      retBtn.style.cssText = css;
-      retBtn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        const p = await renderReturnAmountPanel();
-        hideAllMainViewsExcept("ptReturnAmountPanel");
-        p.style.display = "block";
-      });
-
-      wBtn.insertAdjacentElement("afterend", rBtn);
-      rBtn.insertAdjacentElement("afterend", eBtn);
-      eBtn.insertAdjacentElement("afterend", sBtn);
-      sBtn.insertAdjacentElement("afterend", invBtn);
-      invBtn.insertAdjacentElement("afterend", retBtn);
 
       const parent = wBtn.parentElement;
       if (parent && !parent.dataset.ptNavBound) {
         parent.dataset.ptNavBound = "1";
         parent.addEventListener("click", (e) => {
           const b = e.target.closest("a, button");
-          if (b && ["ptResellerMenuBtn", "ptExpenseSheetBtn", "ptSavingCostBtn", "ptInvestmentBtn", "ptReturnAmountBtn"].indexOf(b.id) === -1) {
+          if (b && !ADDON_BUTTON_IDS.includes(b.id)) {
+            setActiveAddonNavButton(null);
             hideCustomAddonPanels();
           }
         });
