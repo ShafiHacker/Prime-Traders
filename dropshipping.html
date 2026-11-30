@@ -661,13 +661,11 @@
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <button onclick="openStudentAuthModal()" style="background: #f59e0b; color: #0b132b; font-weight: 700; padding: 7px 12px; border-radius: 6px; font-size: 12px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
                 <i class="fas fa-user"></i> Log in / Sign up
-            </button>
-
-            <button onclick="openTrackOrderModal()" style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; font-weight: 600; padding: 7px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                    <a href="index.html" style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; font-weight: 600; padding: 7px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
                 <i class="fas fa-clock" style="color: #f59e0b;"></i> Track Order
+            </a>
             </button>
-
-            <a href="location.html" style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; font-weight: 600; padding: 7px 12px; border-radius: 6px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+           <a href="location.html" style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155; font-weight: 600; padding: 7px 12px; border-radius: 6px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
                 <i class="fas fa-envelope" style="color: #38bdf8;"></i> Contact Us
             </a>
         </div>
@@ -752,7 +750,6 @@
                     <h4 style="color: #ffffff; font-size: 13px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Quick Links</h4>
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
                         <li><a href="dropshipping.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #f59e0b; margin-right: 6px;"></i>Dropship Catalog</a></li>
-                        <li><button type="button" onclick="openTrackOrderModal()" style="background: none; border: none; color: #cbd5e1; padding: 0; font-size: 12px; cursor: pointer; text-align: left;"><i class="fas fa-angle-right" style="color: #f59e0b; margin-right: 6px;"></i>Track Your Order</button></li>
                         <li><a href="contact.html" style="color: #cbd5e1; text-decoration: none;"><i class="fas fa-angle-right" style="color: #f59e0b; margin-right: 6px;"></i>Support & Contact Us</a></li>
                         <li><button type="button" onclick="openStudentAuthModal()" style="background: none; border: none; color: #cbd5e1; padding: 0; font-size: 12px; cursor: pointer; text-align: left;"><i class="fas fa-angle-right" style="color: #f59e0b; margin-right: 6px;"></i>Reseller / Student Portal</button></li>
                     </ul>
@@ -917,21 +914,7 @@
         </div>
     </div>
 
-    <!-- Track Order Popup Modal -->
-    <div id="trackOrderModal" style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(6px); z-index: 999999; align-items: center; justify-content: center; padding: 16px; font-family: sans-serif;">
-        <div style="background: #0f172a; border: 1px solid #334155; padding: 24px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7); color: #fff; position: relative;">
-            <button onclick="closeTrackOrderModal()" style="position: absolute; top: 12px; right: 12px; background: #1e293b; border: none; color: #94a3b8; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 16px;">×</button>
-            <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 8px; color: #f59e0b;"><i class="fas fa-shipping-fast"></i> Real-Time Parcel Tracking</h3>
-            <p style="font-size: 11px; color: #94a3b8; margin-bottom: 16px;">Enter your tracking ID (e.g. PT-1234) to check live status.</p>
-            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-                <input type="text" id="trackInputId" placeholder="Enter Tracking No..." style="flex: 1; padding: 10px; background: #020617; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 12px; outline: none;">
-                <button onclick="searchParcelStatus()" style="background: #f59e0b; color: #0b132b; border: none; padding: 10px 16px; font-weight: 800; border-radius: 8px; font-size: 12px; cursor: pointer;">Track</button>
-            </div>
-            <div id="trackResultBox" style="background: #1e293b; padding: 12px; border-radius: 8px; font-size: 12px; display: none;"></div>
-        </div>
-    </div>
-
-    <!-- STUDENT E-COMMERCE LOGIN / REGISTER POPUP MODAL -->
+       <!-- STUDENT E-COMMERCE LOGIN / REGISTER POPUP MODAL -->
     <div id="studentAuthModal" style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(6px); z-index: 999999; align-items: center; justify-content: center; padding: 16px; font-family: sans-serif;">
         <div style="background: #0f172a; border: 1px solid #334155; padding: 28px; border-radius: 16px; max-width: 420px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); color: #f1f5f9; position: relative; max-height: 90vh; overflow-y: auto;">
             <button type="button" onclick="closeStudentAuthModal()" style="position: absolute; top: 14px; right: 16px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; width: 30px; height: 30px; border-radius: 8px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">×</button>
@@ -1015,8 +998,6 @@
     <script src="popup-kit.js"></script>
 
     <script>
-        function openTrackOrderModal() { document.getElementById('trackOrderModal').style.display = 'flex'; }
-        function closeTrackOrderModal() { document.getElementById('trackOrderModal').style.display = 'none'; document.getElementById('trackResultBox').style.display = 'none'; }
         function openStudentAuthModal() { document.getElementById('studentAuthModal').style.display = 'flex'; }
         function closeStudentAuthModal() { document.getElementById('studentAuthModal').style.display = 'none'; }
 
@@ -1121,35 +1102,6 @@
                 tabLogin.style.borderBottomColor = 'transparent';
             }
         }
-
-        async function searchParcelStatus() {
-            const tid = document.getElementById('trackInputId').value.trim();
-            const resBox = document.getElementById('trackResultBox');
-            if(!tid) { alert('Please enter tracking ID'); return; }
-
-            resBox.style.display = 'block';
-            resBox.innerHTML = 'Searching shipment...';
-
-            try {
-                const qSnap = await db.collection('orders').where('customTrackId', '==', tid).get();
-                if(qSnap.empty) {
-                    resBox.innerHTML = '<span style="color: #ef4444;">No parcel found with this tracking ID.</span>';
-                    return;
-                }
-                qSnap.forEach(doc => {
-                    const data = doc.data();
-                    resBox.innerHTML = `
-                        <div style="margin-bottom: 4px;"><strong>Product:</strong> ${data.prodDesc || 'N/A'}</div>
-                        <div style="margin-bottom: 4px;"><strong>Customer:</strong> ${data.custName || 'N/A'} (${data.custCity || 'N/A'})</div>
-                        <div style="margin-bottom: 4px;"><strong>Total Amount:</strong> PKR ${data.totalAmount || 0}</div>
-                        <div><strong>Status:</strong> <span style="color: #10b981; font-weight: 700;">${data.status || 'Pending'}</span></div>
-                    `;
-                });
-            } catch(err) {
-                resBox.innerHTML = '<span style="color: #ef4444;">Error fetching tracking details.</span>';
-            }
-        }
-
         function filterDropshipCatalog() {
             const searchVal = document.getElementById('headerSearchInput').value.toLowerCase().trim();
             const selectElement = document.getElementById('headerCategorySelect');
