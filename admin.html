@@ -3713,26 +3713,25 @@ async function pullInvestmentsFromFirestore() {
 
           let mod = null;
           const next = items.map((r) => {
-        if (String(r.id) !== String(id)) return r;
-        return Object.assign({}, r, {
-          description: desc,
-          approxAmount: amt,
-          remark: remark,
-          updatedAt: new Date().toISOString()
-        });
-      });
-        tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-del-inv");
-          saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
-          await syncInvestmentToFirestore({ id: id }, "delete");
-          if (String(editingInvestmentId) === String(id)) editingInvestmentId = null;
-          renderInvestmentPanel();
-        });
-      });
-    }
+  if (String(r.id) !== String(id)) return r;
+  return Object.assign({}, r, {
+    description: desc,
+    approxAmount: amt,
+    remark: remark,
+    updatedAt: new Date().toISOString()
+  });
+});
 
-    paintInvestmentRows();
+tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const id = btn.getAttribute("data-del-inv");
+    saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
+    await syncInvestmentToFirestore({ id: id }, "delete");
+    if (String(editingInvestmentId) === String(id)) editingInvestmentId = null;
+    renderInvestmentPanel();
+  });
+});
+     paintInvestmentRows();
 
     const invAddForm = document.getElementById("ptInvestmentAddForm");
     if (invAddForm) {
