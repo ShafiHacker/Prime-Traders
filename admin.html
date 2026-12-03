@@ -3722,14 +3722,7 @@ async function pullInvestmentsFromFirestore() {
                 }))
               : r
           );
-          saveInvestmentsLocal(next);
-          if (mod) await syncInvestmentToFirestore(mod, "upsert");
-          editingInvestmentId = null;
-          renderInvestmentPanel();
-        });
-      });
-
-      tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
+         tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-del-inv");
           saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
@@ -3740,11 +3733,11 @@ async function pullInvestmentsFromFirestore() {
       });
     }
 
-   paintInvestmentRows();
+    paintInvestmentRows();
 
-const invAddForm = document.getElementById("ptInvestmentAddForm");
-if (invAddForm) {
-    invAddForm.addEventListener("submit", async (e) => {
+    const invAddForm = document.getElementById("ptInvestmentAddForm");
+    if (invAddForm) {
+      invAddForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const desc = (document.getElementById("ptInvDesc")?.value || "").trim();
         const amt = parseFloat(document.getElementById("ptInvAmount")?.value || "0");
@@ -3752,32 +3745,31 @@ if (invAddForm) {
         if (!desc || isNaN(amt) || amt < 0) return;
 
         const entry = {
-            id: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            description: desc,
-            approxAmount: amt,
-            remark: remark,
-            createdAt: new Date().toISOString()
+          id: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          description: desc,
+          approxAmount: amt,
+          remark: remark,
+          createdAt: new Date().toISOString()
         };
 
         const cur = typeof loadInvestmentsLocal === "function" ? loadInvestmentsLocal() : [];
         cur.unshift(entry);
         if (typeof saveInvestmentsLocal === "function") saveInvestmentsLocal(cur);
         if (typeof syncInvestmentToFirestore === "function") {
-            await syncInvestmentToFirestore(entry, "upsert");
+          await syncInvestmentToFirestore(entry, "upsert");
         }
         if (typeof renderInvestmentPanel === "function") {
-            renderInvestmentPanel();
+          renderInvestmentPanel();
         }
-    });
-}
+      });
+    }
 
-return panel;
- let isInjectingSidebar = false;
+    let isInjectingSidebar = false;
 
-function findWholesellerMenuItem() {
-    const items = Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
-    return items.find((el) => (el.textContent || "").toLowerCase().indexOf("wholeseller") !== -1) || null;
-}
+    function findWholesellerMenuItem() {
+      const items = Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
+      return items.find((el) => (el.textContent || "").toLowerCase().indexOf("wholeseller") !== -1) || null;
+    }
 
 const ADDON_BUTTON_IDS = [
     "ptResellerMenuBtn",
