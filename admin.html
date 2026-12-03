@@ -3717,12 +3717,16 @@ async function pullInvestmentsFromFirestore() {
               ? (mod = Object.assign({}, r, {
                   description: desc,
                   approxAmount: amt,
-                  remark: remark,
-                  updatedAt: new Date().toISOString()
-                }))
-              : r
-          );
-         tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
+                 return Object.assign({}, r, {
+            description: desc,
+            approxAmount: amt,
+            remark: remark,
+            updatedAt: new Date().toISOString()
+          });
+        })
+      );
+
+      tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-del-inv");
           saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
