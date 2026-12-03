@@ -3772,32 +3772,33 @@ if (invAddForm) {
 }
 
 return panel;
-  let isInjectingSidebar = false;
-  function findWholesellerMenuItem() {
+ let isInjectingSidebar = false;
+
+function findWholesellerMenuItem() {
     const items = Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
     return items.find((el) => (el.textContent || "").toLowerCase().indexOf("wholeseller") !== -1) || null;
-  }
- const ADDON_BUTTON_IDS = [
+}
+
+const ADDON_BUTTON_IDS = [
     "ptResellerMenuBtn",
     "ptExpenseSheetBtn",
     "ptSavingCostBtn",
     "ptInvestmentBtn",
     "ptReturnAmountBtn"
-  ];
+];
 
-  function setActiveAddonNavButton(activeId) {
+function setActiveAddonNavButton(activeId) {
     ADDON_BUTTON_IDS.forEach((id) => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      const isActive = Boolean(activeId && id === activeId);
-      btn.classList.toggle("bg-amber-500/15", isActive);
-      btn.classList.toggle("text-amber-400", isActive);
-      btn.classList.toggle("border", isActive);
-      btn.classList.toggle("border-amber-500/40", isActive);
-      btn.setAttribute("aria-current", isActive ? "page" : "false");
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const isActive = Boolean(activeId && id === activeId);
+        btn.classList.toggle("bg-amber-500/15", isActive);
+        btn.classList.toggle("text-amber-400", isActive);
+        btn.classList.toggle("border", isActive);
+        btn.classList.toggle("border-amber-500/40", isActive);
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
     });
-  }
-
+}
   function injectSidebarButtons() {
     if (isInjectingSidebar) return false;
     isInjectingSidebar = true;
