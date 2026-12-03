@@ -2899,30 +2899,29 @@
 </script>
 <script id="ptAdminViewAndExpenseAddon">
 function hideAllMainViewsExcept(keepId) {
-    const main = document.querySelector("main") || document.body;
-    const keepEl = keepId ? document.getElementById(keepId) : null;
-    const candidates = main.querySelectorAll("section, [id$='View'], [id$='Section'], [id$='Panel']");
-    candidates.forEach((el) => {
-      if (keepEl && (el === keepEl || el.contains(keepEl))) {
-        el.style.display = "block";
-        el.classList.remove("hidden");
-        return;
-      }
-      if (
-        el.id === "ptResellerOrdersPanel" ||
-        el.id === "ptExpenseSheetPanel" ||
-        el.id === "ptSavingCostSheetPanel" ||
-        el.id === "ptInvestmentPanel" ||
-        el.id === "ptReturnAmountPanel" ||
-        el.classList.contains("admin-view-section")
-      ) {
-        el.style.display = "none";
-        el.classList.add("hidden");
-      }
-    });
-  }
-
-  function hideCustomAddonPanels() {
+  const main = document.querySelector("main") || document.body;
+  const keepEl = keepId ? document.getElementById(keepId) : null;
+  const candidates = main.querySelectorAll("section, [id$='View'], [id$='Section'], [id$='Panel']");
+  candidates.forEach((el) => {
+    if (keepEl && (el === keepEl || el.contains(keepEl))) {
+      el.style.display = "block";
+      el.classList.remove("hidden");
+      return;
+    }
+    if (
+      el.id === "ptResellerOrdersPanel" ||
+      el.id === "ptExpenseSheetPanel" ||
+      el.id === "ptSavingCostSheetPanel" ||
+      el.id === "ptInvestmentPanel" ||
+      el.id === "ptReturnAmountPanel" ||
+      el.classList.contains("admin-view-section")
+    ) {
+      el.style.display = "none";
+      el.classList.add("hidden");
+    }
+  });
+}
+    function hideCustomAddonPanels() {
     ["ptResellerOrdersPanel", "ptExpenseSheetPanel", "ptSavingCostSheetPanel", "ptInvestmentPanel", "ptReturnAmountPanel"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
