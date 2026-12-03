@@ -536,11 +536,12 @@
 
   function escAttr(val) {
     return String(val ?? "")
-      .replace(/&/g, "&")
-      .replace(/"/g, """)
-      .replace(/</g, "<")
-      .replace(/>/g, ">");
-  }
+        .replace(/&/g, "&")
+        .replace(/"/g, """)
+        .replace(/'/g, "'")
+        .replace(/</g, "<")
+        .replace(/>/g, ">");
+}
 
   function getFirestoreDb() {
     if (typeof window.db !== "undefined" && window.db) return window.db;
@@ -997,12 +998,12 @@
 
     function escapeStudentHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+}
 
     function getStudentFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -1294,13 +1295,13 @@
 
 <script id="ptAdminResellerMenu">
 (function addAdminResellerSection() {
- function escapeResellerHtml(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
+    function escapeResellerHtml(val) {
+        return String(val ?? "")
+            .replace(/&/g, "&")
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/"/g, """)
+            .replace(/'/g, "'");
     }
 
   async function getFallbackResellerOrders() {
@@ -1555,12 +1556,12 @@
        <script>
     function escapeStudentRowHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+}
 
     function getStudentsFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
