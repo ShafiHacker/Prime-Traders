@@ -3740,32 +3740,38 @@ async function pullInvestmentsFromFirestore() {
       });
     }
 
-    paintInvestmentRows();
+   paintInvestmentRows();
 
-    document.getElementById("ptInvestmentAddForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const desc = (document.getElementById("ptInvDesc")?.value || "").trim();
-      const amt = parseFloat(document.getElementById("ptInvAmount")?.value || "0");
-      const remark = (document.getElementById("ptInvRemark")?.value || "").trim();
-      if (!desc || isNaN(amt) || amt < 0) return;
+const invAddForm = document.getElementById("ptInvestmentAddForm");
+if (invAddForm) {
+    invAddForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const desc = (document.getElementById("ptInvDesc")?.value || "").trim();
+        const amt = parseFloat(document.getElementById("ptInvAmount")?.value || "0");
+        const remark = (document.getElementById("ptInvRemark")?.value || "").trim();
+        if (!desc || isNaN(amt) || amt < 0) return;
 
-      const entry = {
-        id: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        description: desc,
-        approxAmount: amt,
-        remark: remark,
-        createdAt: new Date().toISOString()
-      };
-      const cur = loadInvestmentsLocal();
-      cur.unshift(entry);
-      saveInvestmentsLocal(cur);
-      await syncInvestmentToFirestore(entry, "upsert");
-      renderInvestmentPanel();
+        const entry = {
+            id: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            description: desc,
+            approxAmount: amt,
+            remark: remark,
+            createdAt: new Date().toISOString()
+        };
+
+        const cur = typeof loadInvestmentsLocal === "function" ? loadInvestmentsLocal() : [];
+        cur.unshift(entry);
+        if (typeof saveInvestmentsLocal === "function") saveInvestmentsLocal(cur);
+        if (typeof syncInvestmentToFirestore === "function") {
+            await syncInvestmentToFirestore(entry, "upsert");
+        }
+        if (typeof renderInvestmentPanel === "function") {
+            renderInvestmentPanel();
+        }
     });
+}
 
-    return panel;
-  }
-
+return panel;
   let isInjectingSidebar = false;
   function findWholesellerMenuItem() {
     const items = Array.from(document.querySelectorAll("aside a, aside button, nav a, nav button, [class*='sidebar'] a, [class*='sidebar'] button"));
