@@ -3712,21 +3712,16 @@ async function pullInvestmentsFromFirestore() {
           if (!desc || isNaN(amt) || amt < 0) return;
 
           let mod = null;
-          const next = loadInvestmentsLocal().map((r) =>
-            String(r.id) === String(id)
-              ? (mod = Object.assign({}, r, {
-                  description: desc,
-                  approxAmount: amt,
-                 return Object.assign({}, r, {
-            description: desc,
-            approxAmount: amt,
-            remark: remark,
-            updatedAt: new Date().toISOString()
-          });
-        })
-      );
-
-      tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
+          const next = items.map((r) => {
+        if (String(r.id) !== String(id)) return r;
+        return Object.assign({}, r, {
+          description: desc,
+          approxAmount: amt,
+          remark: remark,
+          updatedAt: new Date().toISOString()
+        });
+      });
+        tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-del-inv");
           saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
