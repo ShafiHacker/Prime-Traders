@@ -405,14 +405,14 @@
     </div>
 </div>
 <script>
-   function escapeAdminTicketHtml(str) {
-    return String(str ?? "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
-}
+    function escapeAdminTicketHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&")
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/"/g, """)
+            .replace(/'/g, "'");
+    }
 
     function getAdminTicketsDb() {
         if (typeof db !== "undefined" && db) return db;
