@@ -3181,27 +3181,29 @@ async function pullSavingsFromFirestore() {
     } catch (_) {}
   }
 
-  async function pullReturnAmountsFromFirestore() {
-    const fs = getExpenseDb();
-    const localItems = loadReturnAmountsLocal();
+ async function pullReturnAmountsFromFirestore() {
+    const fs = typeof resolveExpenseDb === "function"
+        ? resolveExpenseDb()
+        : (typeof getExpenseDb === "function" ? getExpenseDb() : null);
+    const localItems = typeof loadReturnAmountsLocal === "function" ? loadReturnAmountsLocal() : [];
     if (!fs) return localItems;
     try {
-      const snap = await fs.collection("projectReturnAmounts").get();
-      if (snap.empty) return localItems;
-      const map = new Map();
-      localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
-      snap.forEach((doc) => {
-        const d = doc.data() || {};
-        const id = d.id || doc.id;
-        map.set(String(id), Object.assign({}, d, { id: id }));
-      });
-      const merged = Array.from(map.values());
-      saveReturnAmountsLocal(merged);
-      return merged;
+        const snap = await fs.collection("projectReturnAmounts").get();
+        if (snap.empty) return localItems;
+        const map = new Map();
+        localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
+        snap.forEach((doc) => {
+            const d = doc.data() || {};
+            const id = d.id || doc.id;
+            map.set(String(id), Object.assign({}, d, { id: id }));
+        });
+        const merged = Array.from(map.values());
+        if (typeof saveReturnAmountsLocal === "function") saveReturnAmountsLocal(merged);
+        return merged;
     } catch (_) {
-      return localItems;
+        return localItems;
     }
-  }
+}
 
   async function renderReturnAmountPanel() {
     let panel = document.getElementById("ptReturnAmountPanel");
@@ -3428,30 +3430,35 @@ async function pullSavingsFromFirestore() {
     const todayStr = new Date().toISOString().slice(0, 10);
     const totalSaving = savings.reduce((s, x) => s + (Number(x.amount) || 0), 0);
 
-    panel.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-        <div><h3 style="font-size:18px;font-weight:800;color:#f59e0b;margin:0;">Prime Traders Project Saving Cost</h3><p style="font-size:12px;color:#94a3b8;margin:4px 0 0 0;">Date Wise ya Category Type ke hisaab se saving cost graph aur table manage karein.</p></div>
-        <div style="background:#1e293b;border:1px solid #334155;padding:8px 16px;border-radius:12px;"><div style="font-size:10px;color:#94a3b8;">TOTAL SAVING COST</div><div style="font-size:16px;font-weight:800;color:#34d399;">${formatPkr(totalSaving)}</div></div>
+   const currentGraphMode = typeof savingGraphMode !== "undefined" ? savingGraphMode : "date";
+const graphHtml = typeof renderSavingGraphHtml === "function"
+    ? renderSavingGraphHtml(savings, currentGraphMode)
+    : "";
+
+panel.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+    <div><h3 style="font-size:18px;font-weight:800;color:#f59e0b;margin:0;">Prime Traders Project Saving Cost</h3><p style="font-size:12px;color:#94a3b8;margin:4px 0 0 0;">Date Wise ya Category Type ke hisaab se saving cost graph aur table manage karein.</p></div>
+    <div style="background:#1e293b;border:1px solid #334155;padding:8px 16px;border-radius:12px;"><div style="font-size:10px;color:#94a3b8;">TOTAL SAVING COST</div><div style="font-size:16px;font-weight:800;color:#34d399;">${formatPkr(totalSaving)}</div></div>
+  </div>
+  <form id="ptSavingAddForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#020617;padding:14px;border-radius:12px;border:1px solid #1e293b;margin-bottom:16px;">
+    <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Date</label><input id="ptSavDate" type="date" value="${todayStr}" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
+    <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Item of Description</label><input id="ptSavDesc" type="text" placeholder="e.g. Packaging Saving" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
+    <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Amount (PKR)</label><input id="ptSavAmount" type="number" step="0.01" min="0" placeholder="0" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
+    <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Category Type</label><input id="ptSavCategoryType" type="text" placeholder="e.g. Logistics, Ads" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
+    <div style="display:flex;align-items:flex-end;"><button type="submit" style="width:100%;padding:9px 14px;border-radius:8px;background:#10b981;color:#fff;font-weight:700;font-size:12px;border:none;cursor:pointer;">+ Add Line</button></div>
+  </form>
+  <div style="background:#020617;padding:14px;border-radius:12px;border:1px solid #1e293b;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <div style="font-size:13px;font-weight:700;color:#e2e8f0;">Saving Cost Graph (${currentGraphMode === "date" ? "Date Wise" : "Category Type"})</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="ptGraphDateBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #38bdf8;font-size:11px;font-weight:700;cursor:pointer;background:${currentGraphMode === "date" ? "#0284c7" : "#0f172a"};color:#fff;">Date Wise</button>
+        <button type="button" id="ptGraphCategoryBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #34d399;font-size:11px;font-weight:700;cursor:pointer;background:${currentGraphMode === "category" ? "#059669" : "#0f172a"};color:#fff;">Category Type</button>
       </div>
-      <form id="ptSavingAddForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#020617;padding:14px;border-radius:12px;border:1px solid #1e293b;margin-bottom:16px;">
-        <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Date</label><input id="ptSavDate" type="date" value="${todayStr}" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
-        <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Item of Description</label><input id="ptSavDesc" type="text" placeholder="e.g. Packaging Saving" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
-        <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Amount (PKR)</label><input id="ptSavAmount" type="number" step="0.01" min="0" placeholder="0" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
-        <div><label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Category Type</label><input id="ptSavCategoryType" type="text" placeholder="e.g. Logistics, Ads" required style="width:100%;padding:8px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#fff;font-size:12px;" /></div>
-        <div style="display:flex;align-items:flex-end;"><button type="submit" style="width:100%;padding:9px 14px;border-radius:8px;background:#10b981;color:#fff;font-weight:700;font-size:12px;border:none;cursor:pointer;">+ Add Line</button></div>
-      </form>
-      <div style="background:#020617;padding:14px;border-radius:12px;border:1px solid #1e293b;margin-bottom:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-          <div style="font-size:13px;font-weight:700;color:#e2e8f0;">Saving Cost Graph (${savingGraphMode === "date" ? "Date Wise" : "Category Type"})</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="ptGraphDateBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #38bdf8;font-size:11px;font-weight:700;cursor:pointer;background:${savingGraphMode === "date" ? "#0284c7" : "#0f172a"};color:#fff;">Date Wise</button>
-            <button type="button" id="ptGraphCategoryBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #34d399;font-size:11px;font-weight:700;cursor:pointer;background:${savingGraphMode === "category" ? "#059669" : "#0f172a"};color:#fff;">Category Type</button>
-          </div>
-        </div>
-        <div id="ptSavingGraphContainer">${renderSavingGraphHtml(savings, savingGraphMode)}</div>
-      </div>
-      <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="border-bottom:1px solid #1e293b;color:#94a3b8;text-align:left;"><th style="padding:8px;">SR#.</th><th style="padding:8px;">Date</th><th style="padding:8px;">Item of Description</th><th style="padding:8px;">Amount</th><th style="padding:8px;">Category Type</th><th style="padding:8px;text-align:center;">Action</th></tr></thead><tbody id="ptSavingTableRows"></tbody></table></div>
-    `;
+    </div>
+    <div id="ptSavingGraphContainer">${graphHtml}</div>
+  </div>
+  <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="border-bottom:1px solid #1e293b;color:#94a3b8;text-align:left;"><th style="padding:8px;">SR#.</th><th style="padding:8px;">Date</th><th style="padding:8px;">Item of Description</th><th style="padding:8px;">Amount</th><th style="padding:8px;">Category Type</th><th style="padding:8px;text-align:center;">Action</th></tr></thead><tbody id="ptSavingTableRows"></tbody></table></div>
+`;
 
     function paintSavingRows() {
       const tbody = document.getElementById("ptSavingTableRows");
@@ -3643,41 +3650,44 @@ async function pullInvestmentsFromFirestore() {
     `;
 
     function paintInvestmentRows() {
-      const tbody = document.getElementById("ptInvestmentTableRows");
-      if (!tbody) return;
-      if (!items.length) {
+    const tbody = document.getElementById("ptInvestmentTableRows");
+    if (!tbody) return;
+
+    const list = typeof items !== "undefined" && Array.isArray(items) ? items : [];
+    const activeEditId = typeof editingInvestmentId !== "undefined" ? editingInvestmentId : null;
+    const esc = typeof safeText === "function"
+        ? safeText
+        : (v) => String(v ?? "")
+            .replace(/&/g, "&" + "amp;")
+            .replace(/</g, "&" + "lt;")
+            .replace(/>/g, "&" + "gt;")
+            .replace(/"/g, "&" + "quot;")
+            .replace(/'/g, "&" + "#39;");
+
+    if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;text-align:center;color:#94a3b8;">Koi investment entry nahi mili.</td></tr>`;
         return;
-      }
+    }
 
-      tbody.innerHTML = items
+    tbody.innerHTML = list
         .map((item, idx) => {
-          const srNo = idx + 1;
-          if (String(editingInvestmentId) === String(item.id)) {
-            return `<tr style="border-bottom:1px solid #1e293b;background:#111827;">
-              <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
-              <td style="padding:6px;"><input id="ptEditInvDesc" type="text" value="${safeText(item.description || "")}" style="width:100%;min-width:160px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-              <td style="padding:6px;"><input id="ptEditInvAmt" type="number" step="0.01" min="0" value="${Number(item.approxAmount) || 0}" style="width:110px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-              <td style="padding:6px;"><input id="ptEditInvRemark" type="text" value="${safeText(item.remark || "")}" style="width:100%;min-width:140px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-              <td style="padding:6px;text-align:center;white-space:nowrap;">
-                <button type="button" data-save-inv="${safeText(item.id)}" style="padding:4px 10px;border-radius:6px;background:#10b981;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Save</button>
-                <button type="button" data-cancel-inv="1" style="padding:4px 8px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Cancel</button>
-              </td>
-            </tr>`;
-          }
-
-          return `<tr style="border-bottom:1px solid #1e293b;">
-            <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
-            <td style="padding:8px;color:#f8fafc;font-weight:600;">${safeText(item.description || "-")}</td>
-            <td style="padding:8px;color:#34d399;font-weight:700;">${formatPkr(item.approxAmount)}</td>
-            <td style="padding:8px;color:#cbd5e1;">${safeText(item.remark || "-")}</td>
-            <td style="padding:8px;text-align:center;white-space:nowrap;">
-              <button type="button" data-edit-inv="${safeText(item.id)}" style="padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Edit</button>
-              <button type="button" data-del-inv="${safeText(item.id)}" style="padding:4px 10px;border-radius:6px;background:#dc2626;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Delete</button>
-            </td>
-          </tr>`;
+            const srNo = idx + 1;
+            if (activeEditId !== null && activeEditId !== undefined && String(activeEditId) === String(item.id)) {
+                return `<tr style="border-bottom:1px solid #1e293b;background:#111827;">
+                  <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
+                  <td style="padding:6px;"><input id="ptEditInvDesc" type="text" value="${esc(item.description || "")}" style="width:100%;min-width:160px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
+                  <td style="padding:6px;"><input id="ptEditInvAmt" type="number" step="0.01" min="0" value="${Number(item.approxAmount) || 0}" style="width:110px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
+                  <td style="padding:6px;"><input id="ptEditInvRemark" type="text" value="${esc(item.remark || "")}" style="width:100%;min-width:140px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
+                  <td style="padding:6px;text-align:center;white-space:nowrap;">
+                    <button type="button" data-save-inv="${esc(item.id)}" style="padding:4px 10px;border-radius:6px;background:#10b981;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Save</button>
+                    <button type="button" data-cancel-inv="1" style="padding:4px 8px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Cancel</button>
+                  </td>
+                </tr>`;
+            }
+            return "";
         })
         .join("");
+}
 
       tbody.querySelectorAll("[data-edit-inv]").forEach((btn) => {
         btn.addEventListener("click", () => {
