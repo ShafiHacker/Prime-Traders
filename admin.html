@@ -2947,59 +2947,97 @@ function hideAllMainViewsExcept(keepId) {
   function saveExpensesLocal(items) {
     try { localStorage.setItem(EXPENSE_STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
   }
-  async function syncExpenseToFirestore(entry, action) {
-    const fs = getExpenseDb();
+  function resolveExpenseDb() {
+    if (typeof getExpenseDb === "function") return getExpenseDb();
+    if (typeof db !== "undefined" && db) return db;
+    if (typeof firebase !== "undefined" && firebase.apps && firebase.apps.length && typeof firebase.firestore === "function") {
+        return firebase.firestore();
+    }
+    return null;
+}
+
+async function syncExpenseToFirestore(entry, action) {
+    const fs = resolveExpenseDb();
     if (!fs || !entry || !entry.id) return;
     try {
-      const ref = fs.collection("dailyExpenses").doc(String(entry.id));
-      if (action === "delete") await ref.delete(); else await ref.set(entry, { merge: true });
+        const ref = fs.collection("dailyExpenses").doc(String(entry.id));
+        if (action === "delete") await ref.delete();
+        else await ref.set(entry, { merge: true });
     } catch (_) {}
-  }
-  async function pullExpensesFromFirestore() {
-    const fs = getExpenseDb();
-    const localItems = loadExpensesLocal();
+}
+
+async function pullExpensesFromFirestore() {
+    const fs = resolveExpenseDb();
+    const localItems = typeof loadExpensesLocal === "function" ? loadExpensesLocal() : [];
     if (!fs) return localItems;
     try {
-      const snap = await fs.collection("dailyExpenses").get();
-      if (snap.empty) return localItems;
-      const map = new Map();
-      localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
-      snap.forEach((doc) => { const d = doc.data() || {}; const id = d.id || doc.id; map.set(String(id), Object.assign({}, d, { id: id })); });
-      const merged = Array.from(map.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-      saveExpensesLocal(merged);
-      return merged;
-    } catch (_) { return localItems; }
-  }
+        const snap = await fs.collection("dailyExpenses").get();
+        if (snap.empty) return localItems;
+        const map = new Map();
+        localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
+        snap.forEach((doc) => {
+            const d = doc.data() || {};
+            const id = d.id || doc.id;
+            map.set(String(id), Object.assign({}, d, { id: id }));
+        });
+        const merged = Array.from(map.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        if (typeof saveExpensesLocal === "function") saveExpensesLocal(merged);
+        return merged;
+    } catch (_) {
+        return localItems;
+    }
+}
 
-  function loadSavingsLocal() {
-    try { const p = JSON.parse(localStorage.getItem(SAVING_STORAGE_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; }
-  }
-  function saveSavingsLocal(items) {
-    try { localStorage.setItem(SAVING_STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
-  }
-  async function syncSavingToFirestore(entry, action) {
-    const fs = getExpenseDb();
+ function loadSavingsLocal() {
+    try {
+        const p = JSON.parse(localStorage.getItem(SAVING_STORAGE_KEY) || "[]");
+        return Array.isArray(p) ? p : [];
+    } catch (_) {
+        return [];
+    }
+}
+
+function saveSavingsLocal(items) {
+    try {
+        localStorage.setItem(SAVING_STORAGE_KEY, JSON.stringify(items));
+    } catch (_) {}
+}
+
+async function syncSavingToFirestore(entry, action) {
+    const fs = typeof resolveExpenseDb === "function"
+        ? resolveExpenseDb()
+        : (typeof getExpenseDb === "function" ? getExpenseDb() : null);
     if (!fs || !entry || !entry.id) return;
     try {
-      const ref = fs.collection("projectSavingCosts").doc(String(entry.id));
-      if (action === "delete") await ref.delete(); else await ref.set(entry, { merge: true });
+        const ref = fs.collection("projectSavingCosts").doc(String(entry.id));
+        if (action === "delete") await ref.delete();
+        else await ref.set(entry, { merge: true });
     } catch (_) {}
-  }
-  async function pullSavingsFromFirestore() {
-    const fs = getExpenseDb();
+}
+
+async function pullSavingsFromFirestore() {
+    const fs = typeof resolveExpenseDb === "function"
+        ? resolveExpenseDb()
+        : (typeof getExpenseDb === "function" ? getExpenseDb() : null);
     const localItems = loadSavingsLocal();
     if (!fs) return localItems;
     try {
-      const snap = await fs.collection("projectSavingCosts").get();
-      if (snap.empty) return localItems;
-      const map = new Map();
-      localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
-      snap.forEach((doc) => { const d = doc.data() || {}; const id = d.id || doc.id; map.set(String(id), Object.assign({}, d, { id: id })); });
-      const merged = Array.from(map.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-      saveSavingsLocal(merged);
-      return merged;
-    } catch (_) { return localItems; }
-  }
+        const snap = await fs.collection("projectSavingCosts").get();
+        if (snap.empty) return localItems;
+        const map = new Map();
+        localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
+        snap.forEach((doc) => {
+            const d = doc.data() || {};
+            const id = d.id || doc.id;
+            map.set(String(id), Object.assign({}, d, { id: id }));
+        });
+        const merged = Array.from(map.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        saveSavingsLocal(merged);
+        return merged;
+    } catch (_) {
+        return localItems;
+    }
+}
   async function addSavingCostEntry(opts) {
     const entry = {
       id: "sav_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -3508,38 +3546,41 @@ function hideAllMainViewsExcept(keepId) {
       localStorage.setItem(INVESTMENT_STORAGE_KEY, JSON.stringify(items));
     } catch (_) {}
   }
-
-  async function syncInvestmentToFirestore(entry, action) {
-    const fs = getExpenseDb();
+async function syncInvestmentToFirestore(entry, action) {
+    const fs = typeof resolveExpenseDb === "function"
+        ? resolveExpenseDb()
+        : (typeof getExpenseDb === "function" ? getExpenseDb() : null);
     if (!fs || !entry || !entry.id) return;
     try {
-      const ref = fs.collection("projectInvestments").doc(String(entry.id));
-      if (action === "delete") await ref.delete();
-      else await ref.set(entry, { merge: true });
+        const ref = fs.collection("projectInvestments").doc(String(entry.id));
+        if (action === "delete") await ref.delete();
+        else await ref.set(entry, { merge: true });
     } catch (_) {}
-  }
+}
 
-  async function pullInvestmentsFromFirestore() {
-    const fs = getExpenseDb();
-    const localItems = loadInvestmentsLocal();
+async function pullInvestmentsFromFirestore() {
+    const fs = typeof resolveExpenseDb === "function"
+        ? resolveExpenseDb()
+        : (typeof getExpenseDb === "function" ? getExpenseDb() : null);
+    const localItems = typeof loadInvestmentsLocal === "function" ? loadInvestmentsLocal() : [];
     if (!fs) return localItems;
     try {
-      const snap = await fs.collection("projectInvestments").get();
-      if (snap.empty) return localItems;
-      const map = new Map();
-      localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
-      snap.forEach((doc) => {
-        const d = doc.data() || {};
-        const id = d.id || doc.id;
-        map.set(String(id), Object.assign({}, d, { id: id }));
-      });
-      const merged = Array.from(map.values());
-      saveInvestmentsLocal(merged);
-      return merged;
+        const snap = await fs.collection("projectInvestments").get();
+        if (snap.empty) return localItems;
+        const map = new Map();
+        localItems.forEach((i) => i && i.id && map.set(String(i.id), i));
+        snap.forEach((doc) => {
+            const d = doc.data() || {};
+            const id = d.id || doc.id;
+            map.set(String(id), Object.assign({}, d, { id: id }));
+        });
+        const merged = Array.from(map.values());
+        if (typeof saveInvestmentsLocal === "function") saveInvestmentsLocal(merged);
+        return merged;
     } catch (_) {
-      return localItems;
+        return localItems;
     }
-  }
+}
 
   async function renderInvestmentPanel() {
     let panel = document.getElementById("ptInvestmentPanel");
