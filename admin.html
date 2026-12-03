@@ -998,11 +998,11 @@
 
     function escapeStudentHtml(val) {
     return String(val ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
 }
 
     function getStudentFirestoreDb() {
@@ -1297,11 +1297,11 @@
 (function addAdminResellerSection() {
     function escapeResellerHtml(val) {
         return String(val ?? "")
-            .replace(/&/g, "&")
-            .replace(/</g, "<")
-            .replace(/>/g, ">")
-            .replace(/"/g, """)
-            .replace(/'/g, "'");
+            .replace(/&/g, "&" + "amp;")
+            .replace(/</g, "&" + "lt;")
+            .replace(/>/g, "&" + "gt;")
+            .replace(/"/g, "&" + "quot;")
+            .replace(/'/g, "&" + "#39;");
     }
 
   async function getFallbackResellerOrders() {
@@ -1556,11 +1556,11 @@
        <script>
     function escapeStudentRowHtml(val) {
     return String(val ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
 }
 
     function getStudentsFirestoreDb() {
@@ -1723,12 +1723,12 @@
 <script>
     function escapeAdminStudentHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
+}
 
     function getAdminStudentsDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -1916,12 +1916,12 @@
 <script>
     function escapeStudentDocHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
+}
 
     function getAdminStudentsFirestore() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -2108,12 +2108,12 @@
 <script>
     function escapePortalStudentHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
+}
 
     function getStudentPortalFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -2298,14 +2298,14 @@
     };
 </script>
 <script>
-    function escapeVerifyHtml(val) {
+   function escapeVerifyHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
+}
     function getAdminVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
         if (typeof db !== 'undefined' && db) return db;
@@ -2501,12 +2501,12 @@
 <script>
    function escapePortalVerifyHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
+}
 
     function getPortalVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -2703,12 +2703,12 @@
 <script>
    function escapeFinalVerifyHtml(val) {
     return String(val ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
-  }
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
+}
 
     function getFinalVerifyFirestoreDb() {
         if (typeof window.db !== 'undefined' && window.db) return window.db;
@@ -3839,13 +3839,23 @@ function hideAllMainViewsExcept(keepId) {
     }
   }
 
-  function initAddon() {
-    injectCleanStyles();
-    if (!injectSidebarButtons()) {
-      setTimeout(injectSidebarButtons, 500);
-      setTimeout(injectSidebarButtons, 1500);
+ function injectCleanStyles() {
+    if (document.getElementById("cleanAddonStyles")) return;
+    const style = document.createElement("style");
+    style.id = "cleanAddonStyles";
+    style.textContent = "";
+    document.head.appendChild(style);
+}
+
+function initAddon() {
+    if (typeof injectCleanStyles === "function") {
+        injectCleanStyles();
     }
-  }
+    if (typeof injectSidebarButtons === "function" && !injectSidebarButtons()) {
+        setTimeout(injectSidebarButtons, 500);
+        setTimeout(injectSidebarButtons, 1500);
+    }
+}
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initAddon, { once: true });
