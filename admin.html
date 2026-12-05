@@ -3600,8 +3600,10 @@ async function pullInvestmentsFromFirestore() {
       (document.querySelector("main") || document.body).prepend(panel);
     }
 
-    const items = await pullInvestmentsFromFirestore();
-    const totalApprox = items.reduce((s, x) => s + (Number(x.approxAmount) || 0), 0);
+      window.__ptInvItems = Array.isArray(items) ? items : [];
+   const list = Array.isArray(window.__ptInvItems)
+  ? window.__ptInvItems
+  : (typeof items !== "undefined" && Array.isArray(items) ? items : []);
 
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
