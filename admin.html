@@ -3647,7 +3647,8 @@ async function pullInvestmentsFromFirestore() {
         </table>
       </div>
     `;
-
+paintInvestmentRows();
+}
     function paintInvestmentRows() {
     const tbody = document.getElementById("ptInvestmentTableRows");
     if (!tbody) return;
@@ -3684,8 +3685,9 @@ async function pullInvestmentsFromFirestore() {
                 </tr>`;
             }
             return "";
-        })
-        .join("");
+       })
+      .join("");
+  }
 }
 
       tbody.querySelectorAll("[data-edit-inv]").forEach((btn) => {
