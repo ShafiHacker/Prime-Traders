@@ -3685,12 +3685,11 @@ paintInvestmentRows();
                 </tr>`;
             }
             return "";
-       })
-      .join("");
-  }
+    })
+        .join("");
 }
 
-      tbody.querySelectorAll("[data-edit-inv]").forEach((btn) => {
+    tbody.querySelectorAll("[data-edit-inv]").forEach((btn) => {
         btn.addEventListener("click", () => {
           editingInvestmentId = btn.getAttribute("data-edit-inv");
           paintInvestmentRows();
