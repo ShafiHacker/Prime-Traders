@@ -3468,7 +3468,8 @@ panel.innerHTML = `
       }
       tbody.innerHTML = savings.map((item, idx) => {
         const srNo = idx + 1;
-        if (String(editingSavingId) === String(item.id)) {
+        const activeSavId = typeof editingSavingId !== "undefined" ? editingSavingId : null;
+        if (activeSavId !== null && activeSavId !== undefined && String(activeSavId) === String(item.id)) {
           return `<tr style="border-bottom:1px solid #1e293b;background:#111827;">
             <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
             <td style="padding:6px;"><input id="ptEditSavDate" type="date" value="${safeText(item.date || "")}" style="padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
