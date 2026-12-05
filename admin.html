@@ -3649,88 +3649,99 @@ async function pullInvestmentsFromFirestore() {
     `;
 paintInvestmentRows();
 }
-    function paintInvestmentRows() {
-    const tbody = document.getElementById("ptInvestmentTableRows");
-    if (!tbody) return;
+   function paintInvestmentRows() {
+  const tbody = document.getElementById("ptInvestmentTableRows");
+  if (!tbody) return;
 
-    const list = typeof items !== "undefined" && Array.isArray(items) ? items : [];
-      const activeEditId = typeof editingInvestmentId !== "undefined" ? editingInvestmentId : null;
-      const esc = typeof safeText === "function"
-        ? safeText
-        : (v) => String(v ?? "")
-            .replace(/&/g, "&" + "amp;")
-            .replace(/</g, "&" + "lt;")
-            .replace(/>/g, "&" + "gt;")
-            .replace(/"/g, "&" + "quot;")
-            .replace(/'/g, "&" + "'");
+  const list = typeof items !== "undefined" && Array.isArray(items) ? items : [];
+  const activeEditId = typeof editingInvestmentId !== "undefined" ? editingInvestmentId : null;
+  const esc = typeof safeText === "function"
+    ? safeText
+    : (v) => String(v ?? "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
 
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;text-align:center;color:#94a3b8;">Koi investment entry nahi mili.</td></tr>`;
-        return;
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;text-align:center;color:#94a3b8;">Koi investment entry nahi mili.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list
+    .map((item, idx) => {
+      const srNo = idx + 1;
+      if (activeEditId !== null && activeEditId !== undefined && String(activeEditId) === String(item.id)) {
+        return `
+          <tr style="border-bottom:1px solid #1e293b;background:#111827;">
+            <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
+            <td style="padding:6px;"><input id="ptEditInvDesc" type="text" value="${esc(item.description || "")}" style="width:100%;min-width:160px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
+            <td style="padding:6px;"><input id="ptEditInvAmt" type="number" step="0.01" min="0" value="${Number(item.approxAmount) || 0}" style="width:110px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
+            <td style="padding:6px;"><input id="ptEditInvRemark" type="text" value="${esc(item.remark || "")}" style="width:100%;min-width:140px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
+            <td style="padding:6px;text-align:center;white-space:nowrap;">
+              <button type="button" data-save-inv="${esc(item.id)}" style="padding:4px 10px;border-radius:6px;background:#10b981;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Save</button>
+              <button type="button" data-cancel-inv="1" style="padding:4px 8px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Cancel</button>
+            </td>
+          </tr>`;
       }
+      return "";
+    })
+    .join("");
 
-      tbody.innerHTML = list
-        .map((item, idx) => {
-          const srNo = idx + 1;
-          if (activeEditId !== null && activeEditId !== undefined && String(activeEditId) === String(item.id)) {
-            return `
-              <tr style="border-bottom:1px solid #1e293b;background:#111827;">
-                <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
-                <td style="padding:6px;"><input id="ptEditInvDesc" type="text" value="${esc(item.description || "")}" style="width:100%;min-width:160px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-                <td style="padding:6px;"><input id="ptEditInvAmt" type="number" step="0.01" min="0" value="${Number(item.approxAmount) || 0}" style="width:110px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-                <td style="padding:6px;"><input id="ptEditInvRemark" type="text" value="${esc(item.remark || "")}" style="width:100%;min-width:140px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-                <td style="padding:6px;text-align:center;white-space:nowrap;">
-                  <button type="button" data-save-inv="${esc(item.id)}" style="padding:4px 10px;border-radius:6px;background:#10b981;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Save</button>
-                  <button type="button" data-cancel-inv="1" style="padding:4px 8px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Cancel</button>
-                </td>
-              </tr>`;
-         return "";
-      })
-      .join("");
+  tbody.querySelectorAll("[data-edit-inv]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      editingInvestmentId = btn.getAttribute("data-edit-inv");
+      paintInvestmentRows();
+    });
+  });
+
+  tbody.querySelectorAll("[data-cancel-inv]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      editingInvestmentId = null;
+      paintInvestmentRows();
+    });
+  });
+
+  tbody.querySelectorAll("[data-save-inv]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-save-inv");
+      const desc = (document.getElementById("ptEditInvDesc")?.value || "").trim();
+      const amt = parseFloat(document.getElementById("ptEditInvAmt")?.value || "0");
+      const remark = (document.getElementById("ptEditInvRemark")?.value || "").trim();
+      if (!desc || isNaN(amt) || amt < 0) return;
+
+      let mod = null;
+      const next = items.map((r) => {
+        if (String(r.id) !== String(id)) return r;
+        mod = Object.assign({}, r, {
+          description: desc,
+          approxAmount: amt,
+          remark: remark,
+          updatedAt: new Date().toISOString()
+        });
+        return mod;
+      });
+
+      if (!mod) return;
+      items = next;
+      saveInvestmentsLocal(items);
+      await syncInvestmentToFirestore(mod, "update");
+      editingInvestmentId = null;
+      renderInvestmentPanel();
+    });
+  });
+
+  tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-del-inv");
+      saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
+      await syncInvestmentToFirestore({ id: id }, "delete");
+      if (String(editingInvestmentId) === String(id)) editingInvestmentId = null;
+      renderInvestmentPanel();
+    });
+  });
 }
-
-    tbody.querySelectorAll("[data-edit-inv]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          editingInvestmentId = btn.getAttribute("data-edit-inv");
-          paintInvestmentRows();
-        });
-      });
-
-      tbody.querySelectorAll("[data-cancel-inv]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          editingInvestmentId = null;
-          paintInvestmentRows();
-        });
-      });
-
-      tbody.querySelectorAll("[data-save-inv]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-save-inv");
-          const desc = (document.getElementById("ptEditInvDesc")?.value || "").trim();
-          const amt = parseFloat(document.getElementById("ptEditInvAmt")?.value || "0");
-          const remark = (document.getElementById("ptEditInvRemark")?.value || "").trim();
-          if (!desc || isNaN(amt) || amt < 0) return;
-
-          let mod = null;
-          const next = items.map((r) => {
-  if (String(r.id) !== String(id)) return r;
-  return Object.assign({}, r, {
-    description: desc,
-    approxAmount: amt,
-    remark: remark,
-    updatedAt: new Date().toISOString()
-  });
-});
-
-tbody.querySelectorAll("[data-del-inv]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const id = btn.getAttribute("data-del-inv");
-    saveInvestmentsLocal(loadInvestmentsLocal().filter((x) => String(x.id) !== String(id)));
-    await syncInvestmentToFirestore({ id: id }, "delete");
-    if (String(editingInvestmentId) === String(id)) editingInvestmentId = null;
-    renderInvestmentPanel();
-  });
-});
      paintInvestmentRows();
 
     const invAddForm = document.getElementById("ptInvestmentAddForm");
