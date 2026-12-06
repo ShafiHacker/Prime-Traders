@@ -3660,7 +3660,9 @@ paintInvestmentRows();
   const tbody = document.getElementById("ptInvestmentTableRows");
   if (!tbody) return;
 
-  const list = typeof items !== "undefined" && Array.isArray(items) ? items : [];
+ const list = Array.isArray(window.__ptInvItems)
+    ? window.__ptInvItems
+    : (typeof items !== "undefined" && Array.isArray(items) ? items : []);
   const activeEditId = typeof editingInvestmentId !== "undefined" ? editingInvestmentId : null;
   const esc = typeof safeText === "function"
     ? safeText
