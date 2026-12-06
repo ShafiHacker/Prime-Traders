@@ -3285,7 +3285,8 @@ async function pullSavingsFromFirestore() {
       tbody.innerHTML = items
         .map((item, idx) => {
           const srNo = idx + 1;
-          if (String(editingReturnId) === String(item.id)) {
+          const activeRetId = typeof editingReturnId !== "undefined" ? editingReturnId : null;
+        if (activeRetId !== null && activeRetId !== undefined && String(activeRetId) === String(item.id)) {
             return `<tr style="border-bottom:1px solid #1e293b;background:#111827;">
               <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
               <td style="padding:6px;"><input id="ptEditRetDate" type="date" value="${safeText(item.date || "")}" style="padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
@@ -3599,7 +3600,7 @@ async function pullInvestmentsFromFirestore() {
         "margin:16px;padding:20px;border-radius:16px;background:#0f172a;border:1px solid #1e293b;color:#f8fafc;display:none;";
       (document.querySelector("main") || document.body).prepend(panel);
     }
-
+const items = await pullInvestmentsFromFirestore();
       window.__ptInvItems = Array.isArray(items) ? items : [];
    const list = Array.isArray(window.__ptInvItems)
   ? window.__ptInvItems
