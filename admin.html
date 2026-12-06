@@ -3930,7 +3930,7 @@ function setActiveAddonNavButton(activeId) {
   } else {
     initAddon();
   }
-    document.addEventListener("click", (e) => {
+   document.addEventListener("click", (e) => {
   const btn = e.target.closest("button, a");
   if (!btn) return;
   const txt = (btn.textContent || "").toLowerCase();
