@@ -2908,9 +2908,9 @@
     ) {
       el.style.display = "none";
       el.classList.add("hidden");
-     }
-    });
-   }             
+    }
+  });
+}
     function hideCustomAddonPanels() {
     ["ptResellerOrdersPanel", "ptExpenseSheetPanel", "ptSavingCostSheetPanel", "ptInvestmentPanel", "ptReturnAmountPanel"].forEach((id) => {
       const el = document.getElementById(id);
@@ -3930,7 +3930,7 @@ function setActiveAddonNavButton(activeId) {
   } else {
     initAddon();
   }
-  document.addEventListener("click", (e) => {
+    document.addEventListener("click", (e) => {
   const btn = e.target.closest("button, a");
   if (!btn) return;
   const txt = (btn.textContent || "").toLowerCase();
