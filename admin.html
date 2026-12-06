@@ -3683,16 +3683,16 @@ paintInvestmentRows();
       const srNo = idx + 1;
       if (activeEditId !== null && activeEditId !== undefined && String(activeEditId) === String(item.id)) {
         return `
-          <tr style="border-bottom:1px solid #1e293b;background:#111827;">
-            <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
-            <td style="padding:6px;"><input id="ptEditInvDesc" type="text" value="${esc(item.description || "")}" style="width:100%;min-width:160px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-            <td style="padding:6px;"><input id="ptEditInvAmt" type="number" step="0.01" min="0" value="${Number(item.approxAmount) || 0}" style="width:110px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-            <td style="padding:6px;"><input id="ptEditInvRemark" type="text" value="${esc(item.remark || "")}" style="width:100%;min-width:140px;padding:5px 7px;border-radius:6px;background:#020617;border:1px solid #475569;color:#fff;font-size:12px;" /></td>
-            <td style="padding:6px;text-align:center;white-space:nowrap;">
-              <button type="button" data-save-inv="${esc(item.id)}" style="padding:4px 10px;border-radius:6px;background:#10b981;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Save</button>
-              <button type="button" data-cancel-inv="1" style="padding:4px 8px;border-radius:6px;background:#334155;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Cancel</button>
-            </td>
-          </tr>`;
+        <tr style="border-bottom:1px solid #1e293b;">
+          <td style="padding:8px;color:#94a3b8;font-weight:700;">${srNo}</td>
+          <td style="padding:8px;color:#fff;font-weight:600;">${esc(item.description || item.title || item.name || "-")}</td>
+          <td style="padding:8px;color:#34d399;font-weight:700;">Rs. ${Number(item.approxAmount ?? item.amount ?? 0).toLocaleString()}</td>
+          <td style="padding:8px;color:#cbd5e1;">${esc(item.remark || item.remarks || "-")}</td>
+          <td style="padding:8px;text-align:center;white-space:nowrap;">
+            <button type="button" data-edit-inv="${esc(item.id)}" style="padding:4px 10px;border-radius:6px;background:#2563eb;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;">Edit</button>
+            <button type="button" data-del-inv="${esc(item.id)}" style="padding:4px 10px;border-radius:6px;background:#dc2626;color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;">Delete</button>
+          </td>
+        </tr>`;
       }
       return "";
     })
