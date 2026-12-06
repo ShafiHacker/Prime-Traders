@@ -3940,6 +3940,25 @@ function setActiveAddonNavButton(activeId) {
   } else {
     initAddon();
   }
+    document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button, a");
+  if (!btn) return;
+  const txt = (btn.textContent || "").toLowerCase();
+  const map = [
+    ["shipments", "shipmentsView"],
+    ["active users", "activeUsersView"],
+    ["deleted archive", "deletedArchiveView"],
+    ["wholeseller", "wholesellerOrdersView"]
+  ];
+  const hit = map.find(([k]) => txt.includes(k));
+  if (!hit) return;
+  if (typeof hideCustomAddonPanels === "function") hideCustomAddonPanels();
+  const el = document.getElementById(hit[1]);
+  if (el) {
+    el.classList.remove("hidden");
+    el.style.display = "block";
+  }
+}, true);
 </script>
                 <!-- Firebase SDKs & Script -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
