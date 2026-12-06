@@ -2897,18 +2897,24 @@
         }
     };
 </script>
-
-    if (
-      el.id === "ptResellerOrdersPanel" ||
-      el.id === "ptExpenseSheetPanel" ||
-      el.id === "ptSavingCostSheetPanel" ||
-      el.id === "ptInvestmentPanel" ||
-      el.id === "ptReturnAmountPanel" ||
-      el.classList.contains("admin-view-section")
-    ) {
-      el.style.display = "none";
-      el.classList.add("hidden");
+function hideAllMainViewsExcept(keepId) {
+  const main = document.querySelector("main") || document.body;
+  if (main && main !== document.body) {
+    main.classList.add("min-w-0", "flex-1");
+    main.style.minWidth = "0";
+  }
+  const keepEl = keepId ? document.getElementById(keepId) : null;
+  const candidates = main.querySelectorAll("section, [id$='View'], [id$='Section'], [id$='Panel'], .admin-view");
+  candidates.forEach((el) => {
+    if (keepEl && (el === keepEl || el.contains(keepEl) || keepEl.contains(el))) {
+      el.classList.remove("hidden");
+      el.classList.add("min-w-0");
+      el.style.display = "";
+      el.style.minWidth = "0";
+      return;
     }
+    el.classList.add("hidden");
+    el.style.display = "none";
   });
 }
     function hideCustomAddonPanels() {
