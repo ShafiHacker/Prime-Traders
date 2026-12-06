@@ -3605,7 +3605,10 @@ const items = await pullInvestmentsFromFirestore();
    const list = Array.isArray(window.__ptInvItems)
   ? window.__ptInvItems
   : (typeof items !== "undefined" && Array.isArray(items) ? items : []);
-
+const totalApprox = list.reduce(
+        (s, x) => s + (Number(x.approxAmount) || 0),
+        0
+      );
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div>
@@ -3863,7 +3866,7 @@ function setActiveAddonNavButton(activeId) {
         }
       ];
 
-      let anchor = wBtn;
+     let anchor = wBtn;
       navItems.forEach((cfg) => {
         const btn = document.createElement(tag);
         btn.id = cfg.id;
@@ -3874,10 +3877,20 @@ function setActiveAddonNavButton(activeId) {
 
         btn.addEventListener("click", async (e) => {
           e.preventDefault();
-          setActiveAddonNavButton(cfg.id);
-          const panel = await cfg.openPanel();
-          hideAllMainViewsExcept(cfg.panelId);
-          if (panel) panel.style.display = "block";
+          if (btn.dataset.loading === "1") return;
+          btn.dataset.loading = "1";
+          try {
+            setActiveAddonNavButton(cfg.id);
+            if (typeof hideAllMainViewsExcept === "function") {
+              hideAllMainViewsExcept(cfg.panelId);
+            }
+            const panel = typeof cfg.openPanel === "function" ? await cfg.openPanel() : null;
+            if (panel) panel.style.display = "block";
+          } catch (err) {
+            console.error(`Error opening ${cfg.id}:`, err);
+          } finally {
+            btn.dataset.loading = "0";
+          }
         });
 
         anchor.insertAdjacentElement("afterend", btn);
