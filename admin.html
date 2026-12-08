@@ -64,7 +64,7 @@
               <div class="text-[11px] text-sky-200/80 font-medium">Logistics & Express</div>
             </div>
           </div>
-          <button type="button" id="closeMobileSidebarBtn" class="lg:hidden text-slate-300 hover:text-white p-1">
+          <button type="button" id="closeMobileSidebarBtn" class="lg:hidden text-slate-300 hover:text-white p-1 cursor-pointer">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
         </div>
@@ -72,12 +72,12 @@
 
       <!-- 7 MAIN NAVIGATION MENUS -->
       <nav id="mainSidebarNav" class="p-3 space-y-1.5 text-sm font-semibold">
-        <button type="button" data-page="overview" class="pt-side-btn nav-item-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-page="overview" class="pt-side-btn nav-item-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <i class="fa-solid fa-house w-5 text-center"></i>
           <span>Overview</span>
         </button>
 
-        <button type="button" data-page="orders" class="pt-side-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-page="orders" class="pt-side-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <span class="flex items-center gap-3">
             <i class="fa-solid fa-calendar-check w-5 text-center"></i>
             <span>Orders</span>
@@ -85,28 +85,28 @@
           <span id="sidebarOrdersBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white font-bold">0</span>
         </button>
 
-        <button type="button" data-page="shipments" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-page="shipments" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <i class="fa-solid fa-truck w-5 text-center"></i>
           <span>Shipments</span>
         </button>
 
-        <button type="button" data-page="agents" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-page="agents" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <i class="fa-solid fa-users w-5 text-center"></i>
           <span>Agents</span>
         </button>
 
-        <button type="button" data-page="reports" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-page="reports" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <i class="fa-solid fa-chart-column w-5 text-center"></i>
           <span>Reports</span>
         </button>
 
-        <button type="button" data-page="settings" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-page="settings" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <i class="fa-solid fa-gear w-5 text-center"></i>
           <span>Settings</span>
         </button>
 
         <div class="pt-3 mt-3 border-t border-white/10">
-          <button type="button" data-page="logout" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-rose-200 hover:bg-rose-500/20 hover:text-white transition">
+          <button type="button" data-page="logout" class="pt-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-rose-200 hover:bg-rose-500/20 hover:text-white transition cursor-pointer">
             <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
             <span>Logout</span>
           </button>
@@ -133,7 +133,7 @@
     <!-- TOP BAR -->
     <header class="no-print bg-white border-b border-slate-200/80 px-4 sm:px-7 py-3.5 sticky top-0 z-20 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <button type="button" id="openMobileSidebarBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+        <button type="button" id="openMobileSidebarBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">
           <i class="fa-solid fa-bars"></i>
         </button>
         <div class="min-w-0">
@@ -152,20 +152,21 @@
             <option value="yesterday">Yesterday</option>
             <option value="last7">Last 7 Days</option>
             <option value="last30" selected>Last 30 Days</option>
+            <option value="all">All Time</option>
             <option value="custom">Custom Date</option>
           </select>
         </div>
 
         <!-- 12. NOTIFICATIONS -->
         <div class="relative">
-          <button type="button" id="notificationsBtn" class="relative p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition" title="Notifications">
+          <button type="button" id="notificationsBtn" class="relative p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" title="Notifications">
             <i class="fa-regular fa-bell text-sm"></i>
             <span id="notifBadgeCount" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
           </button>
           <div id="notificationsDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 z-50">
             <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
               <span class="text-xs font-bold text-slate-800">Notifications & Alerts</span>
-              <button type="button" id="markAllNotifsReadBtn" class="text-[11px] text-blue-600 hover:underline font-semibold">Mark read</button>
+              <button type="button" id="markAllNotifsReadBtn" class="text-[11px] text-blue-600 hover:underline font-semibold cursor-pointer">Mark read</button>
             </div>
             <div id="notificationsList" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
           </div>
@@ -173,7 +174,7 @@
 
         <!-- 11. ADMIN PROFILE -->
         <div class="relative">
-          <button type="button" id="adminProfileBtn" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-full pl-1.5 pr-3 py-1 transition">
+          <button type="button" id="adminProfileBtn" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-full pl-1.5 pr-3 py-1 transition cursor-pointer">
             <div class="w-7 h-7 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold">
               <i class="fa-solid fa-user"></i>
             </div>
@@ -185,10 +186,10 @@
               <div id="profileMenuName" class="font-bold text-slate-900">Admin Account</div>
               <div id="profileMenuEmail" class="text-[11px] text-slate-500">admin@primetraders.pk</div>
             </div>
-            <button type="button" id="openProfileSettingsBtn" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-100 font-semibold text-slate-700 flex items-center gap-2">
+            <button type="button" id="openProfileSettingsBtn" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-100 font-semibold text-slate-700 flex items-center gap-2 cursor-pointer">
               <i class="fa-solid fa-user-gear text-blue-600"></i> Profile & Security Settings
             </button>
-            <button type="button" id="quickLogoutBtn" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-rose-50 font-semibold text-rose-600 flex items-center gap-2 mt-1">
+            <button type="button" id="quickLogoutBtn" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-rose-50 font-semibold text-rose-600 flex items-center gap-2 mt-1 cursor-pointer">
               <i class="fa-solid fa-right-from-bracket"></i> Logout Session
             </button>
           </div>
@@ -196,7 +197,7 @@
       </div>
     </header>
 
-    <!-- CUSTOM DATE RANGE BAR (VISIBLE WHEN "Custom Date" SELECTED) -->
+    <!-- CUSTOM DATE RANGE BAR -->
     <div id="customDateRangeBar" class="hidden no-print bg-blue-50/80 border-b border-blue-200/70 px-4 sm:px-7 py-2.5 flex flex-wrap items-center gap-3 text-xs">
       <span class="font-bold text-blue-900"><i class="fa-solid fa-sliders mr-1"></i> Custom Range:</span>
       <label class="flex items-center gap-1.5 text-slate-700 font-medium">
@@ -205,19 +206,15 @@
       <label class="flex items-center gap-1.5 text-slate-700 font-medium">
         To <input type="date" id="customDateTo" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs" />
       </label>
-      <button type="button" id="applyCustomDateBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg">Apply</button>
+      <button type="button" id="applyCustomDateBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg cursor-pointer">Apply</button>
     </div>
 
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 p-4 sm:p-7 space-y-6 max-w-[1440px] w-full mx-auto">
 
-      <!-- ========================================================= -->
-      <!-- 01. OVERVIEW / DASHBOARD PAGE                             -->
-      <!-- ========================================================= -->
+      <!-- 01. OVERVIEW PAGE -->
       <section id="page-overview" class="pt-page space-y-6">
-        <!-- TOP 4 KPI CARDS (1-4: Total Orders, Delivered, Pending, Returned) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
-          <!-- Total Orders -->
           <div class="card-soft p-4 sm:p-5 flex items-center gap-4 border-b-4 border-b-sky-500">
             <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shrink-0">
               <i class="fa-solid fa-bag-shopping"></i>
@@ -229,7 +226,6 @@
             </div>
           </div>
 
-          <!-- Delivered Orders -->
           <div class="card-soft p-4 sm:p-5 flex items-center gap-4 border-b-4 border-b-emerald-500">
             <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
               <i class="fa-solid fa-circle-check"></i>
@@ -241,7 +237,6 @@
             </div>
           </div>
 
-          <!-- Pending Orders -->
           <div class="card-soft p-4 sm:p-5 flex items-center gap-4 border-b-4 border-b-amber-500">
             <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center text-2xl shrink-0">
               <i class="fa-solid fa-clock"></i>
@@ -253,7 +248,6 @@
             </div>
           </div>
 
-          <!-- Returned Orders -->
           <div class="card-soft p-4 sm:p-5 flex items-center gap-4 border-b-4 border-b-rose-500">
             <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-2xl shrink-0">
               <i class="fa-solid fa-rotate-left"></i>
@@ -266,22 +260,20 @@
           </div>
         </div>
 
-        <!-- ROW 2: BUSINESS OVERVIEW (5 & 3A) + FINANCIAL OVERVIEW (6 & 3B) -->
+        <!-- BUSINESS OVERVIEW + FINANCIAL OVERVIEW -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <!-- BUSINESS OVERVIEW (7 cols) -->
           <div class="xl:col-span-7 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
               <div class="flex items-center gap-2.5 font-bold text-sm sm:text-base">
                 <i class="fa-solid fa-chart-simple text-sky-300"></i>
                 <span>Business Overview</span>
               </div>
-              <button type="button" data-jump-page="reports" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1">
+              <button type="button" data-jump-page="reports" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1 cursor-pointer">
                 <span>View Details</span> <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
 
             <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-200">
-              <!-- Dropshipping -->
               <div class="space-y-3">
                 <div class="flex items-start gap-3.5">
                   <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl shrink-0">
@@ -309,7 +301,6 @@
                 </div>
               </div>
 
-              <!-- Agent Business -->
               <div class="space-y-3 pt-5 md:pt-0 md:pl-6">
                 <div class="flex items-start gap-3.5">
                   <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl shrink-0">
@@ -339,7 +330,6 @@
             </div>
           </div>
 
-          <!-- FINANCIAL OVERVIEW (5 cols) -->
           <div class="xl:col-span-5 card-soft overflow-hidden flex flex-col justify-between">
             <div>
               <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
@@ -347,7 +337,7 @@
                   <i class="fa-solid fa-sack-dollar text-amber-300"></i>
                   <span>Financial Overview</span>
                 </div>
-                <button type="button" data-jump-page="reports" class="text-xs text-sky-200 hover:text-white font-semibold">Ledger</button>
+                <button type="button" data-jump-page="reports" class="text-xs text-sky-200 hover:text-white font-semibold cursor-pointer">Ledger</button>
               </div>
 
               <div class="p-4 space-y-2.5 text-sm">
@@ -391,16 +381,15 @@
           </div>
         </div>
 
-        <!-- ROW 3: DROPSHIPPING OVERVIEW (7 & 3C) + AGENT OVERVIEW (8 & 3D) -->
+        <!-- DROPSHIPPING OVERVIEW + AGENT OVERVIEW -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <!-- DROPSHIPPING OVERVIEW (6 cols) -->
           <div class="xl:col-span-6 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
               <div class="flex items-center gap-2.5 font-bold text-sm sm:text-base">
                 <i class="fa-solid fa-boxes-stacked text-amber-300"></i>
                 <span>Dropshipping Overview</span>
               </div>
-              <button type="button" data-jump-page="orders" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1">
+              <button type="button" data-jump-page="orders" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1 cursor-pointer">
                 <span>View Details</span> <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
@@ -438,14 +427,13 @@
             </div>
           </div>
 
-          <!-- AGENT OVERVIEW (6 cols) -->
           <div class="xl:col-span-6 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
               <div class="flex items-center gap-2.5 font-bold text-sm sm:text-base">
                 <i class="fa-solid fa-user-tie text-sky-300"></i>
                 <span>Agent Overview</span>
               </div>
-              <button type="button" data-jump-page="agents" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1">
+              <button type="button" data-jump-page="agents" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1 cursor-pointer">
                 <span>View All</span> <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
@@ -471,7 +459,7 @@
           </div>
         </div>
 
-        <!-- ROW 4: RECENT ACTIVITIES (9 & 3E) + BRAND PROMO CARD -->
+        <!-- RECENT ACTIVITIES + BRAND CARD -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="xl:col-span-8 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
@@ -479,7 +467,7 @@
                 <i class="fa-solid fa-bolt text-amber-300"></i>
                 <span>Recent Activities</span>
               </div>
-              <button type="button" data-jump-page="reports" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1">
+              <button type="button" data-jump-page="reports" class="text-xs text-sky-200 hover:text-white font-semibold flex items-center gap-1 cursor-pointer">
                 <span>View All</span> <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
@@ -510,40 +498,36 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 02. ORDERS MANAGEMENT PAGE                                -->
-      <!-- ========================================================= -->
+      <!-- 02. ORDERS PAGE -->
       <section id="page-orders" class="pt-page hidden space-y-5">
         <div class="card-soft p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">Orders Management</h2>
-              <p class="text-xs text-slate-500">Create, search, filter, print invoice, and update order status (Confirmed, Dispatched, Delivered, Returned, Cancelled).</p>
+              <p class="text-xs text-slate-500">Create, search, filter, print invoice, and update order status.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" id="openNewOrderModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+              <button type="button" id="openNewOrderModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-plus"></i> Create New Order
               </button>
-              <button type="button" id="exportOrdersCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+              <button type="button" id="exportOrdersCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-file-excel"></i> Export Excel/CSV
               </button>
             </div>
           </div>
 
-          <!-- STATUS SUB-TABS -->
           <div id="orderStatusTabs" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 text-xs font-bold">
-            <button type="button" data-status-tab="all" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white">All Orders</button>
-            <button type="button" data-status-tab="new" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">New Orders</button>
-            <button type="button" data-status-tab="confirmed" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Confirmed</button>
-            <button type="button" data-status-tab="processing" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Processing</button>
-            <button type="button" data-status-tab="dispatched" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Dispatched</button>
-            <button type="button" data-status-tab="delivered" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Delivered</button>
-            <button type="button" data-status-tab="pending" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Pending</button>
-            <button type="button" data-status-tab="cancelled" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Cancelled</button>
-            <button type="button" data-status-tab="returned" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Returned</button>
+            <button type="button" data-status-tab="all" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer">All Orders</button>
+            <button type="button" data-status-tab="new" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">New Orders</button>
+            <button type="button" data-status-tab="confirmed" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Confirmed</button>
+            <button type="button" data-status-tab="processing" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Processing</button>
+            <button type="button" data-status-tab="dispatched" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Dispatched</button>
+            <button type="button" data-status-tab="delivered" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Delivered</button>
+            <button type="button" data-status-tab="pending" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Pending</button>
+            <button type="button" data-status-tab="cancelled" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Cancelled</button>
+            <button type="button" data-status-tab="returned" class="ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Returned</button>
           </div>
 
-          <!-- SEARCH & CHANNEL FILTER -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <input type="text" id="orderSearchInput" placeholder="Search by Order ID, Customer, City, or Agent..." class="border border-slate-300 rounded-xl px-3.5 py-2 bg-white focus:outline-none focus:border-blue-500" />
             <select id="orderChannelFilter" class="border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
@@ -555,7 +539,6 @@
           </div>
         </div>
 
-        <!-- ORDERS TABLE -->
         <div class="card-soft overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -578,9 +561,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 03. SHIPMENTS MANAGEMENT PAGE                             -->
-      <!-- ========================================================= -->
+      <!-- 03. SHIPMENTS PAGE -->
       <section id="page-shipments" class="pt-page hidden space-y-5">
         <div class="card-soft p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -588,7 +569,7 @@
               <h2 class="text-lg font-extrabold text-slate-900">Shipments Management</h2>
               <p class="text-xs text-slate-500">Tracking ID, Courier Company, Dispatch & Expected Delivery dates, transit status, and shipping charges.</p>
             </div>
-            <button type="button" id="addShipmentBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+            <button type="button" id="addShipmentBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-truck-ramp-box"></i> Create Shipment
             </button>
           </div>
@@ -628,16 +609,14 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 04. AGENTS MANAGEMENT PAGE                                -->
-      <!-- ========================================================= -->
+      <!-- 04. AGENTS PAGE -->
       <section id="page-agents" class="pt-page hidden space-y-5">
         <div class="card-soft p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Agents Management</h2>
             <p class="text-xs text-slate-500">Manage agents, mobile & address, assigned/delivered/returned orders, COD, commission, balance, and status.</p>
           </div>
-          <button type="button" id="openAddAgentModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+          <button type="button" id="openAddAgentModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-user-plus"></i> Add New Agent
           </button>
         </div>
@@ -666,9 +645,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 05. REPORTS MANAGEMENT PAGE                               -->
-      <!-- ========================================================= -->
+      <!-- 05. REPORTS PAGE -->
       <section id="page-reports" class="pt-page hidden space-y-5">
         <div class="card-soft p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -676,22 +653,22 @@
             <p class="text-xs text-slate-500">Daily, Weekly, Monthly, Delivered, Returned, Agent Performance, Dropshipping, COD Collection, Pending Payment, Profit & Loss, and Commission reports.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="exportReportCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <button type="button" id="exportReportCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-file-csv"></i> Export Excel/CSV
             </button>
-            <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-file-pdf"></i> Export PDF / Print
             </button>
           </div>
         </div>
 
         <div class="card-soft p-4 flex flex-wrap gap-2 text-xs font-bold" id="reportTypeButtons">
-          <button type="button" data-report="profit_loss" class="rep-type-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white">Profit & Loss Report</button>
-          <button type="button" data-report="cod_collection" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">COD Collection Report</button>
-          <button type="button" data-report="agent_perf" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Agent Performance</button>
-          <button type="button" data-report="dropshipping" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Dropshipping Report</button>
-          <button type="button" data-report="returned" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Returned Orders Report</button>
-          <button type="button" data-report="commission" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">Commission Report</button>
+          <button type="button" data-report="profit_loss" class="rep-type-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer">Profit & Loss Report</button>
+          <button type="button" data-report="cod_collection" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">COD Collection Report</button>
+          <button type="button" data-report="agent_perf" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Agent Performance</button>
+          <button type="button" data-report="dropshipping" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Dropshipping Report</button>
+          <button type="button" data-report="returned" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Returned Orders Report</button>
+          <button type="button" data-report="commission" class="rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Commission Report</button>
         </div>
 
         <div id="reportSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -706,12 +683,9 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 06. SETTINGS MANAGEMENT PAGE                              -->
-      <!-- ========================================================= -->
+      <!-- 06. SETTINGS PAGE -->
       <section id="page-settings" class="pt-page hidden space-y-5">
         <form id="settingsForm" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Company & Admin Profile -->
           <div class="card-soft p-5 space-y-3 text-xs">
             <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">Company & Admin Profile</h3>
             <div>
@@ -748,7 +722,6 @@
             </div>
           </div>
 
-          <!-- Courier, COD, Commission & Notification Settings -->
           <div class="card-soft p-5 space-y-3 text-xs">
             <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">Courier, COD & Commission Rules</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -781,15 +754,13 @@
             </div>
             <div class="pt-2 flex items-center justify-between">
               <span id="settingsSavedMsg" class="text-emerald-600 font-bold"></span>
-              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl">Save Settings</button>
+              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl cursor-pointer">Save Settings</button>
             </div>
           </div>
         </form>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- 07. LOGOUT PAGE                                           -->
-      <!-- ========================================================= -->
+      <!-- 07. LOGOUT PAGE -->
       <section id="page-logout" class="pt-page hidden">
         <div class="card-soft max-w-lg mx-auto p-8 text-center space-y-4">
           <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
@@ -798,11 +769,11 @@
           <h2 class="text-xl font-extrabold text-slate-900">End Admin Session?</h2>
           <p class="text-xs text-slate-500">Are you sure you want to log out of Prime Traders Logistics & Express Admin Panel?</p>
           <div class="flex items-center justify-center gap-3 pt-2">
-            <button type="button" data-jump-page="overview" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">Cancel</button>
-            <button type="button" id="confirmLogoutBtn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Confirm Logout</button>
+            <button type="button" data-jump-page="overview" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">Cancel</button>
+            <button type="button" id="confirmLogoutBtn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Confirm Logout</button>
           </div>
           <div id="logoutStatusBanner" class="hidden pt-3 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-            Session ended safely. <button type="button" id="reloginBtn" class="underline font-bold ml-1">Log back in</button>
+            Session ended safely. <button type="button" id="reloginBtn" class="underline font-bold ml-1 cursor-pointer">Log back in</button>
           </div>
         </div>
       </section>
@@ -814,7 +785,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-extrabold text-slate-900">Create New Order</h3>
-        <button type="button" id="closeNewOrderModalBtn" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button type="button" id="closeNewOrderModalBtn" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form id="createOrderForm" class="space-y-3">
         <div>
@@ -852,8 +823,8 @@
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelNewOrderBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold">Save Order</button>
+          <button type="button" id="cancelNewOrderBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold cursor-pointer">Save Order</button>
         </div>
       </form>
     </div>
@@ -864,7 +835,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-extrabold text-slate-900">Add New Agent</h3>
-        <button type="button" id="closeAddAgentModalBtn" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button type="button" id="closeAddAgentModalBtn" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form id="createAgentForm" class="space-y-3">
         <div>
@@ -886,8 +857,8 @@
           <input type="text" id="newAgentAddress" required placeholder="Karachi / Lahore" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelAddAgentBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold">Add Agent</button>
+          <button type="button" id="cancelAddAgentBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold cursor-pointer">Add Agent</button>
         </div>
       </form>
     </div>
@@ -895,7 +866,11 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "pt_logistics_admin_state_v1";
+      const STORAGE_KEY = "pt_logistics_admin_state_v2";
+
+      function cloneObj(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
 
       function todayIso() {
         return new Date().toISOString().slice(0, 10);
@@ -951,7 +926,7 @@
         ],
         shipments: [
           { trackingId: "TRK-998120", orderId: "PTL2449", courier: "M&P Express", dispatchDate: daysAgoIso(1), expectedDelivery: todayIso(), charge: 250, status: "Delivered" },
-          { trackingId: "TRK-998121", orderId: "PTL2445", courier: "M&P Express", dispatchDate: daysAgoIso(2), expectedDelivery: daysAgoIso(0), charge: 250, status: "In Transit" },
+          { trackingId: "TRK-998121", orderId: "PTL2445", courier: "M&P Express", dispatchDate: daysAgoIso(2), expectedDelivery: todayIso(), charge: 250, status: "In Transit" },
           { trackingId: "TRK-998122", orderId: "PTL2448", courier: "TCS Express", dispatchDate: daysAgoIso(1), expectedDelivery: todayIso(), charge: 300, status: "Out for Delivery" },
           { trackingId: "TRK-998123", orderId: "PTL2446", courier: "M&P Express", dispatchDate: daysAgoIso(4), expectedDelivery: daysAgoIso(2), charge: 250, status: "Returned" }
         ],
@@ -970,13 +945,13 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULT_STATE);
+          if (!raw) return cloneObj(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
-          return Object.assign({}, structuredClone(DEFAULT_STATE), parsed, {
+          return Object.assign({}, cloneObj(DEFAULT_STATE), parsed, {
             settings: Object.assign({}, DEFAULT_STATE.settings, (parsed && parsed.settings) || {})
           });
         } catch (_) {
-          return structuredClone(DEFAULT_STATE);
+          return cloneObj(DEFAULT_STATE);
         }
       }
 
@@ -1018,6 +993,7 @@
 
       function getFilteredOrders() {
         const mode = document.getElementById("globalDateFilter")?.value || "last30";
+        if (mode === "all") return state.orders.slice();
         const today = todayIso();
         const yesterday = daysAgoIso(1);
         const sevenDaysAgo = daysAgoIso(7);
@@ -1045,9 +1021,7 @@
         const dsOrders = filteredOrders.filter((o) => o.channel === "dropshipping");
         const agOrders = filteredOrders.filter((o) => o.channel === "agent");
 
-        // Base historical numbers blended with live orders so initial view matches business scale & updates live
-        const extraTotal = filteredOrders.length;
-        const totalOrders = 2442 + extraTotal;
+        const totalOrders = 2442 + filteredOrders.length;
         const deliveredOrders = 1848 + filteredOrders.filter((o) => o.status === "delivered").length;
         const pendingOrders = 349 + filteredOrders.filter((o) => ["pending", "new", "confirmed", "processing", "dispatched"].includes(o.status)).length;
         const returnedOrders = 249 + filteredOrders.filter((o) => o.status === "returned").length;
@@ -1057,7 +1031,7 @@
 
         const dsTotalOrders = 1495 + dsOrders.length;
         const dsDelivered = 1199 + dsOrders.filter((o) => o.status === "delivered").length;
-        const dsPending = 116 + dsOrders.filter((o) => o.status !== "delivered" && o.status !== "returned" && o.status !== "cancelled").length;
+        const dsPending = 116 + dsOrders.filter((o) => !["delivered", "returned", "cancelled"].includes(o.status)).length;
         const dsReturned = 180 + dsOrders.filter((o) => o.status === "returned").length;
         const dsCod = 450000 + dsLiveCod;
         const dsProfit = 120000 + Math.round(dsLiveCod * 0.25);
@@ -1065,7 +1039,7 @@
 
         const agTotalOrders = 947 + agOrders.length;
         const agDelivered = 649 + agOrders.filter((o) => o.status === "delivered").length;
-        const agPending = 233 + agOrders.filter((o) => o.status !== "delivered" && o.status !== "returned" && o.status !== "cancelled").length;
+        const agPending = 233 + agOrders.filter((o) => !["delivered", "returned", "cancelled"].includes(o.status)).length;
         const agReturned = 69 + agOrders.filter((o) => o.status === "returned").length;
         const agCod = 250000 + agLiveCod;
         const agRate = agTotalOrders ? Math.round((agDelivered / agTotalOrders) * 100) : 0;
@@ -1180,10 +1154,8 @@
         document.getElementById("kpiDeliveredOrders").textContent = m.deliveredOrders.toLocaleString();
         document.getElementById("kpiPendingOrders").textContent = m.pendingOrders.toLocaleString();
         document.getElementById("kpiReturnedOrders").textContent = m.returnedOrders.toLocaleString();
-
         document.getElementById("sidebarNetProfit").textContent = formatRs(m.netProfit);
 
-        // Business Overview
         document.getElementById("bizDsSales").textContent = formatRs(m.dsCod);
         document.getElementById("bizDsOrders").textContent = m.dsTotalOrders.toLocaleString();
         document.getElementById("bizDsDelivered").textContent = m.dsDelivered.toLocaleString();
@@ -1200,7 +1172,6 @@
         document.getElementById("bizAgRateLabel").textContent = m.agRate + "%";
         document.getElementById("bizAgRateBar").style.width = Math.min(100, m.agRate) + "%";
 
-        // Financial Overview
         document.getElementById("finTotalCod").textContent = formatRs(m.totalCod);
         document.getElementById("finReceived").textContent = formatRs(m.received);
         document.getElementById("finPendingSettlement").textContent = formatRs(m.pendingSettlement);
@@ -1208,7 +1179,6 @@
         document.getElementById("finCommission").textContent = formatRs(m.totalCommission);
         document.getElementById("finNetProfit").textContent = formatRs(m.netProfit);
 
-        // Dropshipping Overview
         document.getElementById("dsStatOrders").textContent = m.dsTotalOrders.toLocaleString();
         document.getElementById("dsStatDelivered").textContent = m.dsDelivered.toLocaleString();
         document.getElementById("dsStatPending").textContent = m.dsPending.toLocaleString();
@@ -1217,7 +1187,6 @@
         document.getElementById("dsStatProfit").textContent = formatRs(m.dsProfit);
         renderDropshippingChart(m);
 
-        // Agent Overview Table
         const colors = ["bg-blue-600", "bg-emerald-600", "bg-purple-600", "bg-amber-600"];
         const agentTbody = document.getElementById("overviewAgentTableBody");
         agentTbody.innerHTML = state.agents
@@ -1248,7 +1217,6 @@
           })
           .join("");
 
-        // Recent Activities Table
         const actTbody = document.getElementById("overviewActivitiesTableBody");
         actTbody.innerHTML = state.activities
           .slice(0, 6)
@@ -1328,8 +1296,8 @@
                       .map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`)
                       .join("")}
                   </select>
-                  <button type="button" data-print-ord="${esc(o.id)}" class="px-2 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold" title="Print Invoice"><i class="fa-solid fa-print"></i></button>
-                  <button type="button" data-del-ord="${esc(o.id)}" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold" title="Delete Order"><i class="fa-solid fa-trash"></i></button>
+                  <button type="button" data-print-ord="${esc(o.id)}" class="px-2 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold cursor-pointer" title="Print Invoice"><i class="fa-solid fa-print"></i></button>
+                  <button type="button" data-del-ord="${esc(o.id)}" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer" title="Delete Order"><i class="fa-solid fa-trash"></i></button>
                 </td>
               </tr>
             `
@@ -1368,8 +1336,8 @@
         pagBar.innerHTML = `
           <span>Page ${currentOrdersPage} of ${totalPages}</span>
           <div class="flex gap-2">
-            <button type="button" id="ordPrevPageBtn" ${currentOrdersPage <= 1 ? "disabled" : ""} class="px-3 py-1 rounded-lg border border-slate-300 disabled:opacity-40">Prev</button>
-            <button type="button" id="ordNextPageBtn" ${currentOrdersPage >= totalPages ? "disabled" : ""} class="px-3 py-1 rounded-lg border border-slate-300 disabled:opacity-40">Next</button>
+            <button type="button" id="ordPrevPageBtn" ${currentOrdersPage <= 1 ? "disabled" : ""} class="px-3 py-1 rounded-lg border border-slate-300 disabled:opacity-40 cursor-pointer">Prev</button>
+            <button type="button" id="ordNextPageBtn" ${currentOrdersPage >= totalPages ? "disabled" : ""} class="px-3 py-1 rounded-lg border border-slate-300 disabled:opacity-40 cursor-pointer">Next</button>
           </div>
         `;
         document.getElementById("ordPrevPageBtn")?.addEventListener("click", () => {
@@ -1449,12 +1417,12 @@
                 <td class="py-3 px-3 font-bold text-purple-700">${formatRs(a.commission)}</td>
                 <td class="py-3 px-3 font-bold text-amber-700">${formatRs(bal)}</td>
                 <td class="py-3 px-3">
-                  <button type="button" data-toggle-agent="${esc(a.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${a.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}">
+                  <button type="button" data-toggle-agent="${esc(a.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${a.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}">
                     ${a.active ? "Active" : "Inactive"}
                   </button>
                 </td>
                 <td class="py-3 px-3 text-center whitespace-nowrap">
-                  <button type="button" data-pay-agent="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold">Pay Comm</button>
+                  <button type="button" data-pay-agent="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer">Pay Comm</button>
                 </td>
               </tr>
             `;
@@ -1535,6 +1503,7 @@
       }
 
       function switchPage(page) {
+        if (!page) return;
         currentPage = page;
         document.querySelectorAll(".pt-page").forEach((sec) => {
           sec.classList.toggle("hidden", sec.id !== `page-${page}`);
@@ -1556,7 +1525,6 @@
         document.getElementById("pageTitleHeading").textContent = pair[0];
         document.getElementById("pageSubtitleHeading").textContent = pair[1];
 
-        document.getElementById("leftSidebar")?.classList.remove("-translate-x-full");
         if (window.innerWidth < 1024) {
           document.getElementById("leftSidebar")?.classList.add("-translate-x-full");
           document.getElementById("mobileSidebarBackdrop")?.classList.add("hidden");
@@ -1573,13 +1541,17 @@
         renderReportsPage();
       }
 
-      // EVENT BINDINGS
-      document.querySelectorAll(".pt-side-btn, [data-jump-page]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const target = el.dataset.page || el.dataset.jumpPage;
-          if (target) switchPage(target);
-        });
-      });
+      // CAPTURE-PHASE DELEGATION FOR SIDEBAR & PAGE JUMP BUTTONS
+      document.addEventListener("click", (e) => {
+        const navEl = e.target.closest(".pt-side-btn, [data-jump-page]");
+        if (navEl) {
+          const target = navEl.dataset.page || navEl.dataset.jumpPage;
+          if (target) {
+            e.preventDefault();
+            switchPage(target);
+          }
+        }
+      }, true);
 
       document.getElementById("openMobileSidebarBtn")?.addEventListener("click", () => {
         document.getElementById("leftSidebar")?.classList.remove("-translate-x-full");
@@ -1630,7 +1602,6 @@
         document.getElementById("adminProfileDropdown")?.classList.add("hidden");
       });
 
-      // Order tabs & search
       document.querySelectorAll(".ord-tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentOrderStatusTab = btn.dataset.statusTab;
@@ -1638,8 +1609,8 @@
           document.querySelectorAll(".ord-tab-btn").forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? "ord-tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white"
-              : "ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200";
+              ? "ord-tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer"
+              : "ord-tab-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
           });
           renderOrdersPage();
         });
@@ -1653,7 +1624,6 @@
         renderOrdersPage();
       });
 
-      // New Order Modal
       const newOrdModal = document.getElementById("newOrderModal");
       document.getElementById("openNewOrderModalBtn")?.addEventListener("click", () => {
         const sel = document.getElementById("newOrdAgent");
@@ -1694,7 +1664,6 @@
         renderAll();
       });
 
-      // Shipments
       document.getElementById("shipmentSearchInput")?.addEventListener("input", renderShipmentsPage);
       document.getElementById("shipmentStatusFilter")?.addEventListener("change", renderShipmentsPage);
       document.getElementById("addShipmentBtn")?.addEventListener("click", () => {
@@ -1716,7 +1685,6 @@
         renderAll();
       });
 
-      // Add Agent Modal
       const addAgModal = document.getElementById("addAgentModal");
       document.getElementById("openAddAgentModalBtn")?.addEventListener("click", () => {
         addAgModal.classList.remove("hidden");
@@ -1743,14 +1711,13 @@
         renderAll();
       });
 
-      // Reports
       document.querySelectorAll(".rep-type-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentReportType = btn.dataset.report;
           document.querySelectorAll(".rep-type-btn").forEach((b) => {
             b.className = b === btn
-              ? "rep-type-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white"
-              : "rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700";
+              ? "rep-type-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer"
+              : "rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer";
           });
           renderReportsPage();
         });
@@ -1771,7 +1738,6 @@
       document.getElementById("exportOrdersCsvBtn")?.addEventListener("click", exportOrdersCsv);
       document.getElementById("exportReportCsvBtn")?.addEventListener("click", exportOrdersCsv);
 
-      // Settings
       document.getElementById("settingsForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         state.settings.companyName = document.getElementById("cfgCompanyName").value.trim() || state.settings.companyName;
@@ -1793,7 +1759,6 @@
         setTimeout(() => (msg.textContent = ""), 2500);
       });
 
-      // Logout
       document.getElementById("confirmLogoutBtn")?.addEventListener("click", () => {
         document.getElementById("logoutStatusBanner")?.classList.remove("hidden");
       });
@@ -1802,10 +1767,15 @@
         switchPage("overview");
       });
 
-      // Init
       populateSettingsForm();
       renderAll();
     })();
   </script>
+
+  <!-- Firebase SDKs & Script -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="dashboard.js?v=25.0"></script>
 </body>
 </html>
