@@ -10,7 +10,6 @@
   <style>
     :root {
       --navy-sidebar: #091e3a;
-      --navy-sidebar-dark: #061427;
       --brand-blue: #1d6fe8;
       --surface-bg: #f3f6fb;
     }
@@ -46,17 +45,14 @@
 </head>
 <body class="min-h-screen flex">
 
-  <!-- MOBILE SIDEBAR BACKDROP -->
   <div id="mobileSidebarBackdrop" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden no-print"></div>
 
-  <!-- LEFT SIDEBAR -->
   <aside id="leftSidebar" class="sidebar-gradient no-print fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 text-slate-200 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0">
     <div>
-      <!-- BRAND LOGO -->
       <div class="p-5 border-b border-white/10">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shadow-inner">
+            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
               <i class="fa-solid fa-truck-fast text-xl text-sky-300"></i>
             </div>
             <div>
@@ -70,7 +66,6 @@
         </div>
       </div>
 
-      <!-- 7 MAIN NAVIGATION MENUS -->
       <nav id="mainSidebarNav" class="p-3 space-y-1.5 text-sm font-semibold">
         <button type="button" data-page="overview" class="pt-side-btn nav-item-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-200 hover:bg-white/10 transition cursor-pointer">
           <i class="fa-solid fa-house w-5 text-center"></i>
@@ -114,7 +109,6 @@
       </nav>
     </div>
 
-    <!-- SIDEBAR FOOTER SUMMARY -->
     <div class="p-4 m-3 rounded-xl bg-white/5 border border-white/10 text-xs">
       <div class="flex items-center justify-between text-slate-300 mb-1">
         <span>Net Profit</span>
@@ -127,10 +121,7 @@
     </div>
   </aside>
 
-  <!-- MAIN WORKSPACE -->
   <div class="flex-1 min-w-0 flex flex-col">
-
-    <!-- TOP BAR -->
     <header class="no-print bg-white border-b border-slate-200/80 px-4 sm:px-7 py-3.5 sticky top-0 z-20 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <button type="button" id="openMobileSidebarBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -142,10 +133,8 @@
         </div>
       </div>
 
-      <!-- RIGHT CONTROLS: DATE FILTER + NOTIFICATIONS + ADMIN PROFILE -->
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <!-- 10. DATE FILTER -->
-        <div class="relative flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs">
+        <div class="relative flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700">
           <i class="fa-regular fa-calendar text-slate-500 mr-2"></i>
           <select id="globalDateFilter" class="bg-transparent focus:outline-none cursor-pointer pr-1 font-semibold text-slate-700">
             <option value="today">Today</option>
@@ -157,7 +146,6 @@
           </select>
         </div>
 
-        <!-- 12. NOTIFICATIONS -->
         <div class="relative">
           <button type="button" id="notificationsBtn" class="relative p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" title="Notifications">
             <i class="fa-regular fa-bell text-sm"></i>
@@ -172,7 +160,6 @@
           </div>
         </div>
 
-        <!-- 11. ADMIN PROFILE -->
         <div class="relative">
           <button type="button" id="adminProfileBtn" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-full pl-1.5 pr-3 py-1 transition cursor-pointer">
             <div class="w-7 h-7 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold">
@@ -197,7 +184,6 @@
       </div>
     </header>
 
-    <!-- CUSTOM DATE RANGE BAR -->
     <div id="customDateRangeBar" class="hidden no-print bg-blue-50/80 border-b border-blue-200/70 px-4 sm:px-7 py-2.5 flex flex-wrap items-center gap-3 text-xs">
       <span class="font-bold text-blue-900"><i class="fa-solid fa-sliders mr-1"></i> Custom Range:</span>
       <label class="flex items-center gap-1.5 text-slate-700 font-medium">
@@ -209,10 +195,7 @@
       <button type="button" id="applyCustomDateBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg cursor-pointer">Apply</button>
     </div>
 
-    <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 p-4 sm:p-7 space-y-6 max-w-[1440px] w-full mx-auto">
-
-      <!-- 01. OVERVIEW PAGE -->
       <section id="page-overview" class="pt-page space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           <div class="card-soft p-4 sm:p-5 flex items-center gap-4 border-b-4 border-b-sky-500">
@@ -260,7 +243,6 @@
           </div>
         </div>
 
-        <!-- BUSINESS OVERVIEW + FINANCIAL OVERVIEW -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="xl:col-span-7 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
@@ -381,7 +363,6 @@
           </div>
         </div>
 
-        <!-- DROPSHIPPING OVERVIEW + AGENT OVERVIEW -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="xl:col-span-6 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
@@ -459,7 +440,6 @@
           </div>
         </div>
 
-        <!-- RECENT ACTIVITIES + BRAND CARD -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="xl:col-span-8 card-soft overflow-hidden">
             <div class="section-header-navy px-5 py-3.5 flex items-center justify-between">
@@ -497,7 +477,6 @@
           </div>
         </div>
       </section>
-
       <!-- 02. ORDERS PAGE -->
       <section id="page-orders" class="pt-page hidden space-y-5">
         <div class="card-soft p-5 space-y-4">
@@ -650,7 +629,7 @@
         <div class="card-soft p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Reports Management</h2>
-            <p class="text-xs text-slate-500">Daily, Weekly, Monthly, Delivered, Returned, Agent Performance, Dropshipping, COD Collection, Pending Payment, Profit & Loss, and Commission reports.</p>
+            <p class="text-xs text-slate-500">Profit & Loss, COD Collection, Agent Performance, Dropshipping, Returned Orders, and Commission reports.</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="exportReportCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
@@ -863,7 +842,6 @@
       </form>
     </div>
   </div>
-
   <script>
     (function () {
       const STORAGE_KEY = "pt_logistics_admin_state_v2";
@@ -969,14 +947,14 @@
         } catch (_) {}
       }
 
-      function pushActivity(type, description, amount, badgeClass = "bg-blue-100 text-blue-700", icon = "fa-bolt") {
+      function pushActivity(type, description, amount, badgeClass, icon) {
         state.activities.unshift({
           type,
           description,
           amount: Number(amount) || 0,
           time: "Just now",
-          badgeClass,
-          icon
+          badgeClass: badgeClass || "bg-blue-100 text-blue-700",
+          icon: icon || "fa-bolt"
         });
         if (state.activities.length > 25) state.activities.length = 25;
 
@@ -1541,17 +1519,20 @@
         renderReportsPage();
       }
 
-      // CAPTURE-PHASE DELEGATION FOR SIDEBAR & PAGE JUMP BUTTONS
-      document.addEventListener("click", (e) => {
-        const navEl = e.target.closest(".pt-side-btn, [data-jump-page]");
-        if (navEl) {
-          const target = navEl.dataset.page || navEl.dataset.jumpPage;
-          if (target) {
-            e.preventDefault();
-            switchPage(target);
+      document.addEventListener(
+        "click",
+        (e) => {
+          const navEl = e.target.closest(".pt-side-btn, [data-jump-page]");
+          if (navEl) {
+            const target = navEl.dataset.page || navEl.dataset.jumpPage;
+            if (target) {
+              e.preventDefault();
+              switchPage(target);
+            }
           }
-        }
-      }, true);
+        },
+        true
+      );
 
       document.getElementById("openMobileSidebarBtn")?.addEventListener("click", () => {
         document.getElementById("leftSidebar")?.classList.remove("-translate-x-full");
@@ -1579,7 +1560,9 @@
         document.getElementById("notificationsDropdown")?.classList.toggle("hidden");
       });
       document.getElementById("markAllNotifsReadBtn")?.addEventListener("click", () => {
-        state.notifications.forEach((n) => (n.unread = false));
+        state.notifications.forEach((n) => {
+          n.unread = false;
+        });
         saveState();
         renderTopBarAndProfile();
       });
@@ -1715,9 +1698,10 @@
         btn.addEventListener("click", () => {
           currentReportType = btn.dataset.report;
           document.querySelectorAll(".rep-type-btn").forEach((b) => {
-            b.className = b === btn
-              ? "rep-type-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer"
-              : "rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer";
+            b.className =
+              b === btn
+                ? "rep-type-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer"
+                : "rep-type-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer";
           });
           renderReportsPage();
         });
@@ -1756,7 +1740,9 @@
         renderAll();
         const msg = document.getElementById("settingsSavedMsg");
         msg.textContent = "Settings saved!";
-        setTimeout(() => (msg.textContent = ""), 2500);
+        setTimeout(() => {
+          msg.textContent = "";
+        }, 2500);
       });
 
       document.getElementById("confirmLogoutBtn")?.addEventListener("click", () => {
