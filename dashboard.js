@@ -739,6 +739,9 @@ function loadRiderDashboard() {
       if (document.getElementById('riderTotalCod')) document.getElementById('riderTotalCod').innerText = 'PKR ' + totalCodCollected;
     });
 }
+// ============================================================
+// SYNC: primewholesale.shop (Firestore 'orders') -> primeexpress.shop/admin.html
+// ============================================================
 function normalizeFirestoreOrderToExpress(docId, data = {}) {
   const rawName = data.customerName || data.custName || 'N/A';
   const rawPhone = data.customerPhone || data.custPhone || '';
@@ -766,23 +769,20 @@ function normalizeFirestoreOrderToExpress(docId, data = {}) {
   else if (rawStatus.includes('pend')) statusKey = 'pending';
   else if (rawStatus.includes('new')) statusKey = 'new';
 
-  const shortId = data.orderId || data.trackId || `#ORD-${String(docId).slice(-6).toUpperCase()}`;
+  const rawId = String(data.orderId || data.trackId || `ORD-${String(docId).slice(-6).toUpperCase()}`).replace(/^#/, '');
   const amount = Number(data.totalAmount ?? data.totalCod ?? 0) || 0;
 
   return {
-    id: docId,
+    id: rawId,
     firestoreId: docId,
     isFirestoreOrder: true,
-    orderId: shortId.startsWith('#') ? shortId : `#${shortId}`,
     date: formattedDate,
-    customerCity: customerCityLabel,
-    customerName: rawName,
+    customer: customerCityLabel,
     phone: rawPhone,
     address: rawAddress,
-    city: rawCity,
-    channel: data.channel || 'Dropshipping',
+    channel: (data.channel || 'dropshipping').toLowerCase(),
     agent: data.agentName || data.agent || '-',
-    codAmount: amount,
+    cod: amount,
     status: statusKey,
     items: Array.isArray(data.items) ? data.items : [],
     itemDetail: data.itemDetail || ''
