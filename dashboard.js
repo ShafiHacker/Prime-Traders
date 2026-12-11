@@ -739,3 +739,52 @@ function loadRiderDashboard() {
       if (document.getElementById('riderTotalCod')) document.getElementById('riderTotalCod').innerText = 'PKR ' + totalCodCollected;
     });
 }
+function normalizeFirestoreOrderToExpress(docId, data = {}) {
+  const rawName = data.customerName || data.custName || 'N/A';
+  const rawPhone = data.customerPhone || data.custPhone || '';
+  const rawAddress = data.customerAddress || data.custAddress || '';
+  const rawCity = data.city || data.custCity || (rawAddress ? rawAddress.split('-')[0].trim() : '');
+  const customerCityLabel = rawCity ? `${rawName} - ${rawCity}` : rawName;
+
+  let formattedDate = new Date().toISOString().slice(0, 10);
+  if (data.createdAt && typeof data.createdAt.toDate === 'function') {
+    formattedDate = data.createdAt.toDate().toISOString().slice(0, 10);
+  } else if (data.createdAt && typeof data.createdAt.seconds === 'number') {
+    formattedDate = new Date(data.createdAt.seconds * 1000).toISOString().slice(0, 10);
+  } else if (typeof data.date === 'string' && data.date.trim()) {
+    formattedDate = data.date.trim().slice(0, 10);
+  }
+
+  const rawStatus = (data.status || 'new').toLowerCase().trim();
+  let statusKey = 'new';
+  if (rawStatus.includes('deliver') || rawStatus.includes('complet')) statusKey = 'delivered';
+  else if (rawStatus.includes('return')) statusKey = 'returned';
+  else if (rawStatus.includes('cancel') || rawStatus.includes('reject')) statusKey = 'cancelled';
+  else if (rawStatus.includes('dispatch') || rawStatus.includes('transit')) statusKey = 'dispatched';
+  else if (rawStatus.includes('process')) statusKey = 'processing';
+  else if (rawStatus.includes('confirm')) statusKey = 'confirmed';
+  else if (rawStatus.includes('pend')) statusKey = 'pending';
+  else if (rawStatus.includes('new')) statusKey = 'new';
+
+  const shortId = data.orderId || data.trackId || `#ORD-${String(docId).slice(-6).toUpperCase()}`;
+  const amount = Number(data.totalAmount ?? data.totalCod ?? 0) || 0;
+
+  return {
+    id: docId,
+    firestoreId: docId,
+    isFirestoreOrder: true,
+    orderId: shortId.startsWith('#') ? shortId : `#${shortId}`,
+    date: formattedDate,
+    customerCity: customerCityLabel,
+    customerName: rawName,
+    phone: rawPhone,
+    address: rawAddress,
+    city: rawCity,
+    channel: data.channel || 'Dropshipping',
+    agent: data.agentName || data.agent || '-',
+    codAmount: amount,
+    status: statusKey,
+    items: Array.isArray(data.items) ? data.items : [],
+    itemDetail: data.itemDetail || ''
+  };
+}
