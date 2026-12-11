@@ -788,3 +788,50 @@ function normalizeFirestoreOrderToExpress(docId, data = {}) {
     itemDetail: data.itemDetail || ''
   };
 }
+// ============================================================
+// LIVE FIRESTORE LISTENER FOR EXPRESS ADMIN ORDERS TABLE
+// ============================================================
+let _expressOrdersListenerStarted = false;
+
+function startExpressOrdersLiveSync() {
+  if (_expressOrdersListenerStarted) return;
+  if (typeof db === "undefined" || typeof state === "undefined") return;
+  if (typeof normalizeFirestoreOrderToExpress !== "function") return;
+
+  _expressOrdersListenerStarted = true;
+
+  db.collection("orders").onSnapshot(
+    (snapshot) => {
+      const firestoreOrders = [];
+      snapshot.forEach((doc) => {
+        firestoreOrders.push(normalizeFirestoreOrderToExpress(doc.id, doc.data() || {}));
+      });
+
+      firestoreOrders.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+      // Keep any non-Firestore local orders and merge live Firestore orders at top
+      const localOnlyOrders = Array.isArray(state.orders)
+        ? state.orders.filter((o) => !o.isFirestoreOrder)
+        : [];
+
+      state.orders = [...firestoreOrders, ...localOnlyOrders];
+
+      if (typeof renderAll === "function") {
+        renderAll();
+      } else if (typeof renderOrdersPage === "function") {
+        renderOrdersPage();
+      }
+    },
+    (err) => {
+      console.error("Express orders live sync error:", err);
+      _expressOrdersListenerStarted = false;
+    }
+  );
+}
+
+// Start sync once DOM and state are ready
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => setTimeout(startExpressOrdersLiveSync, 150));
+} else {
+  setTimeout(startExpressOrdersLiveSync, 150);
+}
