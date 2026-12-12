@@ -882,3 +882,74 @@ if (document.readyState === "loading") {
 } else {
   setTimeout(startExpressOrdersLiveSync, 150);
 }
+// ============================================================
+// LIVE FIRESTORE LISTENER FOR EXPRESS ADMIN ORDERS TABLE (FIXED)
+// ============================================================
+let _expressOrdersListenerStarted = false;
+let _latestFirestoreOrdersCache = null;
+
+function applyFirestoreOrdersToExpressState(firestoreOrders) {
+  const targetState = typeof state !== "undefined" ? state : window.state;
+  if (!targetState) return false;
+
+  const localOnlyOrders = Array.isArray(targetState.orders)
+    ? targetState.orders.filter((o) => !o.isFirestoreOrder)
+    : [];
+
+  targetState.orders = [...firestoreOrders, ...localOnlyOrders];
+
+  if (typeof renderAll === "function") {
+    renderAll();
+  } else if (typeof renderOrdersPage === "function") {
+    renderOrdersPage();
+  }
+  return true;
+}
+
+function startExpressOrdersLiveSync() {
+  const firestoreDb = typeof db !== "undefined" ? db : window.db;
+  if (!firestoreDb || typeof normalizeFirestoreOrderToExpress !== "function") {
+    setTimeout(startExpressOrdersLiveSync, 250);
+    return;
+  }
+
+  if (_expressOrdersListenerStarted) {
+    if (_latestFirestoreOrdersCache) {
+      applyFirestoreOrdersToExpressState(_latestFirestoreOrdersCache);
+    }
+    return;
+  }
+
+  _expressOrdersListenerStarted = true;
+
+  firestoreDb.collection("orders").onSnapshot(
+    (snapshot) => {
+      const firestoreOrders = [];
+      snapshot.forEach((doc) => {
+        firestoreOrders.push(normalizeFirestoreOrderToExpress(doc.id, doc.data() || {}));
+      });
+
+      firestoreOrders.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      _latestFirestoreOrdersCache = firestoreOrders;
+
+      applyFirestoreOrdersToExpressState(firestoreOrders);
+    },
+    (err) => {
+      console.error("Express orders live sync error:", err);
+      _expressOrdersListenerStarted = false;
+    }
+  );
+}
+
+// Retry until state & renderAll are available on admin.html
+let _expressStateWaitTries = 0;
+const _expressStateWaitTimer = setInterval(() => {
+  _expressStateWaitTries++;
+  startExpressOrdersLiveSync();
+  if (_latestFirestoreOrdersCache && applyFirestoreOrdersToExpressState(_latestFirestoreOrdersCache)) {
+    clearInterval(_expressStateWaitTimer);
+  }
+  if (_expressStateWaitTries >= 40) {
+    clearInterval(_expressStateWaitTimer);
+  }
+}, 250);
