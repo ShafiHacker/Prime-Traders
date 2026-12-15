@@ -738,9 +738,6 @@ function loadRiderDashboard() {
       if (document.getElementById('riderDeliveredCount')) document.getElementById('riderDeliveredCount').innerText = deliveredCount;
       if (document.getElementById('riderTotalCod')) document.getElementById('riderTotalCod').innerText = 'PKR ' + totalCodCollected;
     });
-// ============================================================
-// SYNC: primewholesale.shop (Firestore 'orders') -> primeexpress.shop/admin.html
-// ============================================================
 function normalizeFirestoreOrderToExpress(docId, data = {}) {
   const rawName = data.customerName || data.custName || 'N/A';
   const rawPhone = data.customerPhone || data.custPhone || '';
@@ -788,37 +785,10 @@ function normalizeFirestoreOrderToExpress(docId, data = {}) {
   };
 }
 
-window._expressOrdersListenerStarted = window._expressOrdersListenerStarted || false;
-window._latestFirestoreOrdersCache = window._latestFirestoreOrdersCache || null;
-
-function applyFirestoreOrdersToExpressState(firestoreOrders) {
-  const targetState = typeof state !== "undefined" ? state : window.state;
-  if (!targetState) return false;
-
-  const localOnlyOrders = Array.isArray(targetState.orders)
-    ? targetState.orders.filter((o) => !o.isFirestoreOrder)
-    : [];
-
-  targetState.orders = [...firestoreOrders, ...localOnlyOrders];
-
-  if (typeof renderAll === "function") {
-    renderAll();
-  } else if (typeof renderOrdersPage === "function") {
-    renderOrdersPage();
-  }
-  return true;
-}
-
 function startExpressOrdersLiveSync() {
   const firestoreDb = typeof db !== "undefined" ? db : window.db;
-  if (!firestoreDb) return;
-
-  if (window._expressOrdersListenerStarted) {
-    if (window._latestFirestoreOrdersCache) {
-      applyFirestoreOrdersToExpressState(window._latestFirestoreOrdersCache);
-    }
-    return;
-  }
+  const targetState = typeof state !== "undefined" ? state : window.state;
+  if (!firestoreDb || !targetState || window._expressOrdersListenerStarted) return;
 
   window._expressOrdersListenerStarted = true;
 
@@ -828,11 +798,15 @@ function startExpressOrdersLiveSync() {
       snapshot.forEach((doc) => {
         firestoreOrders.push(normalizeFirestoreOrderToExpress(doc.id, doc.data() || {}));
       });
-
       firestoreOrders.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-      window._latestFirestoreOrdersCache = firestoreOrders;
 
-      applyFirestoreOrdersToExpressState(firestoreOrders);
+      const localOnlyOrders = Array.isArray(targetState.orders)
+        ? targetState.orders.filter((o) => !o.isFirestoreOrder)
+        : [];
+      targetState.orders = [...firestoreOrders, ...localOnlyOrders];
+
+      if (typeof renderAll === "function") renderAll();
+      else if (typeof renderOrdersPage === "function") renderOrdersPage();
     },
     (err) => {
       console.error("Express orders live sync error:", err);
@@ -841,14 +815,6 @@ function startExpressOrdersLiveSync() {
   );
 }
 
-let _expressStateWaitTries = 0;
-const _expressStateWaitTimer = setInterval(() => {
-  _expressStateWaitTries++;
-  startExpressOrdersLiveSync();
-  if (window._latestFirestoreOrdersCache && applyFirestoreOrdersToExpressState(window._latestFirestoreOrdersCache)) {
-    clearInterval(_expressStateWaitTimer);
-  }
-  if (_expressStateWaitTries >= 40) {
-    clearInterval(_expressStateWaitTimer);
-  }
-}, 250);
+window.addEventListener("load", () => {
+  setTimeout(startExpressOrdersLiveSync, 200);
+});
