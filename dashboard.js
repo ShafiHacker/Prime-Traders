@@ -16,41 +16,6 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 let currentParcelCount = 1;
-
-// Predefined Karachi Areas Distance List
-const karachiAreasData = [
-    { sNo: 1, area: "Korangi Industrial Area", km: 5 },
-    { sNo: 2, area: "Korangi No. 5", km: 7 },
-    { sNo: 3, area: "Landhi", km: 12 },
-    { sNo: 4, area: "Shah Faisal Colony", km: 12 },
-    { sNo: 5, area: "Malir", km: 16 },
-    { sNo: 6, area: "DHA Phase 2", km: 10 },
-    { sNo: 7, area: "DHA Phase 5", km: 14 },
-    { sNo: 8, area: "Clifton / Boat Basin", km: 17 },
-    { sNo: 9, area: "Saddar", km: 18 },
-    { sNo: 10, area: "I.I. Chundrigar Road", km: 21 },
-    { sNo: 11, area: "PECHS", km: 16 },
-    { sNo: 12, area: "Bahadurabad", km: 19 },
-    { sNo: 13, area: "Gulshan-e-Iqbal", km: 19 },
-    { sNo: 14, area: "Gulistan-e-Johar", km: 20 },
-    { sNo: 15, area: "University Road", km: 21 },
-    { sNo: 16, area: "NED University", km: 24 },
-    { sNo: 17, area: "North Nazimabad", km: 24 },
-    { sNo: 18, area: "Nazimabad", km: 22 },
-    { sNo: 19, area: "Liaquatabad", km: 21 },
-    { sNo: 20, area: "Federal B Area", km: 23 },
-    { sNo: 21, area: "New Karachi", km: 29 },
-    { sNo: 22, area: "Surjani Town", km: 33 },
-    { sNo: 23, area: "Orangi Town", km: 29 },
-    { sNo: 24, area: "SITE Area", km: 27 },
-    { sNo: 25, area: "Baldia Town", km: 32 },
-    { sNo: 26, area: "Keamari", km: 27 },
-    { sNo: 27, area: "Manora (to ferry/boat point)", km: 30 },
-    { sNo: 28, area: "Port Qasim", km: 24 },
-    { sNo: 29, area: "Bahria Town Karachi", km: 43 },
-    { sNo: 30, area: "Gadap / Super Highway side", km: 35 }
-];
-
 // Auth State Listener
 auth.onAuthStateChanged(async (user) => {
   if (user) {
@@ -338,14 +303,6 @@ async function saveLogisticsSettings() {
         alert("Error saving settings: " + err.message);
     }
 }
-
-async function savePetrolRate() {
-    const rate = parseFloat(document.getElementById('settingPetrolRate').value) || 0;
-    if (rate <= 0) {
-        alert("Baraye meherbani sahi petrol rate enter karein!");
-        return;
-    }
-
     try {
         const timestamp = firebase.firestore.FieldValue.serverTimestamp();
         await db.collection('settings').doc('petrol_rate').set({
@@ -738,6 +695,7 @@ function loadRiderDashboard() {
       if (document.getElementById('riderDeliveredCount')) document.getElementById('riderDeliveredCount').innerText = deliveredCount;
       if (document.getElementById('riderTotalCod')) document.getElementById('riderTotalCod').innerText = 'PKR ' + totalCodCollected;
     });
+}
 function normalizeFirestoreOrderToExpress(docId, data = {}) {
   const rawName = data.customerName || data.custName || 'N/A';
   const rawPhone = data.customerPhone || data.custPhone || '';
