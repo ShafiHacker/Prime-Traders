@@ -304,6 +304,13 @@ async function saveLogisticsSettings() {
     }
 }
     try {
+      async function savePetrolRate() {
+  const rate = parseFloat(document.getElementById('settingPetrolRate').value) || 0;
+  if (rate <= 0) {
+    alert("Baraye meherbani sahi petrol rate enter karein!");
+    return;
+  }
+  try {
         const timestamp = firebase.firestore.FieldValue.serverTimestamp();
         await db.collection('settings').doc('petrol_rate').set({
             rate,
