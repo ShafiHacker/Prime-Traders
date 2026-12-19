@@ -414,12 +414,21 @@
   document.addEventListener("click", () => setTimeout(refreshStage, 80));
 
   const obs = new MutationObserver(() => setTimeout(refreshStage, 60));
+const startObserving = () => {
+  if (!document.body) return;
   obs.observe(document.body, {
     childList: true,
     subtree: true,
     attributes: true,
     attributeFilter: ["class", "style"]
   });
+};
+
+if (document.body) {
+  startObserving();
+} else {
+  document.addEventListener("DOMContentLoaded", startObserving, { once: true });
+}   
 })();
 </script>
     <meta charset="UTF-8">
