@@ -42,6 +42,30 @@
       body { background: #ffffff !important; }
     }
   </style>
+  <style id="ptSidebarPinFix">
+  aside,
+  [data-sidebar],
+  .sidebar {
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  aside nav,
+  aside ul,
+  .sidebar nav,
+  .sidebar ul {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+
+  aside a[href*="dropshipping"],
+  .sidebar a[href*="dropshipping"] {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+  }
+</style>
 </head>
 <body class="min-h-screen flex">
 
