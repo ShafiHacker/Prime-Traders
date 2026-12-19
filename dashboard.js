@@ -302,34 +302,6 @@ async function saveLogisticsSettings() {
     } catch (err) {
         alert("Error saving settings: " + err.message);
     }
-}
-    try {
-      async function savePetrolRate() {
-  const rate = parseFloat(document.getElementById('settingPetrolRate').value) || 0;
-  if (rate <= 0) {
-    alert("Baraye meherbani sahi petrol rate enter karein!");
-    return;
-  }
-  try {
-        const timestamp = firebase.firestore.FieldValue.serverTimestamp();
-        await db.collection('settings').doc('petrol_rate').set({
-            rate,
-            updatedAt: timestamp
-        });
-
-        await db.collection('petrol_history').add({
-            rate,
-            date: new Date().toISOString().split('T')[0],
-            createdAt: timestamp
-        });
-
-        alert("Daily Petrol Rate Saved Successfully! ⛽");
-        loadLogisticsSettings();
-    } catch (err) {
-        alert("Error saving petrol rate: " + err.message);
-    }
-}
-
 async function downloadOldRatesReport() {
     const startDate = document.getElementById('rateStartDate').value;
     const endDate = document.getElementById('rateEndDate').value;
