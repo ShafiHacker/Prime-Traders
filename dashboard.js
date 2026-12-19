@@ -16,6 +16,7 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 let currentParcelCount = 1;
+
 // Auth State Listener
 auth.onAuthStateChanged(async (user) => {
   if (user) {
@@ -42,13 +43,11 @@ auth.onAuthStateChanged(async (user) => {
       listenToUsersLive();
       loadAdminDashboard();
       loadAdminStats();
-      loadLogisticsSettings();
     }
 
     if (path.includes('rider.html')) {
       loadRiderDashboard();
     }
-
   } else {
     const path = window.location.pathname;
     if (path.includes('dashboard.html') || path.includes('admin.html') || path.includes('rider.html')) {
@@ -117,7 +116,7 @@ function listenToUsersLive() {
       } else {
         activeCount++;
         const statusColor = status === 'approved' ? 'text-emerald-400' : status === 'rejected' ? 'text-rose-400' : 'text-amber-400';
-        
+
         activeUsersHtml += `
           <tr class="border-b border-slate-700/50 text-xs">
             <td class="p-3">
@@ -147,7 +146,6 @@ function listenToUsersLive() {
 
     if (document.getElementById('cardUsers')) document.getElementById('cardUsers').innerText = activeCount;
     if (document.getElementById('cardDeletedUsers')) document.getElementById('cardDeletedUsers').innerText = deletedCount;
-
   }, err => {
     console.error("Users live sync error:", err);
   });
@@ -169,31 +167,7 @@ async function restoreUser(uid) {
   }
 }
 
-        const delChargesInput = document.getElementById('delCharges');
-        if (delChargesInput) {
-            delChargesInput.value = matchedDC;
-            if (typeof calculateTotal === 'function') calculateTotal();
-        }
-    } catch (e) {
-        console.error("Auto DC calculation error:", e);
-    }
-}
-
-async function loadLogisticsSettings() {
-    try {
-        const doc = await db.collection('settings').doc('logistics').get();
-        if (doc.exists) {
-            const data = doc.data();
-            if (document.getElementById('settingPerKm')) document.getElementById('settingPerKm').value = data.perKm || 20;
-            if (document.getElementById('settingPerKg')) document.getElementById('settingPerKg').value = data.perKg || 50;
-            if (document.getElementById('settingOuterCityDC')) document.getElementById('settingOuterCityDC').value = data.outerCityDC || 450;
-        }
-async function saveLogisticsSettings() {
-    const perKm = parseFloat(document.getElementById('settingPerKm').value) || 0;
-    const perKg = parseFloat(document.getElementById('settingPerKg').value) || 0;
-    const outerCityDC = parseFloat(document.getElementById('settingOuterCityDC').value) || 450;
-
-    async function loadAdminDashboard() {
+async function loadAdminDashboard() {
   const adminParcelTable = document.getElementById('adminParcelTable');
   if (!adminParcelTable) return;
 
@@ -224,8 +198,8 @@ async function saveLogisticsSettings() {
             }">${data.status || 'Pending'}</span>
           </td>
           <td class="p-3 text-center flex justify-center gap-1.5 flex-wrap">
-            <button onclick='openShippingSlipModal(${JSON.stringify(data).replace(/'/g, "&#39;")})' class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-2 py-1 rounded text-[10px] font-black shadow flex items-center gap-1">
-                <i class="fa-solid fa-print"></i> Slip
+            <button onclick='openShippingSlipModal(${JSON.stringify(data).replace(/'/g, "'")})' class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-2 py-1 rounded text-[10px] font-black shadow flex items-center gap-1">
+              <i class="fa-solid fa-print"></i> Slip
             </button>
             ${!data.approvedByAdmin ? `
               <button onclick="approveParcelToRider('${docId}', 'rider.k@primetraders.com', 'Rider Korangi Section')" class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded text-[10px] font-bold shadow">Approve -> Korangi</button>
@@ -250,7 +224,7 @@ async function approveParcelToRider(docId, riderEmail, riderName) {
       assignedRiderName: riderName
     });
     loadAdminStats();
-  } catch(e) {
+  } catch (e) {
     alert("Error approving parcel: " + e.message);
   }
 }
@@ -385,97 +359,98 @@ function closeCustomTrackModal() {
 }
 
 function openShippingSlipModal(parcelData) {
-    document.getElementById('slipShipperName').innerText = "PRIME TRADERS LOGISTICS";
-    document.getElementById('slipShipperAddress').innerText = "Main Office Karachi, Pakistan";
-    document.getElementById('slipShipperPhone').innerText = "0300-1234567";
+  document.getElementById('slipShipperName').innerText = "PRIME TRADERS LOGISTICS";
+  document.getElementById('slipShipperAddress').innerText = "Main Office Karachi, Pakistan";
+  document.getElementById('slipShipperPhone').innerText = "0300-1234567";
 
-    document.getElementById('slipCustName').innerText = parcelData.custName || 'N/A';
-    document.getElementById('slipCustPhone').innerText = parcelData.custPhone || 'N/A';
-    document.getElementById('slipCustAddress').innerText = parcelData.custAddress || 'N/A';
-    document.getElementById('slipTrackId').innerText = parcelData.trackId || 'PT-100000';
-    document.getElementById('slipCity').innerText = parcelData.custCity || 'Karachi';
-    document.getElementById('slipWeight').innerText = (parcelData.weightKg || 0.5) + ' Kg';
-    document.getElementById('slipCodAmount').innerText = 'PKR ' + (parcelData.totalCod || 0);
+  document.getElementById('slipCustName').innerText = parcelData.custName || 'N/A';
+  document.getElementById('slipCustPhone').innerText = parcelData.custPhone || 'N/A';
+  document.getElementById('slipCustAddress').innerText = parcelData.custAddress || 'N/A';
+  document.getElementById('slipTrackId').innerText = parcelData.trackId || 'PT-100000';
+  document.getElementById('slipCity').innerText = parcelData.custCity || 'Karachi';
+  document.getElementById('slipWeight').innerText = (parcelData.weightKg || 0.5) + ' Kg';
+  document.getElementById('slipCodAmount').innerText = 'PKR ' + (parcelData.totalCod || 0);
 
-    const dateStr = parcelData.createdAt?.toDate ? parcelData.createdAt.toDate().toLocaleDateString() : new Date().toLocaleDateString();
-    document.getElementById('slipDate').innerText = dateStr;
+  const dateStr = parcelData.createdAt?.toDate ? parcelData.createdAt.toDate().toLocaleDateString() : new Date().toLocaleDateString();
+  document.getElementById('slipDate').innerText = dateStr;
 
-    let itemsText = '';
-    if (parcelData.items && Array.isArray(parcelData.items)) {
-        itemsText = parcelData.items.map(i => `${i.title} (${i.selectedSize || 'Std'}, x${i.qty || 1})`).join(', ');
-    } else {
-        itemsText = parcelData.itemDetail || 'General E-Commerce Parcel';
-    }
-    document.getElementById('slipItemsDesc').innerText = itemsText;
+  let itemsText = '';
+  if (parcelData.items && Array.isArray(parcelData.items)) {
+    itemsText = parcelData.items.map(i => `${i.title} (${i.selectedSize || 'Std'}, x${i.qty || 1})`).join(', ');
+  } else {
+    itemsText = parcelData.itemDetail || 'General E-Commerce Parcel';
+  }
+  document.getElementById('slipItemsDesc').innerText = itemsText;
 
-    document.getElementById('shippingSlipModal').classList.remove('hidden');
+  document.getElementById('shippingSlipModal').classList.remove('hidden');
 }
 
 function closeShippingSlipModal() {
-    document.getElementById('shippingSlipModal').classList.add('hidden');
+  document.getElementById('shippingSlipModal').classList.add('hidden');
 }
 
 // Safe Original Alert Reference & Custom Modal Alert
 const originalAlert = window.alert;
 
 function showCustomAlert(title, message, type = 'success', callback = null) {
-    const modal = document.getElementById('customAlertModal');
-    if (!modal) {
-        if (originalAlert) originalAlert(message);
-        return;
+  const modal = document.getElementById('customAlertModal');
+  if (!modal) {
+    if (originalAlert) originalAlert(message);
+    return;
+  }
+
+  const titleEl = document.getElementById('customAlertTitle');
+  const msgEl = document.getElementById('customAlertMessage');
+  const iconEl = document.getElementById('customAlertIcon');
+  const btnEl = document.getElementById('customAlertBtn');
+
+  if (titleEl) titleEl.innerText = title || (type === 'success' ? 'SUCCESS' : 'ERROR!');
+  if (msgEl) msgEl.innerText = message || '';
+
+  if (type === 'success') {
+    if (titleEl) titleEl.className = "text-xl font-black uppercase tracking-wider text-emerald-600";
+    if (iconEl) {
+      iconEl.className = "flex justify-center text-emerald-500 text-5xl mb-2";
+      iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
     }
-
-    const titleEl = document.getElementById('customAlertTitle');
-    const msgEl = document.getElementById('customAlertMessage');
-    const iconEl = document.getElementById('customAlertIcon');
-    const btnEl = document.getElementById('customAlertBtn');
-
-    if (titleEl) titleEl.innerText = title || (type === 'success' ? 'SUCCESS' : 'ERROR!');
-    if (msgEl) msgEl.innerText = message || '';
-
-    if (type === 'success') {
-        if (titleEl) titleEl.className = "text-xl font-black uppercase tracking-wider text-emerald-600";
-        if (iconEl) {
-            iconEl.className = "flex justify-center text-emerald-500 text-5xl mb-2";
-            iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-        }
-        if (btnEl) btnEl.className = "w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl text-xs tracking-wider uppercase shadow-lg transition transform active:scale-95";
-    } else {
-        if (titleEl) titleEl.className = "text-xl font-black uppercase tracking-wider text-rose-600";
-        if (iconEl) {
-            iconEl.className = "flex justify-center text-rose-500 text-5xl mb-2";
-            iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
-        }
-        if (btnEl) btnEl.className = "w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-black rounded-xl text-xs tracking-wider uppercase shadow-lg transition transform active:scale-95";
+    if (btnEl) btnEl.className = "w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl text-xs tracking-wider uppercase shadow-lg transition transform active:scale-95";
+  } else {
+    if (titleEl) titleEl.className = "text-xl font-black uppercase tracking-wider text-rose-600";
+    if (iconEl) {
+      iconEl.className = "flex justify-center text-rose-500 text-5xl mb-2";
+      iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
     }
+    if (btnEl) btnEl.className = "w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-black rounded-xl text-xs tracking-wider uppercase shadow-lg transition transform active:scale-95";
+  }
 
-    if (btnEl) {
-        btnEl.onclick = function() {
-            closeCustomAlert();
-            if (typeof callback === 'function') callback();
-        };
-    }
+  if (btnEl) {
+    btnEl.onclick = function() {
+      closeCustomAlert();
+      if (typeof callback === 'function') callback();
+    };
+  }
 
-    modal.classList.remove('hidden');
+  modal.classList.remove('hidden');
 }
 
 function closeCustomAlert() {
-    const modal = document.getElementById('customAlertModal');
-    if (modal) modal.classList.add('hidden');
+  const modal = document.getElementById('customAlertModal');
+  if (modal) modal.classList.add('hidden');
 }
 
 window.alert = function(msg) {
-    let msgStr = String(msg || '');
-    let isError = msgStr.toLowerCase().includes('error') || msgStr.toLowerCase().includes('failed') || msgStr.toLowerCase().includes('enter');
-    showCustomAlert(isError ? "ERROR!" : "SUCCESS", msgStr, isError ? "error" : "success");
+  let msgStr = String(msg || '');
+  let isError = msgStr.toLowerCase().includes('error') || msgStr.toLowerCase().includes('failed') || msgStr.toLowerCase().includes('enter');
+  showCustomAlert(isError ? "ERROR!" : "SUCCESS", msgStr, isError ? "error" : "success");
 };
+
 function loadRiderDashboard() {
   const user = auth.currentUser;
   if (!user) return;
 
   const tableBody = document.getElementById('riderParcelTable');
   if (!tableBody) return;
-  
+
   // Real-time listener filter specifically for this logged-in rider
   db.collection('parcels')
     .where('assignedRiderEmail', '==', user.email)
@@ -494,7 +469,7 @@ function loadRiderDashboard() {
       snapshot.forEach((doc) => {
         const d = doc.data();
         const docId = doc.id;
-        
+
         if (d.status === 'Delivered') {
           deliveredCount++;
           totalCodCollected += (d.totalCod || 0);
@@ -527,6 +502,7 @@ function loadRiderDashboard() {
       if (document.getElementById('riderTotalCod')) document.getElementById('riderTotalCod').innerText = 'PKR ' + totalCodCollected;
     });
 }
+
 function normalizeFirestoreOrderToExpress(docId, data = {}) {
   const rawName = data.customerName || data.custName || 'N/A';
   const rawPhone = data.customerPhone || data.custPhone || '';
