@@ -1781,6 +1781,42 @@ function esc(str) { return String(str ?? "").split("&").join("&").split("<").joi
       populateSettingsForm();
       renderAll();
     })();
+    <script id="ptInjectSettingsDropshipBtn">
+(function () {
+  function attachDropshippingButton() {
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3"));
+    const settingsHeading = headings.find(
+      (el) => (el.textContent || "").trim() === "Settings Management"
+    );
+    if (!settingsHeading) return;
+
+    const headerRow = settingsHeading.parentElement;
+    if (!headerRow || headerRow.querySelector("#ptSettingsDropshipBtn")) return;
+
+    headerRow.style.display = "flex";
+    headerRow.style.alignItems = "center";
+    headerRow.style.justifyContent = "space-between";
+    headerRow.style.flexWrap = "wrap";
+    headerRow.style.gap = "12px";
+
+    const btn = document.createElement("a");
+    btn.id = "ptSettingsDropshipBtn";
+    btn.href = "admin-dropshipping.html?view=focus";
+    btn.innerHTML = '<i class="fa-solid fa-store"></i> Dropshipping Hub';
+    btn.style.cssText =
+      "display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;background:#2563eb;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;";
+
+    headerRow.appendChild(btn);
+  }
+
+  document.addEventListener("DOMContentLoaded", attachDropshippingButton);
+  document.addEventListener("click", () => setTimeout(attachDropshippingButton, 60));
+  new MutationObserver(attachDropshippingButton).observe(document.body || document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
   </script>
 
   <!-- Firebase SDKs & Script -->
