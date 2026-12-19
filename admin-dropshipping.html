@@ -6,24 +6,24 @@
     <title>Dropshipping Management Hub | Prime Traders</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
-            --bg-body: #020617;
-            --sidebar-bg: #0f172a;
-            --card-bg: #0f172a;
-            --surface-dark: #020617;
-            --border-color: #1e293b;
-            --accent-purple: #9333ea;
-            --accent-purple-soft: rgba(147, 51, 234, 0.18);
-            --accent-purple-border: rgba(168, 85, 247, 0.35);
-            --accent-purple-text: #c084fc;
-            --accent-amber: #f59e0b;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
+            --bg-body: #f4f6fb;
+            --sidebar-bg: #0b1f3a;
+            --card-bg: #ffffff;
+            --surface-soft: #f8fafc;
+            --table-header-bg: #0f294a;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-blue-soft: rgba(37, 99, 235, 0.12);
+            --accent-blue-border: rgba(37, 99, 235, 0.3);
+            --accent-amber: #d97706;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
         }
 
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -41,7 +41,7 @@
         aside {
             width: 256px;
             background-color: var(--sidebar-bg);
-            border-right: 1px solid var(--border-color);
+            border-right: 1px solid #1e3a5f;
             display: flex;
             flex-direction: column;
             position: fixed;
@@ -53,52 +53,47 @@
         }
 
         .sidebar-brand {
-            padding: 16px;
+            padding: 18px 16px;
             display: flex;
             align-items: center;
             gap: 12px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .brand-icon {
-            width: 36px;
-            height: 36px;
-            background: var(--accent-purple);
+            width: 38px;
+            height: 38px;
+            background: var(--accent-blue);
             color: #ffffff;
-            border-radius: 12px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            font-size: 18px;
         }
 
         .brand-title h2 {
             font-size: 14px;
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+            font-weight: 800;
             color: #ffffff;
-            line-height: 1;
+            line-height: 1.1;
         }
 
         .brand-title p {
-            font-size: 9px;
-            color: var(--accent-purple-text);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
+            font-size: 11px;
+            color: #93c5fd;
+            font-weight: 500;
             margin-top: 2px;
         }
 
         .menu-section {
-            padding: 16px 12px 8px 12px;
+            padding: 16px 16px 8px;
             font-size: 10px;
             text-transform: uppercase;
-            color: #64748b;
+            color: #94a3b8;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
         }
 
         .menu-list {
@@ -113,22 +108,21 @@
             padding: 10px 12px;
             color: #cbd5e1;
             text-decoration: none;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            border-radius: 12px;
-            transition: 0.2s;
+            border-radius: 10px;
+            transition: 0.15s ease;
             margin-bottom: 4px;
         }
 
         .menu-item a:hover {
-            background: var(--border-color);
+            background: rgba(255, 255, 255, 0.08);
             color: #ffffff;
         }
 
         .menu-item.active a {
-            background: var(--accent-purple-soft);
-            color: var(--accent-purple-text);
-            border: 1px solid var(--accent-purple-border);
+            background: var(--accent-blue);
+            color: #ffffff;
             font-weight: 700;
         }
 
@@ -136,8 +130,8 @@
         main {
             margin-left: 256px;
             flex: 1;
-            padding: 24px;
-            max-width: 1280px;
+            padding: 24px 28px;
+            max-width: 1320px;
         }
 
         .top-header-bar {
@@ -147,61 +141,40 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 20px 24px;
-            border-radius: 16px;
-            margin-bottom: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
             gap: 12px;
             flex-wrap: wrap;
         }
 
         .top-header-bar h1 {
-            font-size: 18px;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
         }
 
         .top-header-bar p {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--text-muted);
             margin-top: 4px;
-        }
-
-        .btn-live-web {
-            background: var(--accent-amber);
-            color: var(--bg-body);
-            text-decoration: none;
-            padding: 10px 16px;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35);
-        }
-
-        .btn-live-web:hover {
-            background: #d97706;
         }
 
         /* Central Products Pricing Section */
         .pricing-section-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         }
 
         .section-title-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 16px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
             border-bottom: 1px solid var(--border-color);
             gap: 12px;
             flex-wrap: wrap;
@@ -209,8 +182,8 @@
 
         .section-title-row h3 {
             font-size: 14px;
-            font-weight: 900;
-            color: var(--accent-amber);
+            font-weight: 800;
+            color: var(--table-header-bg);
             text-transform: uppercase;
             letter-spacing: 0.04em;
             display: flex;
@@ -219,10 +192,10 @@
         }
 
         .total-badge {
-            background: var(--surface-dark);
-            color: #f8fafc;
+            background: var(--surface-soft);
+            color: var(--text-main);
             padding: 6px 14px;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
             border: 1px solid var(--border-color);
@@ -240,56 +213,57 @@
         }
 
         th {
-            background: var(--surface-dark);
-            color: var(--text-muted);
+            background: var(--table-header-bg);
+            color: #ffffff;
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            padding: 12px 15px;
+            padding: 12px 14px;
             border-bottom: 1px solid var(--border-color);
         }
 
         td {
-            padding: 14px 15px;
+            padding: 13px 14px;
             border-bottom: 1px solid var(--border-color);
             font-size: 13px;
+            color: var(--text-main);
             vertical-align: middle;
         }
 
         tr:hover {
-            background: rgba(30, 41, 59, 0.45);
+            background: #f8fafc;
         }
 
         .price-input {
-            width: 120px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-            background: var(--surface-dark);
-            color: #ffffff;
+            width: 115px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
             font-weight: 700;
             font-size: 13px;
         }
 
         .price-input:focus {
-            border-color: var(--accent-purple-text);
+            border-color: var(--accent-blue);
             outline: none;
         }
 
         .btn-save-rate {
-            background: var(--accent-amber);
-            color: var(--bg-body);
+            background: var(--accent-blue);
+            color: #ffffff;
             border: none;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
             font-size: 12px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: 0.15s ease;
         }
 
         .btn-save-rate:hover {
-            background: #d97706;
+            background: #1d4ed8;
         }
 
         @media (max-width: 767px) {
@@ -311,18 +285,18 @@
             <div class="brand-icon">P</div>
             <div class="brand-title">
                 <h2>PRIME TRADERS</h2>
-                <p>Admin Panel</p>
+                <p>Logistics & Express</p>
             </div>
         </div>
 
         <div class="menu-section">Main Menu</div>
         <ul class="menu-list">
-            <li class="menu-item"><a href="admin.html"><i class="fas fa-home"></i> Dashboard Overview</a></li>
-            <li class="menu-item"><a href="admin.html"><i class="fas fa-shipping-fast"></i> Shipments & Tracking</a></li>
-            <li class="menu-item"><a href="admin.html"><i class="fas fa-users"></i> Active Users</a></li>
-            <li class="menu-item"><a href="admin.html"><i class="fas fa-trash-alt"></i> Deleted Archive</a></li>
-            <li class="menu-item"><a href="admin.html"><i class="fas fa-box-open"></i> Wholesaler Orders</a></li>
-            <li class="menu-item"><a href="admin.html"><i class="fas fa-graduation-cap"></i> E-Commerce Student Portal</a></li>
+            <li class="menu-item"><a href="admin.html"><i class="fas fa-home"></i> Overview</a></li>
+            <li class="menu-item"><a href="admin.html#orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li class="menu-item"><a href="admin.html#shipments"><i class="fas fa-shipping-fast"></i> Shipments</a></li>
+            <li class="menu-item"><a href="admin.html#agents"><i class="fas fa-users"></i> Agents</a></li>
+            <li class="menu-item"><a href="admin.html#reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li class="menu-item"><a href="admin.html#settings"><i class="fas fa-cog"></i> Settings</a></li>
             <li class="menu-item active"><a href="admin-dropshipping.html"><i class="fas fa-store"></i> Dropshipping Hub</a></li>
         </ul>
     </aside>
@@ -334,9 +308,6 @@
                 <h1>Dropshipping Management Hub</h1>
                 <p>Manage central wholesale products and customize individual dropshipping rates.</p>
             </div>
-            <a href="dropshipping.html" target="_blank" class="btn-live-web">
-                <i class="fas fa-external-link-alt"></i> Link to Dropshipping Web
-            </a>
         </div>
 
         <div class="pricing-section-card">
@@ -358,7 +329,7 @@
                     </thead>
                     <tbody id="dropshipAdminTableBody">
                         <tr>
-                            <td colspan="5" style="text-align: center; padding: 30px; color: #94a3b8;">
+                            <td colspan="5" style="text-align: center; padding: 30px; color: #64748b;">
                                 Loading Central Products from Database...
                             </td>
                         </tr>
@@ -370,442 +341,440 @@
 
     <script type="module" src="js/dropship-admin.js"></script>
     <style id="ptDropshipRateControlsStyle">
-  .pt-rate-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .pt-na-btn {
-    background: #1e293b;
-    color: #cbd5e1;
-    border: 1px solid #334155;
-    border-radius: 7px;
-    padding: 5px 8px;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    line-height: 1;
-    transition: 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .pt-na-btn:hover {
-    background: #334155;
-    color: #ffffff;
-  }
-
-  .pt-na-btn.is-na {
-    background: rgba(245, 158, 11, 0.18);
-    color: #fbbf24;
-    border-color: rgba(245, 158, 11, 0.45);
-  }
-</style>
-
-<script id="ptDropshipRateControlsScript">
-(function initDropshipRateEnhancements() {
-  const originalAlert = window.alert.bind(window);
-  window.alert = function (msg) {
-    const text = String(msg || "").toLowerCase();
-    const hasNa = Array.from(document.querySelectorAll("#dropshipAdminTableBody input")).some(
-      (i) => (i.value || "").trim().toUpperCase() === "N/A"
-    );
-    if (hasNa && (text.includes("valid amount") || text.includes("all rates"))) {
-      return;
-    }
-    return originalAlert(msg);
-  };
-
-  function renamePrimeRateHeader() {
-    document.querySelectorAll("th").forEach((th) => {
-      if ((th.textContent || "").trim().toLowerCase() === "prime rate") {
-        th.textContent = "OUR RATE";
-      }
-    });
-  }
-
-  function enhanceZeroRateInputs() {
-    const tbody = document.getElementById("dropshipAdminTableBody");
-    if (!tbody) return;
-
-    tbody.querySelectorAll("input").forEach((input) => {
-      if (input.dataset.ptEnhanced === "1") {
-        syncNaButtonState(input);
-        return;
-      }
-
-      input.dataset.ptEnhanced = "1";
-      if (input.type === "number") {
-        input.type = "text";
-        input.inputMode = "decimal";
-      }
-
-      const wrapper = document.createElement("span");
-      wrapper.className = "pt-rate-wrap";
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pt-na-btn";
-      btn.textContent = "N/A";
-
-      const btnId = "pt_na_" + Math.random().toString(36).slice(2, 8);
-      btn.id = btnId;
-      input.dataset.ptNaBtnId = btnId;
-
-      input.parentNode.insertBefore(wrapper, input);
-      wrapper.appendChild(input);
-      wrapper.appendChild(btn);
-
-      btn.addEventListener("click", () => {
-        const isNa = (input.value || "").trim().toUpperCase() === "N/A";
-        input.value = isNa ? "0" : "N/A";
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-        input.dispatchEvent(new Event("change", { bubbles: true }));
-        syncNaButtonState(input);
-      });
-
-      input.addEventListener("input", () => syncNaButtonState(input));
-      syncNaButtonState(input);
-    });
-  }
-
-  function syncNaButtonState(input) {
-    const btn = input.dataset.ptNaBtnId ? document.getElementById(input.dataset.ptNaBtnId) : null;
-    if (!btn) return;
-    const val = (input.value || "").trim().toUpperCase();
-    btn.classList.toggle("is-na", val === "N/A");
-    btn.style.display = (val === "" || val === "0" || val === "N/A") ? "inline-flex" : "none";
-  }
-
-  document.addEventListener("click", (e) => {
-    const saveBtn = e.target.closest("button");
-    if (!saveBtn || !(saveBtn.textContent || "").toLowerCase().includes("save")) return;
-
-    const scope = saveBtn.closest("tr") || document.getElementById("dropshipAdminTableBody") || document;
-    const naInputs = Array.from(scope.querySelectorAll("input")).filter(
-      (inp) => (inp.value || "").trim().toUpperCase() === "N/A"
-    );
-    if (!naInputs.length) return;
-
-    naInputs.forEach((inp) => {
-      inp.dataset.ptWasNa = "1";
-      inp.value = "0";
-      inp.dispatchEvent(new Event("input", { bubbles: true }));
-      inp.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-
-    setTimeout(() => {
-      naInputs.forEach((inp) => {
-        if (inp.dataset.ptWasNa === "1") {
-          inp.value = "N/A";
-          delete inp.dataset.ptWasNa;
-          syncNaButtonState(inp);
+        .pt-rate-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-      });
-    }, 200);
-  }, true);
 
-  document.addEventListener("DOMContentLoaded", () => {
-    renamePrimeRateHeader();
-    enhanceZeroRateInputs();
-    const tbody = document.getElementById("dropshipAdminTableBody");
-    if (tbody) {
-      new MutationObserver(() => {
-        renamePrimeRateHeader();
-        enhanceZeroRateInputs();
-      }).observe(tbody, { childList: true, subtree: true });
-    }
-  });
-})();
-</script>
-    <script type="module" id="primeTradersSectionsBackupModule">
-  const SECTION_CONFIGS = [
-    {
-      key: "expense_sheet",
-      label: "Expense Sheet",
-      match: /^expensive sheet/i,
-      cleanNum: (v) => Number(String(v || 0).replace(/[^0-9.-]/g, "")) || 0,
-      mapRow: (cells) => ({
-        date: cells[0] || "",
-        category: cells[1] || "",
-        notes: cells[2] === "-" ? "" : (cells[2] || ""),
-        amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0
-      }),
-      normalizeImport: (r) => ({
-        date: String(r.date || r.Date || "").trim(),
-        category: String(r.category || r.Category || r.item || r.Item || "").trim(),
-        notes: String(r.notes || r.Notes || r.detail || "").trim(),
-        amount: Number(String(r.amount ?? r.Amount ?? 0).replace(/[^0-9.-]/g, "")) || 0
-      })
-    },
-    {
-      key: "saving_cost",
-      label: "Saving Cost",
-      match: /^prime traders project saving cost/i,
-      mapRow: (cells) => ({
-        sr: cells[0] || "",
-        date: cells[1] || "",
-        item: cells[2] || "",
-        amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
-        categoryType: cells[4] || ""
-      }),
-      normalizeImport: (r) => ({
-        date: String(r.date || r.Date || "").trim(),
-        item: String(r.item || r.Item || r.description || r["Item of Description"] || "").trim(),
-        amount: Number(String(r.amount ?? r.Amount ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        categoryType: String(r.categoryType || r.CategoryType || r["Category Type"] || r.category || "").trim()
-      })
-    },
-    {
-      key: "investment",
-      label: "Investment",
-      match: /^prime traders investment/i,
-      mapRow: (cells) => ({
-        sr: cells[0] || "",
-        item: cells[1] || "",
-        amount: Number(String(cells[2] || 0).replace(/[^0-9.-]/g, "")) || 0,
-        remark: cells[3] || ""
-      }),
-      normalizeImport: (r) => ({
-        item: String(r.item || r.Item || r["Item Description"] || r.title || "").trim(),
-        amount: Number(String(r.amount ?? r.Amount ?? r["Approx Amount"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        remark: String(r.remark || r.Remark || r.notes || "").trim()
-      })
-    },
-    {
-      key: "return_amount",
-      label: "Return Amount",
-      match: /^return amount$/i,
-      mapRow: (cells) => ({
-        sr: cells[0] || "",
-        date: cells[1] || "",
-        particularName: cells[2] || "",
-        amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
-        reason: cells[4] || "",
-        returnDate: cells[5] || ""
-      }),
-      normalizeImport: (r) => ({
-        date: String(r.date || r.Date || "").trim(),
-        particularName: String(r.particularName || r["Particular Name"] || r.name || "").trim(),
-        amount: Number(String(r.amount ?? r.Amount ?? r["Cost Amount"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        reason: String(r.reason || r.Reason || "").trim(),
-        returnDate: String(r.returnDate || r["Return Date"] || "").trim()
-      })
-    },
-    {
-      key: "dropshipping_rates",
-      label: "Dropshipping Hub",
-      match: /central products & dropship pricing/i,
-      mapRow: (cells) => {
-        const titleLines = String(cells[1] || "").split("\n").map((s) => s.trim()).filter(Boolean);
-        return {
-          title: titleLines[0] || "",
-          category: titleLines[1] || "",
-          mainRate: Number(String(cells[2] || 0).replace(/[^0-9.-]/g, "")) || 0,
-          hhcRate: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
-          oshiRate: Number(String(cells[4] || 0).replace(/[^0-9.-]/g, "")) || 0,
-          markazRate: Number(String(cells[5] || 0).replace(/[^0-9.-]/g, "")) || 0,
-          ourRate: Number(String(cells[6] || 0).replace(/[^0-9.-]/g, "")) || 0
-        };
-      },
-      normalizeImport: (r) => ({
-        title: String(r.title || r.Title || r.name || "").trim(),
-        category: String(r.category || r.Category || "").trim(),
-        mainRate: Number(String(r.mainRate ?? r.price ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        hhcRate: Number(String(r.hhcRate ?? r["HHC RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        oshiRate: Number(String(r.oshiRate ?? r["OSHI RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        markazRate: Number(String(r.markazRate ?? r["MARKAZ RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
-        ourRate: Number(String(r.ourRate ?? r["OUR RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0
-      })
-    }
-  ];
+        .pt-na-btn {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1;
+            transition: 0.15s ease;
+            white-space: nowrap;
+        }
 
-  async function loadSheetJs() {
-    if (window.XLSX) return window.XLSX;
-    await new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
-      s.onload = resolve;
-      s.onerror = () => reject(new Error("XLSX library load nahi ho saki."));
-      document.head.appendChild(s);
-    });
-    return window.XLSX;
-  }
+        .pt-na-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
 
-  function isVisible(el) {
-    if (!el) return false;
-    const r = el.getBoundingClientRect();
-    const st = window.getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && st.display !== "none" && st.visibility !== "hidden";
-  }
+        .pt-na-btn.is-na {
+            background: rgba(217, 119, 6, 0.14);
+            color: #b45309;
+            border-color: rgba(217, 119, 6, 0.45);
+        }
+    </style>
 
-  function findActiveSection() {
-    const candidates = Array.from(document.querySelectorAll("h1, h2, h3, h4, div, span")).filter(
-      (el) => el.children.length === 0 && isVisible(el)
-    );
-    for (const cfg of SECTION_CONFIGS) {
-      const heading = candidates.find((el) => cfg.match.test((el.textContent || "").trim()));
-      if (heading) return { cfg, heading };
-    }
-    return null;
-  }
-
-  function extractTableRows(heading, cfg) {
-    let container = heading.parentElement;
-    for (let i = 0; i < 5 && container; i++) {
-      const table = container.querySelector("table");
-      if (table && isVisible(table)) {
-        return Array.from(table.querySelectorAll("tbody tr"))
-          .map((tr) => {
-            const cells = Array.from(tr.querySelectorAll("td")).map((td) => {
-              const inp = td.querySelector("input");
-              return inp ? inp.value.trim() : (td.innerText || td.textContent || "").trim();
-            });
-            // Aakhri Action cell (Edit/Delete/Save Rates) ko ignore karein
-            if (cells.length > 1 && /^(edit|delete|save rates)/i.test(cells[cells.length - 1])) {
-              cells.pop();
+    <script id="ptDropshipRateControlsScript">
+    (function initDropshipRateEnhancements() {
+        const originalAlert = window.alert.bind(window);
+        window.alert = function (msg) {
+            const text = String(msg || "").toLowerCase();
+            const hasNa = Array.from(document.querySelectorAll("#dropshipAdminTableBody input")).some(
+                (i) => (i.value || "").trim().toUpperCase() === "N/A"
+            );
+            if (hasNa && (text.includes("valid amount") || text.includes("all rates"))) {
+                return;
             }
-            return cfg.mapRow(cells);
-          })
-          .filter((row) => Object.values(row).some((v) => String(v).trim() !== ""));
-      }
-      container = container.parentElement;
-    }
-    return [];
-  }
+            return originalAlert(msg);
+        };
 
-  async function parseImportedRows(file, cfg) {
-    const name = (file.name || "").toLowerCase();
-    let raw = [];
-    if (name.endsWith(".xlsx") || name.endsWith(".xls") || name.endsWith(".csv")) {
-      const XLSX = await loadSheetJs();
-      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
-      const sheet = wb.Sheets[wb.SheetNames[0]];
-      raw = XLSX.utils.sheet_to_json(sheet, { defval: "" });
-    } else {
-      const parsed = JSON.parse(await file.text());
-      raw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : (parsed.data || []));
-    }
-    return raw.map(cfg.normalizeImport).filter((item) => Object.values(item).some((v) => String(v).trim() !== ""));
-  }
-
-  function downloadJson(filename, payload) {
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  function ensureControls() {
-    let bar = document.getElementById("primeSectionsBackupBar");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "primeSectionsBackupBar";
-      bar.style.cssText = "display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;";
-
-      const exportBtn = document.createElement("button");
-      exportBtn.type = "button";
-      exportBtn.id = "primeExportSectionBtn";
-      exportBtn.textContent = "Export JSON";
-      exportBtn.style.cssText =
-        "background:#0284c7;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;";
-
-      const importBtn = document.createElement("button");
-      importBtn.type = "button";
-      importBtn.id = "primeImportSectionBtn";
-      importBtn.textContent = "Import Data";
-      importBtn.style.cssText =
-        "background:#f59e0b;color:#0f172a;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;";
-
-      const fileInput = document.createElement("input");
-      fileInput.type = "file";
-      fileInput.id = "primeImportSectionInput";
-      fileInput.accept = ".json,.xlsx,.xls,.csv,application/json";
-      fileInput.style.display = "none";
-
-      exportBtn.addEventListener("click", () => {
-        const active = findActiveSection();
-        if (!active) return alert("Koi active section nahi mila.");
-        const rows = extractTableRows(active.heading, active.cfg);
-        if (!rows.length) return alert(`${active.cfg.label} mein export karne ke liye rows nahi mile.`);
-        const dateStr = new Date().toISOString().slice(0, 10);
-        downloadJson(`${active.cfg.key}-${dateStr}.json`, {
-          section: active.cfg.key,
-          label: active.cfg.label,
-          exportedAt: new Date().toISOString(),
-          totalRecords: rows.length,
-          records: rows
-        });
-      });
-
-      importBtn.addEventListener("click", () => fileInput.click());
-
-      fileInput.addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const active = findActiveSection();
-        if (!active) return alert("Pehle target section kholein.");
-        try {
-          const items = await parseImportedRows(file, active.cfg);
-          if (!items.length) return alert("File mein valid records nahi mile.");
-          // Parsed normalized data ka JSON backup / preview download ya custom hook ke liye dispatch
-          window.dispatchEvent(
-            new CustomEvent("prime:section-data-imported", {
-              detail: { sectionKey: active.cfg.key, label: active.cfg.label, items }
-            })
-          );
-          downloadJson(`${active.cfg.key}-normalized-import.json`, {
-            section: active.cfg.key,
-            importedFrom: file.name,
-            totalRecords: items.length,
-            records: items
-          });
-          alert(`${items.length} records (${active.cfg.label}) ke mutabiq clean/normalized ho gaye hain.`);
-        } catch (err) {
-          alert("Import error: " + err.message);
-        } finally {
-          fileInput.value = "";
+        function renamePrimeRateHeader() {
+            document.querySelectorAll("th").forEach((th) => {
+                if ((th.textContent || "").trim().toLowerCase() === "prime rate") {
+                    th.textContent = "OUR RATE";
+                }
+            });
         }
-      });
 
-      bar.appendChild(exportBtn);
-      bar.appendChild(importBtn);
-      bar.appendChild(fileInput);
+        function enhanceZeroRateInputs() {
+            const tbody = document.getElementById("dropshipAdminTableBody");
+            if (!tbody) return;
+
+            tbody.querySelectorAll("input").forEach((input) => {
+                if (input.dataset.ptEnhanced === "1") {
+                    syncNaButtonState(input);
+                    return;
+                }
+
+                input.dataset.ptEnhanced = "1";
+                if (input.type === "number") {
+                    input.type = "text";
+                    input.inputMode = "decimal";
+                }
+
+                const wrapper = document.createElement("span");
+                wrapper.className = "pt-rate-wrap";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "pt-na-btn";
+                btn.textContent = "N/A";
+
+                const btnId = "pt_na_" + Math.random().toString(36).slice(2, 8);
+                btn.id = btnId;
+                input.dataset.ptNaBtnId = btnId;
+
+                input.parentNode.insertBefore(wrapper, input);
+                wrapper.appendChild(input);
+                wrapper.appendChild(btn);
+
+                btn.addEventListener("click", () => {
+                    const isNa = (input.value || "").trim().toUpperCase() === "N/A";
+                    input.value = isNa ? "0" : "N/A";
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                    input.dispatchEvent(new Event("change", { bubbles: true }));
+                    syncNaButtonState(input);
+                });
+
+                input.addEventListener("input", () => syncNaButtonState(input));
+                syncNaButtonState(input);
+            });
+        }
+
+        function syncNaButtonState(input) {
+            const btn = input.dataset.ptNaBtnId ? document.getElementById(input.dataset.ptNaBtnId) : null;
+            if (!btn) return;
+            const val = (input.value || "").trim().toUpperCase();
+            btn.classList.toggle("is-na", val === "N/A");
+            btn.style.display = (val === "" || val === "0" || val === "N/A") ? "inline-flex" : "none";
+        }
+
+        document.addEventListener("click", (e) => {
+            const saveBtn = e.target.closest("button");
+            if (!saveBtn || !(saveBtn.textContent || "").toLowerCase().includes("save")) return;
+
+            const scope = saveBtn.closest("tr") || document.getElementById("dropshipAdminTableBody") || document;
+            const naInputs = Array.from(scope.querySelectorAll("input")).filter(
+                (inp) => (inp.value || "").trim().toUpperCase() === "N/A"
+            );
+            if (!naInputs.length) return;
+
+            naInputs.forEach((inp) => {
+                inp.dataset.ptWasNa = "1";
+                inp.value = "0";
+                inp.dispatchEvent(new Event("input", { bubbles: true }));
+                inp.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+
+            setTimeout(() => {
+                naInputs.forEach((inp) => {
+                    if (inp.dataset.ptWasNa === "1") {
+                        inp.value = "N/A";
+                        delete inp.dataset.ptWasNa;
+                        syncNaButtonState(inp);
+                    }
+                });
+            }, 200);
+        }, true);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renamePrimeRateHeader();
+            enhanceZeroRateInputs();
+            const tbody = document.getElementById("dropshipAdminTableBody");
+            if (tbody) {
+                new MutationObserver(() => {
+                    renamePrimeRateHeader();
+                    enhanceZeroRateInputs();
+                }).observe(tbody, { childList: true, subtree: true });
+            }
+        });
+    })();
+    </script>
+
+    <script type="module" id="primeTradersSectionsBackupModule">
+    const SECTION_CONFIGS = [
+        {
+            key: "expense_sheet",
+            label: "Expense Sheet",
+            match: /^expensive sheet/i,
+            mapRow: (cells) => ({
+                date: cells[0] || "",
+                category: cells[1] || "",
+                notes: cells[2] === "-" ? "" : (cells[2] || ""),
+                amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0
+            }),
+            normalizeImport: (r) => ({
+                date: String(r.date || r.Date || "").trim(),
+                category: String(r.category || r.Category || r.item || r.Item || "").trim(),
+                notes: String(r.notes || r.Notes || r.detail || "").trim(),
+                amount: Number(String(r.amount ?? r.Amount ?? 0).replace(/[^0-9.-]/g, "")) || 0
+            })
+        },
+        {
+            key: "saving_cost",
+            label: "Saving Cost",
+            match: /^prime traders project saving cost/i,
+            mapRow: (cells) => ({
+                sr: cells[0] || "",
+                date: cells[1] || "",
+                item: cells[2] || "",
+                amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                categoryType: cells[4] || ""
+            }),
+            normalizeImport: (r) => ({
+                date: String(r.date || r.Date || "").trim(),
+                item: String(r.item || r.Item || r.description || r["Item of Description"] || "").trim(),
+                amount: Number(String(r.amount ?? r.Amount ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                categoryType: String(r.categoryType || r.CategoryType || r["Category Type"] || r.category || "").trim()
+            })
+        },
+        {
+            key: "investment",
+            label: "Investment",
+            match: /^prime traders investment/i,
+            mapRow: (cells) => ({
+                sr: cells[0] || "",
+                item: cells[1] || "",
+                amount: Number(String(cells[2] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                remark: cells[3] || ""
+            }),
+            normalizeImport: (r) => ({
+                item: String(r.item || r.Item || r["Item Description"] || r.title || "").trim(),
+                amount: Number(String(r.amount ?? r.Amount ?? r["Approx Amount"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                remark: String(r.remark || r.Remark || r.notes || "").trim()
+            })
+        },
+        {
+            key: "return_amount",
+            label: "Return Amount",
+            match: /^return amount$/i,
+            mapRow: (cells) => ({
+                sr: cells[0] || "",
+                date: cells[1] || "",
+                particularName: cells[2] || "",
+                amount: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                reason: cells[4] || "",
+                returnDate: cells[5] || ""
+            }),
+            normalizeImport: (r) => ({
+                date: String(r.date || r.Date || "").trim(),
+                particularName: String(r.particularName || r["Particular Name"] || r.name || "").trim(),
+                amount: Number(String(r.amount ?? r.Amount ?? r["Cost Amount"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                reason: String(r.reason || r.Reason || "").trim(),
+                returnDate: String(r.returnDate || r["Return Date"] || "").trim()
+            })
+        },
+        {
+            key: "dropshipping_rates",
+            label: "Dropshipping Hub",
+            match: /central products & dropship pricing/i,
+            mapRow: (cells) => {
+                const titleLines = String(cells[1] || "").split("\n").map((s) => s.trim()).filter(Boolean);
+                return {
+                    title: titleLines[0] || "",
+                    category: titleLines[1] || "",
+                    mainRate: Number(String(cells[2] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                    hhcRate: Number(String(cells[3] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                    oshiRate: Number(String(cells[4] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                    markazRate: Number(String(cells[5] || 0).replace(/[^0-9.-]/g, "")) || 0,
+                    ourRate: Number(String(cells[6] || 0).replace(/[^0-9.-]/g, "")) || 0
+                };
+            },
+            normalizeImport: (r) => ({
+                title: String(r.title || r.Title || r.name || "").trim(),
+                category: String(r.category || r.Category || "").trim(),
+                mainRate: Number(String(r.mainRate ?? r.price ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                hhcRate: Number(String(r.hhcRate ?? r["HHC RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                oshiRate: Number(String(r.oshiRate ?? r["OSHI RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                markazRate: Number(String(r.markazRate ?? r["MARKAZ RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0,
+                ourRate: Number(String(r.ourRate ?? r["OUR RATE"] ?? 0).replace(/[^0-9.-]/g, "")) || 0
+            })
+        }
+    ];
+
+    async function loadSheetJs() {
+        if (window.XLSX) return window.XLSX;
+        await new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+            s.onload = resolve;
+            s.onerror = () => reject(new Error("XLSX library load nahi ho saki."));
+            document.head.appendChild(s);
+        });
+        return window.XLSX;
     }
 
-    const active = findActiveSection();
-    if (!active) {
-      bar.style.display = "none";
-      return;
+    function isVisible(el) {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        const st = window.getComputedStyle(el);
+        return r.width > 0 && r.height > 0 && st.display !== "none" && st.visibility !== "hidden";
     }
 
-    const headerRow = active.heading.parentElement;
-    if (!headerRow) return;
-    headerRow.style.display = "flex";
-    headerRow.style.alignItems = "center";
-    headerRow.style.justifyContent = "space-between";
-    headerRow.style.flexWrap = "wrap";
-    headerRow.style.gap = "10px";
-
-    if (bar.parentElement !== headerRow) {
-      headerRow.appendChild(bar);
+    function findActiveSection() {
+        const candidates = Array.from(document.querySelectorAll("h1, h2, h3, h4, div, span")).filter(
+            (el) => el.children.length === 0 && isVisible(el)
+        );
+        for (const cfg of SECTION_CONFIGS) {
+            const heading = candidates.find((el) => cfg.match.test((el.textContent || "").trim()));
+            if (heading) return { cfg, heading };
+        }
+        return null;
     }
-    bar.style.display = "inline-flex";
-  }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    ensureControls();
-    document.addEventListener("click", () => setTimeout(ensureControls, 80));
-  });
-  if (document.readyState !== "loading") {
-    ensureControls();
-    document.addEventListener("click", () => setTimeout(ensureControls, 80));
-  }
-</script>
- </body>
+    function extractTableRows(heading, cfg) {
+        let container = heading.parentElement;
+        for (let i = 0; i < 5 && container; i++) {
+            const table = container.querySelector("table");
+            if (table && isVisible(table)) {
+                return Array.from(table.querySelectorAll("tbody tr"))
+                    .map((tr) => {
+                        const cells = Array.from(tr.querySelectorAll("td")).map((td) => {
+                            const inp = td.querySelector("input");
+                            return inp ? inp.value.trim() : (td.innerText || td.textContent || "").trim();
+                        });
+                        if (cells.length > 1 && /^(edit|delete|save rates)/i.test(cells[cells.length - 1])) {
+                            cells.pop();
+                        }
+                        return cfg.mapRow(cells);
+                    })
+                    .filter((row) => Object.values(row).some((v) => String(v).trim() !== ""));
+            }
+            container = container.parentElement;
+        }
+        return [];
+    }
+
+    async function parseImportedRows(file, cfg) {
+        const name = (file.name || "").toLowerCase();
+        let raw = [];
+        if (name.endsWith(".xlsx") || name.endsWith(".xls") || name.endsWith(".csv")) {
+            const XLSX = await loadSheetJs();
+            const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            raw = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+        } else {
+            const parsed = JSON.parse(await file.text());
+            raw = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : (parsed.data || []));
+        }
+        return raw.map(cfg.normalizeImport).filter((item) => Object.values(item).some((v) => String(v).trim() !== ""));
+    }
+
+    function downloadJson(filename, payload) {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    }
+
+    function ensureControls() {
+        let bar = document.getElementById("primeSectionsBackupBar");
+        if (!bar) {
+            bar = document.createElement("div");
+            bar.id = "primeSectionsBackupBar";
+            bar.style.cssText = "display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;";
+
+            const exportBtn = document.createElement("button");
+            exportBtn.type = "button";
+            exportBtn.id = "primeExportSectionBtn";
+            exportBtn.textContent = "Export JSON";
+            exportBtn.style.cssText =
+                "background:#0284c7;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;";
+
+            const importBtn = document.createElement("button");
+            importBtn.type = "button";
+            importBtn.id = "primeImportSectionBtn";
+            importBtn.textContent = "Import Data";
+            importBtn.style.cssText =
+                "background:#f59e0b;color:#0f172a;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;";
+
+            const fileInput = document.createElement("input");
+            fileInput.type = "file";
+            fileInput.id = "primeImportSectionInput";
+            fileInput.accept = ".json,.xlsx,.xls,.csv,application/json";
+            fileInput.style.display = "none";
+
+            exportBtn.addEventListener("click", () => {
+                const active = findActiveSection();
+                if (!active) return alert("Koi active section nahi mila.");
+                const rows = extractTableRows(active.heading, active.cfg);
+                if (!rows.length) return alert(`${active.cfg.label} mein export karne ke liye rows nahi mile.`);
+                const dateStr = new Date().toISOString().slice(0, 10);
+                downloadJson(`${active.cfg.key}-${dateStr}.json`, {
+                    section: active.cfg.key,
+                    label: active.cfg.label,
+                    exportedAt: new Date().toISOString(),
+                    totalRecords: rows.length,
+                    records: rows
+                });
+            });
+
+            importBtn.addEventListener("click", () => fileInput.click());
+
+            fileInput.addEventListener("change", async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const active = findActiveSection();
+                if (!active) return alert("Pehle target section kholein.");
+                try {
+                    const items = await parseImportedRows(file, active.cfg);
+                    if (!items.length) return alert("File mein valid records nahi mile.");
+                    window.dispatchEvent(
+                        new CustomEvent("prime:section-data-imported", {
+                            detail: { sectionKey: active.cfg.key, label: active.cfg.label, items }
+                        })
+                    );
+                    downloadJson(`${active.cfg.key}-normalized-import.json`, {
+                        section: active.cfg.key,
+                        importedFrom: file.name,
+                        totalRecords: items.length,
+                        records: items
+                    });
+                    alert(`${items.length} records (${active.cfg.label}) ke mutabiq clean/normalized ho gaye hain.`);
+                } catch (err) {
+                    alert("Import error: " + err.message);
+                } finally {
+                    fileInput.value = "";
+                }
+            });
+
+            bar.appendChild(exportBtn);
+            bar.appendChild(importBtn);
+            bar.appendChild(fileInput);
+        }
+
+        const active = findActiveSection();
+        if (!active) {
+            bar.style.display = "none";
+            return;
+        }
+
+        const headerRow = active.heading.parentElement;
+        if (!headerRow) return;
+        headerRow.style.display = "flex";
+        headerRow.style.alignItems = "center";
+        headerRow.style.justifyContent = "space-between";
+        headerRow.style.flexWrap = "wrap";
+        headerRow.style.gap = "10px";
+
+        if (bar.parentElement !== headerRow) {
+            headerRow.appendChild(bar);
+        }
+        bar.style.display = "inline-flex";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        ensureControls();
+        document.addEventListener("click", () => setTimeout(ensureControls, 80));
+    });
+    if (document.readyState !== "loading") {
+        ensureControls();
+        document.addEventListener("click", () => setTimeout(ensureControls, 80));
+    }
+    </script>
+</body>
 </html>
