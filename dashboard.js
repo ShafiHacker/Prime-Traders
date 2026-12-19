@@ -169,92 +169,6 @@ async function restoreUser(uid) {
   }
 }
 
-// KM-Based DC Rates Setting Functions
-async function openKmSettingsModal() {
-    document.getElementById('kmSettingsModal').classList.remove('hidden');
-    await loadKmSettingsFromFirebase();
-}
-
-function closeKmSettingsModal() {
-    document.getElementById('kmSettingsModal').classList.add('hidden');
-}
-
-async function loadKmSettingsFromFirebase() {
-    try {
-        const doc = await db.collection('settings').doc('km_dc_rates').get();
-        let rate = 11;
-        if (doc.exists && doc.data().perKmRate) {
-            rate = doc.data().perKmRate;
-        }
-        if (document.getElementById('globalPerKmRate')) {
-            document.getElementById('globalPerKmRate').value = rate;
-        }
-        renderKmTable(rate);
-    } catch (e) {
-        renderKmTable(11);
-    }
-}
-
-function renderKmTable(rate) {
-    const tbody = document.getElementById('kmSettingsTableBody');
-    if (!tbody) return;
-
-    let html = '';
-    karachiAreasData.forEach(item => {
-        let dcCharged = item.km * rate;
-        html += `
-            <tr class="border-b border-slate-800 text-xs">
-                <td class="p-3 text-slate-400">${item.sNo}</td>
-                <td class="p-3 font-bold text-white">${item.area}</td>
-                <td class="p-3 text-amber-400">${item.km} km</td>
-                <td class="p-3 text-slate-300 font-bold">${rate}</td>
-                <td class="p-3 text-right font-black text-emerald-400">PKR ${dcCharged}</td>
-            </tr>
-        `;
-    });
-    tbody.innerHTML = html;
-}
-
-function recalculateAllKmCharges() {
-    const rate = parseFloat(document.getElementById('globalPerKmRate').value) || 11;
-    renderKmTable(rate);
-}
-
-async function saveKmSettingsToFirebase() {
-    const rate = parseFloat(document.getElementById('globalPerKmRate').value) || 11;
-    try {
-        await db.collection('settings').doc('km_dc_rates').set({
-            perKmRate: rate,
-            areas: karachiAreasData,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        alert("KM-based DC rates successfully save ho gaye hain! 🎉");
-        closeKmSettingsModal();
-    } catch (e) {
-        alert("Error saving rates: " + e.message);
-    }
-}
-
-async function autoDetectDCByAddress(enteredAddressOrArea) {
-    try {
-        const doc = await db.collection('settings').doc('km_dc_rates').get();
-        let rate = 11;
-        let areas = karachiAreasData;
-        if (doc.exists) {
-            rate = doc.data().perKmRate || 11;
-            areas = doc.data().areas || karachiAreasData;
-        }
-
-        let matchedDC = 250;
-        let lowerInput = enteredAddressOrArea.toLowerCase();
-
-        for (let item of areas) {
-            if (lowerInput.includes(item.area.toLowerCase())) {
-                matchedDC = item.km * rate;
-                break;
-            }
-        }
-
         const delChargesInput = document.getElementById('delCharges');
         if (delChargesInput) {
             delChargesInput.value = matchedDC;
@@ -274,74 +188,12 @@ async function loadLogisticsSettings() {
             if (document.getElementById('settingPerKg')) document.getElementById('settingPerKg').value = data.perKg || 50;
             if (document.getElementById('settingOuterCityDC')) document.getElementById('settingOuterCityDC').value = data.outerCityDC || 450;
         }
-
-        const petrolDoc = await db.collection('settings').doc('petrol_rate').get();
-        if (petrolDoc.exists) {
-            const pData = petrolDoc.data();
-            if (document.getElementById('settingPetrolRate')) document.getElementById('settingPetrolRate').value = pData.rate || 0;
-            if (document.getElementById('displayLivePetrolRate')) document.getElementById('displayLivePetrolRate').innerText = 'PKR ' + (pData.rate || 0) + ' / Liter';
-        }
-    } catch (e) {
-        console.error("Error loading logistics settings:", e);
-    }
-}
-
 async function saveLogisticsSettings() {
     const perKm = parseFloat(document.getElementById('settingPerKm').value) || 0;
     const perKg = parseFloat(document.getElementById('settingPerKg').value) || 0;
     const outerCityDC = parseFloat(document.getElementById('settingOuterCityDC').value) || 450;
 
-    try {
-        await db.collection('settings').doc('logistics').set({
-            perKm,
-            perKg,
-            outerCityDC,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        alert("Logistics Rates Saved Successfully! 🚚");
-    } catch (err) {
-        alert("Error saving settings: " + err.message);
-    }
-async function downloadOldRatesReport() {
-    const startDate = document.getElementById('rateStartDate').value;
-    const endDate = document.getElementById('rateEndDate').value;
-
-    if (!startDate || !endDate) {
-        alert("Baraye meherbani Start Date aur End Date dono select karein!");
-        return;
-    }
-
-    try {
-        const snapshot = await db.collection('petrol_history')
-            .where('date', '>=', startDate)
-            .where('date', '<=', endDate)
-            .get();
-
-        if (snapshot.empty) {
-            alert("Is date range mein koi record nahi mila.");
-            return;
-        }
-
-        let csvContent = "data:text/csv;charset=utf-8,Date,Petrol Rate (PKR)\n";
-        snapshot.forEach(doc => {
-            const d = doc.data();
-            csvContent += `${d.date},${d.rate}\n`;
-        });
-
-        const encodedUri = encodeURI(csvContent);
-        const link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `petrol_rates_${startDate}_to_${endDate}.csv`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-    } catch (e) {
-        alert("Error downloading report: " + e.message);
-    }
-}
-
-async function loadAdminDashboard() {
+    async function loadAdminDashboard() {
   const adminParcelTable = document.getElementById('adminParcelTable');
   if (!adminParcelTable) return;
 
