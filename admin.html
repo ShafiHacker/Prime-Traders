@@ -1781,7 +1781,13 @@ function esc(str) { return String(str ?? "").split("&").join("&").split("<").joi
       populateSettingsForm();
       renderAll();
     })();
-    <script id="ptInjectSettingsDropshipBtn">
+    
+  <!-- Firebase SDKs & Script -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="dashboard.js?v=25.0"></script>
+  <script id="ptInjectSettingsDropshipBtn">
 (function () {
   function attachDropshippingButton() {
     const headings = Array.from(document.querySelectorAll("h1, h2, h3"));
@@ -1817,12 +1823,5 @@ function esc(str) { return String(str ?? "").split("&").join("&").split("<").joi
   });
 })();
 </script>
-  </script>
-
-  <!-- Firebase SDKs & Script -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="dashboard.js?v=25.0"></script>
 </body>
 </html>
