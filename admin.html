@@ -66,6 +66,11 @@
     flex-shrink: 0 !important;
   }
 </style>
+  aside a[href*="dropshipping"],
+.sidebar a[href*="dropshipping"],
+#dropshippingHubLink {
+  display: none !important;
+}
 </head>
 <body class="min-h-screen flex">
 
@@ -1789,15 +1794,35 @@ function esc(str) { return String(str ?? "").split("&").join("&").split("<").joi
   <script src="dashboard.js?v=25.0"></script>
   <script id="ptInjectSettingsDropshipBtn">
 (function () {
-  function attachDropshippingButton() {
+  function isElementVisible(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const style = window.getComputedStyle(el);
+    return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden";
+  }
+
+  function syncSettingsDropshippingButton() {
+    const existing = document.getElementById("ptSettingsDropshipBtn");
     const headings = Array.from(document.querySelectorAll("h1, h2, h3"));
     const settingsHeading = headings.find(
-      (el) => (el.textContent || "").trim() === "Settings Management"
+      (el) => (el.textContent || "").trim() === "Settings Management" && isElementVisible(el)
     );
-    if (!settingsHeading) return;
+
+    const settingsSection = settingsHeading
+      ? settingsHeading.closest("section, [data-page='settings'], [id*='settings'], .tab-pane, .page-section")
+      : null;
+
+    const inActiveSettings =
+      Boolean(settingsHeading) &&
+      (!settingsSection || isElementVisible(settingsSection));
+
+    if (!inActiveSettings) {
+      if (existing) existing.remove();
+      return;
+    }
 
     const headerRow = settingsHeading.parentElement;
-    if (!headerRow || headerRow.querySelector("#ptSettingsDropshipBtn")) return;
+    if (!headerRow) return;
 
     headerRow.style.display = "flex";
     headerRow.style.alignItems = "center";
@@ -1805,22 +1830,28 @@ function esc(str) { return String(str ?? "").split("&").join("&").split("<").joi
     headerRow.style.flexWrap = "wrap";
     headerRow.style.gap = "12px";
 
-    const btn = document.createElement("a");
-    btn.id = "ptSettingsDropshipBtn";
-    btn.href = "admin-dropshipping.html?view=focus";
-    btn.innerHTML = '<i class="fa-solid fa-store"></i> Dropshipping Hub';
-    btn.style.cssText =
-      "display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;background:#2563eb;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;";
+    let btn = existing;
+    if (!btn) {
+      btn = document.createElement("a");
+      btn.id = "ptSettingsDropshipBtn";
+      btn.href = "admin-dropshipping.html?view=focus";
+      btn.innerHTML = '<i class="fa-solid fa-store"></i> Dropshipping Hub';
+      btn.style.cssText =
+        "display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;background:#2563eb;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;";
+    }
 
-    headerRow.appendChild(btn);
+    if (btn.parentElement !== headerRow) {
+      headerRow.appendChild(btn);
+    }
   }
 
-  document.addEventListener("DOMContentLoaded", attachDropshippingButton);
-  document.addEventListener("click", () => setTimeout(attachDropshippingButton, 60));
-  new MutationObserver(attachDropshippingButton).observe(document.body || document.documentElement, {
-    childList: true,
-    subtree: true
-  });
+  document.addEventListener("DOMContentLoaded", syncSettingsDropshippingButton);
+  document.addEventListener("click", () => setTimeout(syncSettingsDropshippingButton, 80));
+  window.addEventListener("hashchange", syncSettingsDropshippingButton);
+  new MutationObserver(() => setTimeout(syncSettingsDropshippingButton, 30)).observe(
+    document.body || document.documentElement,
+    { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"] }
+  );
 })();
 </script>
 </body>
