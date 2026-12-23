@@ -1533,13 +1533,13 @@ function esc(str) { return String(str ?? "").split("&").join("&").split("<").joi
       }
 
       function renderAll() {
-        renderTopBarAndProfile();
-        renderOverview();
-        renderOrdersPage();
-        renderShipmentsPage();
-        renderResellerPage();
-        renderReportsPage();
-      }
+  renderTopBarAndProfile();
+  renderOverview();
+  renderOrdersPage();
+  renderShipmentsPage();
+  renderAgentsPage();
+  renderReportsPage();
+}
 
       document.addEventListener(
         "click",
